@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <title>
+  Implementación de DMVPN en una Red Corporativa · Celero0
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Celero0">
+<meta name="description" content="DMVPN fase 3 con mGRE, NHRP, IPSec y EIGRP autenticado, integrada con un pseudowire MPLS, Multilink PPP y EtherChannel.">
+<meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Implementación de DMVPN en una Red Corporativa">
+	<meta name="twitter:description" content="DMVPN fase 3 con mGRE, NHRP, IPSec y EIGRP autenticado, integrada con un pseudowire MPLS, Multilink PPP y EtherChannel.">
+
+<meta property="og:url" content="https://celero0.github.io/labs/lab-dmvpn-red-corporativa/">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Implementación de DMVPN en una Red Corporativa">
+	<meta property="og:description" content="DMVPN fase 3 con mGRE, NHRP, IPSec y EIGRP autenticado, integrada con un pseudowire MPLS, Multilink PPP y EtherChannel.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="labs">
+		<meta property="article:published_time" content="2026-11-26T12:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-26T12:00:00+00:00">
+
+
+
+
+<link rel="canonical" href="https://celero0.github.io/labs/lab-dmvpn-red-corporativa/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-dark">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://celero0.github.io/">
+      Celero0
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Writeups</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link  is-active" href="/labs/" aria-current="true">Labs</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">Proyectos</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/about/">About</a>
+            </li>
+          
+        
+        
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
+      </ul>
+    
+  </section>
+</nav>
+<span id="contenido" tabindex="-1"></span>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="https://celero0.github.io/labs/lab-dmvpn-red-corporativa/">
+              Implementación de DMVPN en una Red Corporativa
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-11-26T12:00:00Z">
+                26 de noviembre de 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              12 minutos de lectura.
+            </span>
+          </div>
+          
+          
+          
+        </div>
+      </header>
+
+      <div class="post-content">
+        
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-multilink-ppp">1. Multilink PPP</a></li>
+        <li><a href="#2-creación-de-servidor-dhcp">2. Creación de servidor DHCP</a></li>
+        <li><a href="#3-configuración-de-eigrp">3. Configuración de EIGRP</a></li>
+        <li><a href="#4-configuración-ip-helper">4. Configuración IP-HELPER</a></li>
+        <li><a href="#5-configuración-de-enlaces-acceso-y-seguridad">5. Configuración de enlaces Acceso y seguridad</a></li>
+        <li><a href="#6-creación-de-enlaces-troncales">6. Creación de enlaces Troncales</a></li>
+        <li><a href="#7-configuración-etherchannel">7. Configuración etherchannel</a></li>
+        <li><a href="#8-configuración-router-on-stick">8. Configuración Router On Stick</a></li>
+        <li><a href="#9-creación-de-servidor-dhcp">9. Creación de servidor DHCP</a></li>
+        <li><a href="#10-configuración-de-eigrp">10. Configuración de EIGRP</a></li>
+        <li><a href="#11-configurar-de-loopback">11. Configurar de loopback</a></li>
+        <li><a href="#12-configuración-ospf">12. Configuración OSPF</a></li>
+        <li><a href="#13-configurar-mpls-de-forma-automática">13. Configurar MPLS de forma automática</a></li>
+        <li><a href="#14-configuración-mpls-capa-2">14. Configuración MPLS capa 2</a></li>
+        <li><a href="#15-direccionamiento-de-los-ce-del-pseudowire">15. Direccionamiento de los CE del pseudowire</a></li>
+        <li><a href="#16-configuración-de-rutas-estaticas">16. Configuración de rutas estaticas</a></li>
+        <li><a href="#17-creación-de-tunel-mgre">17. Creación de tunel mGRE</a></li>
+        <li><a href="#18-implementar-protocolo-nhrp">18. Implementar protocolo NHRP</a></li>
+        <li><a href="#19-configuración-de-hub-en-nhrp">19. Configuración de HUB en NHRP</a></li>
+        <li><a href="#20-configuración-de-spoke-en-nhrp">20. Configuración de SPOKE en NHRP</a></li>
+        <li><a href="#21-configuración-eigrp-en-tunel">21. Configuración EIGRP en Tunel</a></li>
+        <li><a href="#22-sumarización-eigrp-tunnel">22. Sumarización EIGRP tunnel</a></li>
+        <li><a href="#23-configuración-ipsec">23. Configuración IPSEC</a></li>
+        <li><a href="#24-creación-de-llave-eigrp">24. Creación de llave EIGRP</a></li>
+        <li><a href="#25-integrar-llave-autenticación-eigrp">25. Integrar LLAVE autenticación EIGRP</a></li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#acceso-y-circuito-mpls">Acceso y circuito MPLS</a></li>
+        <li><a href="#underlay-y-overlay">Underlay y overlay</a></li>
+        <li><a href="#ipsec-y-autenticación">IPSec y autenticación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </details>
+        <hr>
+<ul>
+<li>Tags: #DMVPN #mGRE #NHRP #IPSec #EIGRP #MPLS #Multilink</li>
+</ul>
+<hr>
+<h1 id="introducción">
+  Introducción
+  <a class="heading-link" href="#introducci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>Este laboratorio combina dos servicios WAN: una <strong>MPLS L2VPN</strong> entre las sucursales ENCOR y una <strong>DMVPN fase 3</strong> que incorpora las sucursales ENARSI. El hub es CE2 y los spokes son R2 y R3.</p>
+<p>La red incluye Multilink PPP, DHCP con relay, EtherChannel, EIGRP AS 10 autenticado y protección IPSec del túnel mGRE. NHRP relaciona las direcciones del overlay con las direcciones reales de los peers.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Equipo</th>
+					<th>Rol DMVPN</th>
+					<th>Tunnel0</th>
+					<th>Dirección NBMA</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CE2</td>
+					<td>Hub</td>
+					<td><code>172.16.100.1/29</code></td>
+					<td><code>209.50.0.1</code></td>
+			</tr>
+			<tr>
+					<td>R2</td>
+					<td>Spoke</td>
+					<td><code>172.16.100.2/29</code></td>
+					<td><code>218.50.0.1</code></td>
+			</tr>
+			<tr>
+					<td>R3</td>
+					<td>Spoke</td>
+					<td><code>172.16.100.3/29</code></td>
+					<td><code>219.50.0.2</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>El circuito MPLS extiende <code>172.16.12.0/24</code> entre CE1 y CE2. R1 conecta la LAN <code>172.16.10.0/24</code> por Multilink 4 y CE2 ofrece la VLAN 22, <code>172.16.22.0/24</code>.</p>
+<p>Los enlaces físicos del underlay y las LAN parten direccionados según la topología. Las rutas estáticas deben mantener alcanzables las direcciones NBMA sin depender de Tunnel0.</p>
+<p>Los parámetros IKEv1 y autenticación MD5 de EIGRP se utilizan para practicar en una imagen IOS clásica. En un despliegue actual se deben seleccionar protocolos y suites criptográficas acordes a la política de seguridad.</p>
+<h1 id="topología">
+  Topología
+  <a class="heading-link" href="#topolog%c3%ada">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: Topología" width="1709" height="786" decoding="async" src="/images/Pasted image 20251124004507.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h1 id="requerimientos">
+  Requerimientos
+  <a class="heading-link" href="#requerimientos">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<ul>
+<li>A nivel de SP, habilitar IGP Backbone, y habilitar MPLS. Se sugiere el uso de interfaces loopbacks para generación de etiquetas entre los routers P y PE.</li>
+<li>Implementar MPLS VPN L2, entre sucursal ENCOR 1 y ENCOR 2. Realizar las configuraciones pertinentes.</li>
+<li>En sucursal ENCOR 1, habilitar servicio DHCP para entregar IP a equipos.</li>
+<li>En sucursal ENCOR 1, habilitar solución de Multilink.</li>
+<li>En sucursal ENCOR 1, debe habilitar EIGRP AS 10. No olvide autenticar sesiones.</li>
+<li>En sucursal ENCOR 2, habilitar servicio DHCP para entregar IP a equipos</li>
+<li>En sucursal ENCOR 2, habiltiar solución de Port-Channel, deshabilitando protocolo DTP.</li>
+<li>En sucursal ENCOR 2, habilitar mecanismos de seguridad de capa 2, y aplicando mecanismos de estabilización de STP, según sea necesario.</li>
+<li>En sucursal ENCOR 2, debe habilitar EIGRP AS 10. No olvide autenticar sesiones. </li>
+<li>Implementar solución de DMVPN entre Sucursal ENCOR 2 y Sucursales ENARSI 1 y ENARSI 2. Utilizar DMVPN de Fase 3. Luego aplicar mecanismo IPsec, con parámetros a elección.</li>
+<li>Debe existir conectividad completa en toda la topología.</li>
+</ul>
+<h1 id="desarrollo">
+  Desarrollo
+  <a class="heading-link" href="#desarrollo">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="1-multilink-ppp">
+  1. Multilink PPP
+  <a class="heading-link" href="#1-multilink-ppp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png" style="width:100%; height:auto; display:block; margin:auto;">
+### R1
+```bash
+en
+conf t
+int multilink 4
+ppp multilink
+ppp multilink group 4
+ip add 172.16.11.1 255.255.255.0
+no shut
+ex
+int serial 1/0
+no ip address
+encapsulation ppp
+ppp multilink
+ppp multilink group 4
+no shut
+ex
+int serial 1/1
+no ip address
+encapsulation ppp
+ppp multilink
+ppp multilink group 4
+no shut
+ex
+```
+<h3 id="ce1">
+  CE1
+  <a class="heading-link" href="#ce1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int multilink <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ppp multilink
+</span></span><span style="display:flex;"><span>ppp multilink group <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.11.2 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int serial 1/0
+</span></span><span style="display:flex;"><span>no ip address
+</span></span><span style="display:flex;"><span>encapsulation ppp
+</span></span><span style="display:flex;"><span>ppp multilink
+</span></span><span style="display:flex;"><span>ppp multilink group <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int serial 1/1
+</span></span><span style="display:flex;"><span>no ip address
+</span></span><span style="display:flex;"><span>encapsulation ppp
+</span></span><span style="display:flex;"><span>ppp multilink
+</span></span><span style="display:flex;"><span>ppp multilink group <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>Para verificar que está todo correcto usamos el comando
+<code>show ppp all</code>, este comando nos debe mostrar las interfaces involucradas en el multilink, como también el multilink, junto a la ip del peer.
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<h2 id="2-creación-de-servidor-dhcp">
+  2. Creación de servidor DHCP
+  <a class="heading-link" href="#2-creaci%c3%b3n-de-servidor-dhcp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce1-1">
+  CE1
+  <a class="heading-link" href="#ce1-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp excluded-address 172.16.10.1 172.16.10.10
+</span></span><span style="display:flex;"><span>ip dhcp pool ENCOR-1
+</span></span><span style="display:flex;"><span>network 172.16.10.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.10.1
+</span></span><span style="display:flex;"><span>dns-server 8.8.8.8
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="3-configuración-de-eigrp">
+  3. Configuración de EIGRP
+  <a class="heading-link" href="#3-configuraci%c3%b3n-de-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="r1">
+  R1
+  <a class="heading-link" href="#r1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.10.0 0.0.0.255
+</span></span><span style="display:flex;"><span>network 172.16.11.0 0.0.0.255
+</span></span><span style="display:flex;"><span>passive-interface e0/3
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce1-2">
+  CE1
+  <a class="heading-link" href="#ce1-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.11.0 0.0.0.255
+</span></span><span style="display:flex;"><span>network 172.16.12.0 0.0.0.255
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="4-configuración-ip-helper">
+  4. Configuración IP-HELPER
+  <a class="heading-link" href="#4-configuraci%c3%b3n-ip-helper">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="r1-1">
+  R1
+  <a class="heading-link" href="#r1-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/3
+</span></span><span style="display:flex;"><span>ip helper-address 172.16.11.2
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="5-configuración-de-enlaces-acceso-y-seguridad">
+  5. Configuración de enlaces Acceso y seguridad
+  <a class="heading-link" href="#5-configuraci%c3%b3n-de-enlaces-acceso-y-seguridad">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="swb">
+  SWB
+  <a class="heading-link" href="#swb">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>vtp mod transparent
+</span></span><span style="display:flex;"><span>int e0/3
+</span></span><span style="display:flex;"><span>sw mo acc
+</span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>sw port-security
+</span></span><span style="display:flex;"><span>spanning-tree bpduguard enable
+</span></span><span style="display:flex;"><span>spanning-tree bpdufilter enable
+</span></span><span style="display:flex;"><span>spanning-tree portfast
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="6-creación-de-enlaces-troncales">
+  6. Creación de enlaces Troncales
+  <a class="heading-link" href="#6-creaci%c3%b3n-de-enlaces-troncales">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="swb-1">
+  SWB
+  <a class="heading-link" href="#swb-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e0/1-2
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="swa">
+  SWA
+  <a class="heading-link" href="#swa">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>vtp mode transparent
+</span></span><span style="display:flex;"><span>int ran e0/1-2
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="7-configuración-etherchannel">
+  7. Configuración etherchannel
+  <a class="heading-link" href="#7-configuraci%c3%b3n-etherchannel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="swb-2">
+  SWB
+  <a class="heading-link" href="#swb-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e0/1-2
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">3</span> mode passive
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="swa-1">
+  SWA
+  <a class="heading-link" href="#swa-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e0/1-2
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">3</span> mode active
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="8-configuración-router-on-stick">
+  8. Configuración Router On Stick
+  <a class="heading-link" href="#8-configuraci%c3%b3n-router-on-stick">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce2">
+  CE2
+  <a class="heading-link" href="#ce2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/0.22
+</span></span><span style="display:flex;"><span>enc dot1q <span style="color:#a5d6ff">22</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.22.2 255.255.255.0
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="9-creación-de-servidor-dhcp">
+  9. Creación de servidor DHCP
+  <a class="heading-link" href="#9-creaci%c3%b3n-de-servidor-dhcp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce2-1">
+  CE2
+  <a class="heading-link" href="#ce2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp excluded-address 172.16.22.1 172.16.22.10
+</span></span><span style="display:flex;"><span>ip dhcp pool ENCOR-2
+</span></span><span style="display:flex;"><span>network 172.16.22.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.22.2
+</span></span><span style="display:flex;"><span>dns-server 8.8.8.8
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="10-configuración-de-eigrp">
+  10. Configuración de EIGRP
+  <a class="heading-link" href="#10-configuraci%c3%b3n-de-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce2-2">
+  CE2
+  <a class="heading-link" href="#ce2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.22.0 0.0.0.255
+</span></span><span style="display:flex;"><span>network 172.16.12.0 0.0.0.255
+</span></span><span style="display:flex;"><span>passive-inter e0/0.22
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="11-configurar-de-loopback">
+  11. Configurar de loopback
+  <a class="heading-link" href="#11-configurar-de-loopback">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Las loopbacks identifican los routers del proveedor y se anuncian en OSPF para asegurar conectividad LDP extremo a extremo.</p>
+<h3 id="pe1">
+  PE1
+  <a class="heading-link" href="#pe1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int l0
+</span></span><span style="display:flex;"><span>ip add 1.1.1.1 255.255.255.255
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="p2">
+  P2
+  <a class="heading-link" href="#p2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int l0
+</span></span><span style="display:flex;"><span>ip add 2.2.2.2 255.255.255.255
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="pe2">
+  PE2
+  <a class="heading-link" href="#pe2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int l0
+</span></span><span style="display:flex;"><span>ip add 3.3.3.3 255.255.255.255
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="12-configuración-ospf">
+  12. Configuración OSPF
+  <a class="heading-link" href="#12-configuraci%c3%b3n-ospf">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="pe1-1">
+  PE1
+  <a class="heading-link" href="#pe1-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 1.1.1.1
+</span></span><span style="display:flex;"><span>network 1.1.1.1 0.0.0.0 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>passive-interface loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 10.10.12.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="p2-1">
+  P2
+  <a class="heading-link" href="#p2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 2.2.2.2
+</span></span><span style="display:flex;"><span>network 2.2.2.2 0.0.0.0 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>passive-interface loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 10.10.12.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 10.10.22.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="pe2-1">
+  PE2
+  <a class="heading-link" href="#pe2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 3.3.3.3
+</span></span><span style="display:flex;"><span>network 3.3.3.3 0.0.0.0 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>passive-interface loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 10.10.22.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="13-configurar-mpls-de-forma-automática">
+  13. Configurar MPLS de forma automática
+  <a class="heading-link" href="#13-configurar-mpls-de-forma-autom%c3%a1tica">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Habilitamos el MPLS, y <em>Configuramos el label</em></p>
+<h3 id="pe1-2">
+  PE1
+  <a class="heading-link" href="#pe1-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ip cef
+</span></span><span style="display:flex;"><span>mpls ip
+</span></span><span style="display:flex;"><span>mpls ldp router-id loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">199</span>
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>mpls ldp autoconfig
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="p2-2">
+  P2
+  <a class="heading-link" href="#p2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ip cef
+</span></span><span style="display:flex;"><span>mpls ip
+</span></span><span style="display:flex;"><span>mpls ldp router-id loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">200</span> <span style="color:#a5d6ff">299</span>
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>mpls ldp autoconfig
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="pe2-2">
+  PE2
+  <a class="heading-link" href="#pe2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ip cef
+</span></span><span style="display:flex;"><span>mpls ip
+</span></span><span style="display:flex;"><span>mpls ldp router-id loopback <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">300</span> <span style="color:#a5d6ff">399</span>
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>mpls ldp autoconfig
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="14-configuración-mpls-capa-2">
+  14. Configuración MPLS capa 2
+  <a class="heading-link" href="#14-configuraci%c3%b3n-mpls-capa-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="pe1-3">
+  PE1
+  <a class="heading-link" href="#pe1-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>xconnect 3.3.3.3 <span style="color:#a5d6ff">222</span> encapsulation mpls
+</span></span><span style="display:flex;"><span>end
+</span></span></code></pre></div><h3 id="pe2-3">
+  PE2
+  <a class="heading-link" href="#pe2-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>xconnect 1.1.1.1 <span style="color:#a5d6ff">222</span> encapsulation mpls
+</span></span><span style="display:flex;"><span>end
+</span></span></code></pre></div><h2 id="15-direccionamiento-de-los-ce-del-pseudowire">
+  15. Direccionamiento de los CE del pseudowire
+  <a class="heading-link" href="#15-direccionamiento-de-los-ce-del-pseudowire">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce1-3">
+  CE1
+  <a class="heading-link" href="#ce1-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip add 172.16.12.1 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce2-3">
+  CE2
+  <a class="heading-link" href="#ce2-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip add 172.16.12.2 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="16-configuración-de-rutas-estaticas">
+  16. Configuración de rutas estaticas
+  <a class="heading-link" href="#16-configuraci%c3%b3n-de-rutas-estaticas">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h3 id="ce2-4">
+  CE2
+  <a class="heading-link" href="#ce2-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 218.50.0.0 255.255.255.252 209.50.0.2
+</span></span><span style="display:flex;"><span>ip route 219.50.0.0 255.255.255.252 209.50.0.2
+</span></span></code></pre></div><h3 id="r2">
+  R2
+  <a class="heading-link" href="#r2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 219.50.0.0 255.255.255.252 218.50.0.2
+</span></span><span style="display:flex;"><span>ip route 209.50.0.0 255.255.255.252 218.50.0.2
+</span></span></code></pre></div><h3 id="r3">
+  R3
+  <a class="heading-link" href="#r3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 218.50.0.0 255.255.255.252 219.50.0.1
+</span></span><span style="display:flex;"><span>ip route 209.50.0.0 255.255.255.252 219.50.0.1
+</span></span></code></pre></div><h3 id="isp">
+  ISP
+  <a class="heading-link" href="#isp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 218.50.0.1
+</span></span><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 219.50.0.2
+</span></span><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 209.50.0.1
+</span></span></code></pre></div><h2 id="17-creación-de-tunel-mgre">
+  17. Creación de tunel mGRE
+  <a class="heading-link" href="#17-creaci%c3%b3n-de-tunel-mgre">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p>La IP del tunnel aparece arriba en rojo: 172.16.100.0/29</p>
+<h3 id="ce2-5">
+  CE2
+  <a class="heading-link" href="#ce2-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip mtu <span style="color:#a5d6ff">1400</span>
+</span></span><span style="display:flex;"><span>ip tcp adjust-mss <span style="color:#a5d6ff">1360</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.100.1 255.255.255.248
+</span></span><span style="display:flex;"><span>tunnel source e0/1
+</span></span><span style="display:flex;"><span>tunnel mode gre multipoint
+</span></span><span style="display:flex;"><span>no shutdown
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-1">
+  R2
+  <a class="heading-link" href="#r2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip mtu <span style="color:#a5d6ff">1400</span>
+</span></span><span style="display:flex;"><span>ip tcp adjust-mss <span style="color:#a5d6ff">1360</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.100.2 255.255.255.248
+</span></span><span style="display:flex;"><span>tunnel source e0/2
+</span></span><span style="display:flex;"><span>tunnel mode gre multipoint
+</span></span><span style="display:flex;"><span>no shutdown
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-1">
+  R3
+  <a class="heading-link" href="#r3-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip mtu <span style="color:#a5d6ff">1400</span>
+</span></span><span style="display:flex;"><span>ip tcp adjust-mss <span style="color:#a5d6ff">1360</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.100.3 255.255.255.248
+</span></span><span style="display:flex;"><span>tunnel source e0/0
+</span></span><span style="display:flex;"><span>tunnel mode gre multipoint
+</span></span><span style="display:flex;"><span>no shutdown
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="18-implementar-protocolo-nhrp">
+  18. Implementar protocolo NHRP
+  <a class="heading-link" href="#18-implementar-protocolo-nhrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ce2-6">
+  CE2
+  <a class="heading-link" href="#ce2-6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp network-id <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip nhrp authentication LAB16
+</span></span><span style="display:flex;"><span>ip nhrp holdtime <span style="color:#a5d6ff">60</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-2">
+  R2
+  <a class="heading-link" href="#r2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp network-id <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip nhrp authentication LAB16
+</span></span><span style="display:flex;"><span>ip nhrp holdtime <span style="color:#a5d6ff">60</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-2">
+  R3
+  <a class="heading-link" href="#r3-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp network-id <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip nhrp authentication LAB16
+</span></span><span style="display:flex;"><span>ip nhrp holdtime <span style="color:#a5d6ff">60</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="19-configuración-de-hub-en-nhrp">
+  19. Configuración de HUB en NHRP
+  <a class="heading-link" href="#19-configuraci%c3%b3n-de-hub-en-nhrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>el Hub será el router <code>CE2</code>, para eso tenemos que poner el siguiente comando</p>
+<h3 id="ce2-7">
+  CE2
+  <a class="heading-link" href="#ce2-7">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp map multicast dynamic
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="20-configuración-de-spoke-en-nhrp">
+  20. Configuración de SPOKE en NHRP
+  <a class="heading-link" href="#20-configuraci%c3%b3n-de-spoke-en-nhrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Acá en el comando <code>ip nhrp map 172.16.100.1 209.50.0.1</code>, la primera IP es la IP de la interfaz tunnel del <em>HUB</em>, y la segunda IP es la interfaz real del <em>HUB</em></p>
+<p>El comando <code>ip nhrp nhs 172.16.100.1</code>, se especifica la IP del tunnel del <em>HUB</em>.</p>
+<p>El comando <code>ip nhrp map multicast 209.50.0.1</code>, se especifica la IP real del <em>HUB</em>.</p>
+<h3 id="r2-3">
+  R2
+  <a class="heading-link" href="#r2-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp map 172.16.100.1 209.50.0.1
+</span></span><span style="display:flex;"><span>ip nhrp nhs 172.16.100.1
+</span></span><span style="display:flex;"><span>ip nhrp map multicast 209.50.0.1
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-3">
+  R3
+  <a class="heading-link" href="#r3-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp map 172.16.100.1 209.50.0.1
+</span></span><span style="display:flex;"><span>ip nhrp nhs 172.16.100.1
+</span></span><span style="display:flex;"><span>ip nhrp map multicast 209.50.0.1
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>Para comprobar que todo se creó con éxito podemos utilizar el comando <code>show dmvpn</code>, y mostrará los peer del tunel
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<h2 id="21-configuración-eigrp-en-tunel">
+  21. Configuración EIGRP en Tunel
+  <a class="heading-link" href="#21-configuraci%c3%b3n-eigrp-en-tunel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>EIGRP anuncia el overlay. El hub desactiva split horizon para propagar entre spokes las rutas recibidas por Tunnel0. En fase 3 se conserva next-hop-self en el hub y NHRP redirect/shortcut habilita el camino directo.</p>
+<p>En el hub debemos poner</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>no ip split-horizon eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce2-8">
+  CE2
+  <a class="heading-link" href="#ce2-8">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.100.1 0.0.0.0
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>no ip split-horizon eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-4">
+  R2
+  <a class="heading-link" href="#r2-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.100.2 0.0.0.0
+</span></span><span style="display:flex;"><span>network 172.16.23.0 0.0.0.255
+</span></span><span style="display:flex;"><span>passive-interface l0
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-4">
+  R3
+  <a class="heading-link" href="#r3-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>network 172.16.100.3 0.0.0.0
+</span></span><span style="display:flex;"><span>network 172.16.33.0 0.0.0.255
+</span></span><span style="display:flex;"><span>passive-interface l0
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="22-sumarización-eigrp-tunnel">
+  22. Sumarización EIGRP tunnel
+  <a class="heading-link" href="#22-sumarizaci%c3%b3n-eigrp-tunnel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Sumarizamos las rutas de SUCURSAL ENCOR 1 y 2, y la ruta MPLS VPN L2
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<p><strong>HUB</strong></p>
+<h3 id="ce2-9">
+  CE2
+  <a class="heading-link" href="#ce2-9">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip summary-address eigrp <span style="color:#a5d6ff">10</span> 172.16.0.0 255.255.224.0
+</span></span><span style="display:flex;"><span>ip nhrp redirect
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p><strong>SPOKE</strong></p>
+<h3 id="r2-5">
+  R2
+  <a class="heading-link" href="#r2-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp shortcut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-5">
+  R3
+  <a class="heading-link" href="#r3-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip nhrp shortcut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="23-configuración-ipsec">
+  23. Configuración IPSEC
+  <a class="heading-link" href="#23-configuraci%c3%b3n-ipsec">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Esta configuración se hace en el HUB y en los SPOKE</p>
+<h3 id="ce2-10">
+  CE2
+  <a class="heading-link" href="#ce2-10">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>crypto isakmp policy <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>encryption aes
+</span></span><span style="display:flex;"><span>authentication pre-share
+</span></span><span style="display:flex;"><span>hash sha
+</span></span><span style="display:flex;"><span>group <span style="color:#a5d6ff">5</span>
+</span></span><span style="display:flex;"><span>lifetime <span style="color:#a5d6ff">86400</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-6">
+  R2
+  <a class="heading-link" href="#r2-6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>crypto isakmp policy <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>encryption aes
+</span></span><span style="display:flex;"><span>authentication pre-share
+</span></span><span style="display:flex;"><span>hash sha
+</span></span><span style="display:flex;"><span>group <span style="color:#a5d6ff">5</span>
+</span></span><span style="display:flex;"><span>lifetime <span style="color:#a5d6ff">86400</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-6">
+  R3
+  <a class="heading-link" href="#r3-6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>crypto isakmp policy <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>encryption aes
+</span></span><span style="display:flex;"><span>authentication pre-share
+</span></span><span style="display:flex;"><span>hash sha
+</span></span><span style="display:flex;"><span>group <span style="color:#a5d6ff">5</span>
+</span></span><span style="display:flex;"><span>lifetime <span style="color:#a5d6ff">86400</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>en el comando <code>crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0</code> se pone &ldquo;0.0.0.0&rdquo; porque es multiple, no tiene solo una IP</p>
+<h3 id="ce2-11">
+  CE2
+  <a class="heading-link" href="#ce2-11">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
+</span></span><span style="display:flex;"><span>crypto ipsec transform-set T esp-aes <span style="color:#a5d6ff">256</span> esp-sha-hmac
+</span></span><span style="display:flex;"><span>mode transport
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>crypto ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>set transform-set T
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>tunnel protection ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-7">
+  R2
+  <a class="heading-link" href="#r2-7">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
+</span></span><span style="display:flex;"><span>crypto ipsec transform-set T esp-aes <span style="color:#a5d6ff">256</span> esp-sha-hmac
+</span></span><span style="display:flex;"><span>mode transport
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>crypto ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>set transform-set T
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>tunnel protection ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-7">
+  R3
+  <a class="heading-link" href="#r3-7">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
+</span></span><span style="display:flex;"><span>crypto ipsec transform-set T esp-aes <span style="color:#a5d6ff">256</span> esp-sha-hmac
+</span></span><span style="display:flex;"><span>mode transport
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>crypto ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>set transform-set T
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>tunnel protection ipsec profile DMVPN
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>Para verificar el IPSEC utilizar <code>show crypto isakmp sa</code>
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<h2 id="24-creación-de-llave-eigrp">
+  24. Creación de llave EIGRP
+  <a class="heading-link" href="#24-creaci%c3%b3n-de-llave-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Necesitamos agregar autenticación a todos los routers que corran el protocolo de EIGRP, por tanto primero crearemos la llave en los  routers</p>
+<h3 id="r1-2">
+  R1
+  <a class="heading-link" href="#r1-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>key chain LLAVERO
+</span></span><span style="display:flex;"><span>key <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>key-string TSHOOT
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce1-4">
+  CE1
+  <a class="heading-link" href="#ce1-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>key chain LLAVERO
+</span></span><span style="display:flex;"><span>key <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>key-string TSHOOT
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce2-12">
+  CE2
+  <a class="heading-link" href="#ce2-12">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>key chain LLAVERO
+</span></span><span style="display:flex;"><span>key <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>key-string TSHOOT
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-8">
+  R2
+  <a class="heading-link" href="#r2-8">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>key chain LLAVERO
+</span></span><span style="display:flex;"><span>key <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>key-string TSHOOT
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-8">
+  R3
+  <a class="heading-link" href="#r3-8">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>key chain LLAVERO
+</span></span><span style="display:flex;"><span>key <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>key-string TSHOOT
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="25-integrar-llave-autenticación-eigrp">
+  25. Integrar LLAVE autenticación EIGRP
+  <a class="heading-link" href="#25-integrar-llave-autenticaci%c3%b3n-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Ahora en todas las interfaces que corren el protocolo EIGRP debemos utilizar el mismo comando, <em>no colocar en interfaz pasivas.</em></p>
+<h3 id="r1-3">
+  R1
+  <a class="heading-link" href="#r1-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int multilink <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce1-5">
+  CE1
+  <a class="heading-link" href="#ce1-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int multilink <span style="color:#a5d6ff">4</span>
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ce2-13">
+  CE2
+  <a class="heading-link" href="#ce2-13">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-9">
+  R2
+  <a class="heading-link" href="#r2-9">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-9">
+  R3
+  <a class="heading-link" href="#r3-9">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ip authentication mode eigrp <span style="color:#a5d6ff">10</span> md5
+</span></span><span style="display:flex;"><span>ip authentication key-chain eigrp <span style="color:#a5d6ff">10</span> LLAVERO
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h1 id="verificación">
+  Verificación
+  <a class="heading-link" href="#verificaci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="acceso-y-circuito-mpls">
+  Acceso y circuito MPLS
+  <a class="heading-link" href="#acceso-y-circuito-mpls">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ppp multilink
+</span></span><span style="display:flex;"><span>show ppp all
+</span></span><span style="display:flex;"><span>show etherchannel summary
+</span></span><span style="display:flex;"><span>show interfaces trunk
+</span></span><span style="display:flex;"><span>show ip dhcp binding
+</span></span><span style="display:flex;"><span>show ip ospf neighbor
+</span></span><span style="display:flex;"><span>show mpls ldp neighbor
+</span></span><span style="display:flex;"><span>show mpls forwarding-table
+</span></span><span style="display:flex;"><span>show mpls l2transport vc
+</span></span></code></pre></div><h2 id="underlay-y-overlay">
+  Underlay y overlay
+  <a class="heading-link" href="#underlay-y-overlay">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Antes de probar el overlay, confirma que cada spoke puede alcanzar la NBMA del hub y del otro spoke.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show interfaces tunnel <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>show dmvpn
+</span></span><span style="display:flex;"><span>show ip nhrp
+</span></span><span style="display:flex;"><span>show ip eigrp neighbors
+</span></span><span style="display:flex;"><span>show ip route eigrp
+</span></span></code></pre></div><p>El hub debe registrar ambos spokes. Genera tráfico entre <code>172.16.23.0/24</code> y <code>172.16.33.0/24</code> y revisa la aparición del mapeo directo NHRP.</p>
+<h2 id="ipsec-y-autenticación">
+  IPSec y autenticación
+  <a class="heading-link" href="#ipsec-y-autenticaci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show crypto isakmp sa
+</span></span><span style="display:flex;"><span>show crypto ipsec sa
+</span></span><span style="display:flex;"><span>show key chain
+</span></span></code></pre></div><p>Los contadores IPSec deben aumentar con tráfico protegido. Una vecindad EIGRP requiere que modo de autenticación, ID de clave y secreto coincidan en ambos extremos.</p>
+<h1 id="conclusión">
+  Conclusión
+  <a class="heading-link" href="#conclusi%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>DMVPN fase 3 permite incorporar spokes sin crear un túnel punto a punto por cada pareja. El éxito depende de la conectividad NBMA, del registro NHRP, de la convergencia EIGRP y de que IPSec proteja el tráfico GRE tanto hacia el hub como entre spokes.</p>
+
+      </div>
+      <footer>
+        <nav class="prevnext" aria-label="Más labs">
+    <a class="prevnext-link prev" href="/labs/lab-mpls-vpn-capa-2/">
+      <span class="prevnext-label">Lab anterior</span>
+      <span class="prevnext-name">Configuración de MPLS VPN de Capa 2</span>
+      
+    </a>
+    <a class="prevnext-link next" href="/labs/lab-troubleshooting-routing/">
+      <span class="prevnext-label">Lab siguiente</span>
+      <span class="prevnext-name">Troubleshooting de Routing: EIGRP, OSPF y BGP</span>
+      
+    </a>
+  </nav>
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2025 -
+    
+    2026
+     Celero0 
+    ·
+    
+    Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+  
+  
+  <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+</html>

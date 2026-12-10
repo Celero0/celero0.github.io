@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Jinja2 on Celero0</title>
+		<link>https://celero0.github.io/tags/jinja2/</link>
+		<description>Recent content in Jinja2 on Celero0</description>
+		<generator>Hugo</generator>
+		<language>es</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 01 Apr 2026 04:04:12 +0000</lastBuildDate>
+		
+			<atom:link href="https://celero0.github.io/tags/jinja2/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>JinjaCare Web Challenge - HackTheBox</title>
+				<link>https://celero0.github.io/posts/jinjacare/</link>
+				<pubDate>Wed, 01 Apr 2026 04:04:12 +0000</pubDate>
+				<guid>https://celero0.github.io/posts/jinjacare/</guid>
+				<description>&lt;h1 id=&#34;introducción&#34;&gt;&#xA;  Introducción&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introducci%c3%b3n&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;En este writeup detallaremos la solución paso a paso de un desafío de la categoría Web de HackTheBox, cuyo entorno gira en torno a JinjaCare  un portal de registro y descarga de certificados de vacunación.&lt;/p&gt;&#xA;&lt;p&gt;El objetivo principal de este reto es comprender y explotar una de las vulnerabilidades más críticas en aplicaciones web modernas: el &lt;code&gt;ServerSide Template Injection (SSTI)&lt;/code&gt;. A lo largo del desafío, veremos cómo una funcionalidad aparentemente inofensiva (la generación de un certificado en PDF que refleja nuestros datos personales) se convierte en un vector de ataque directo cuando los &lt;code&gt;inputs&lt;/code&gt; del usuario no son sanitizados correctamente por el motor de plantillas de backend.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

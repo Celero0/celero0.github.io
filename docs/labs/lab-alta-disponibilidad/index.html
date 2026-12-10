@@ -3,7 +3,7 @@
 
 <head>
   <title>
-  Implementación de una Red con Alta Disponibilidad · Celero0 Blog
+  Implementación de una Red con Alta Disponibilidad · Celero0
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,25 +12,25 @@
 
 
 
-<meta name="author" content="CeleroRKX">
+<meta name="author" content="Celero0">
 <meta name="description" content="Laboratorio de alta disponibilidad: VLANs, EtherChannel, Rapid PVST&#43;, HSRPv2 para IPv4 e IPv6, IP SLA con tracking, EIGRP, DHCP relay, summarización y BGP.">
 <meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Implementación de una Red con Alta Disponibilidad">
-  <meta name="twitter:description" content="Laboratorio de alta disponibilidad: VLANs, EtherChannel, Rapid PVST&#43;, HSRPv2 para IPv4 e IPv6, IP SLA con tracking, EIGRP, DHCP relay, summarización y BGP.">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Implementación de una Red con Alta Disponibilidad">
+	<meta name="twitter:description" content="Laboratorio de alta disponibilidad: VLANs, EtherChannel, Rapid PVST&#43;, HSRPv2 para IPv4 e IPv6, IP SLA con tracking, EIGRP, DHCP relay, summarización y BGP.">
 
 <meta property="og:url" content="https://celero0.github.io/labs/lab-alta-disponibilidad/">
-  <meta property="og:site_name" content="Celero0 Blog">
-  <meta property="og:title" content="Implementación de una Red con Alta Disponibilidad">
-  <meta property="og:description" content="Laboratorio de alta disponibilidad: VLANs, EtherChannel, Rapid PVST&#43;, HSRPv2 para IPv4 e IPv6, IP SLA con tracking, EIGRP, DHCP relay, summarización y BGP.">
-  <meta property="og:locale" content="es">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="labs">
-    <meta property="article:published_time" content="2026-11-09T08:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-09T08:00:00+00:00">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Implementación de una Red con Alta Disponibilidad">
+	<meta property="og:description" content="Laboratorio de alta disponibilidad: VLANs, EtherChannel, Rapid PVST&#43;, HSRPv2 para IPv4 e IPv6, IP SLA con tracking, EIGRP, DHCP relay, summarización y BGP.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="labs">
+		<meta property="article:published_time" content="2026-11-09T08:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-09T08:00:00+00:00">
 
 
 
@@ -39,13 +39,12 @@
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.7931813641e92789c3090650cf34e053bf0a09b258f1e73ca3b5ba54e5c35b4f.css" integrity="sha256-eTGBNkHpJ4nDCQZQzzTgU78KCbJY8ec8o7W6VOXDW08=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -55,7 +54,7 @@
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.c170d9bb5caa71f3db9a208ff97e771abf73c1f55b67a1df27ba5666cd49fa9b.css" integrity="sha256-wXDZu1yqcfPbmiCP&#43;X53Gr9zwfVbZ6HfJ7pWZs1J&#43;ps=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -66,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.940f835c40977fce2ddd2fd8c55eb94de7e488a3ba45c0396d26445901b77774.css" integrity="sha256-lA&#43;DXECXf84t3S/YxV65TefkiKO6RcA5bSZEWQG3d3Q=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -87,6 +86,8 @@
 
 
 
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+
 
 
 </head>
@@ -97,20 +98,14 @@
 
 
 <body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
-</div>
-
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
     
     <a class="navigation-title" href="https://celero0.github.io/">
-      Celero0 Blog
+      Celero0
     </a>
     
     
@@ -121,28 +116,44 @@
       <ul class="navigation-list">
         
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Writeups</a>
             </li>
           
+            
+            
             <li class="navigation-item">
-              <a class="navigation-link " href="/labs/">Labs</a>
+              <a class="navigation-link  is-active" href="/labs/" aria-current="true">Labs</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/projects/">Proyectos</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
         
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
       </ul>
     
   </section>
 </nav>
+<span id="contenido" tabindex="-1"></span>
 
 
     <div class="content">
@@ -178,6 +189,36 @@
 
       <div class="post-content">
         
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-vlans-y-vtp-transparente">1. VLANs y VTP transparente</a></li>
+        <li><a href="#2-puertos-de-acceso-con-port-security-dinámica">2. Puertos de acceso con port-security dinámica</a></li>
+        <li><a href="#3-troncales-8021q">3. Troncales 802.1Q</a></li>
+        <li><a href="#4-etherchannel-y-rapid-pvst">4. EtherChannel y Rapid PVST+</a></li>
+        <li><a href="#5-administración-remota-por-vlan-25">5. Administración remota por VLAN 25</a></li>
+        <li><a href="#6-svis-y-routing-inter-vlan">6. SVIs y routing inter-VLAN</a></li>
+        <li><a href="#7-hsrpv2-ipv4-e-ipv6">7. HSRPv2 (IPv4 e IPv6)</a></li>
+        <li><a href="#8-ip-sla-y-tracking">8. IP SLA y tracking</a></li>
+        <li><a href="#9-eigrp-as-123">9. EIGRP AS 123</a></li>
+        <li><a href="#10-dhcp-y-ip-helper-address">10. DHCP y ip helper-address</a></li>
+        <li><a href="#11-summarización-hacia-r1">11. Summarización hacia R1</a></li>
+        <li><a href="#12-ruta-por-defecto-y-redistribución-en-eigrp">12. Ruta por defecto y redistribución en EIGRP</a></li>
+        <li><a href="#13-mp-bgp-con-el-isp-y-br">13. MP-BGP con el ISP y BR</a></li>
+        <li><a href="#14-redistribución-bgp--eigrp">14. Redistribución BGP ↔ EIGRP</a></li>
+        <li><a href="#verificación">Verificación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </details>
         <hr>
 <ul>
 <li>Tags: #HSRP #VRRP #AltaDisponibilidad #EtherChannel #EIGRP #BGP</li>
@@ -205,7 +246,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img src="/images/Pasted image 20250618144947.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de una Red con Alta Disponibilidad: Topología" width="977" height="947" decoding="async" src="/images/Pasted image 20250618144947.png" style="width:100%; height:auto; display:block; margin:auto;">
 <ul>
 <li><strong>R1</strong>: router de borde del AS 65000. Conecta con MLS2 (<code>192.168.12.0/24</code>), MLS3 (<code>192.168.13.0/24</code>) y el ISP (<code>209.50.0.0/30</code>).</li>
 <li><strong>MLS2 y MLS3</strong>: switches multilayer que hacen el routing inter-VLAN y el gateway redundante (HSRP).</li>
@@ -214,46 +255,46 @@
 <li><strong>BR (AS 64800)</strong>: router externo de prueba con loopback <code>10.0.71.1/32</code>.</li>
 </ul>
 <table>
-  <thead>
-      <tr>
-          <th>VLAN</th>
-          <th>Nombre</th>
-          <th>IPv4</th>
-          <th>IPv6</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>21</td>
-          <td>Informática</td>
-          <td><code>10.0.21.0/24</code></td>
-          <td><code>3001:ABCD:ABCD:A::/64</code></td>
-      </tr>
-      <tr>
-          <td>22</td>
-          <td>Servidores</td>
-          <td><code>10.0.31.0/24</code></td>
-          <td><code>3001:ABCD:ABCD:B::/64</code></td>
-      </tr>
-      <tr>
-          <td>23</td>
-          <td>Finanzas</td>
-          <td><code>10.0.41.0/24</code></td>
-          <td><code>3001:ABCD:ABCD:C::/64</code></td>
-      </tr>
-      <tr>
-          <td>24</td>
-          <td>Gestión</td>
-          <td><code>10.0.51.0/24</code></td>
-          <td><code>3001:ABCD:ABCD:D::/64</code></td>
-      </tr>
-      <tr>
-          <td>25</td>
-          <td>Administración</td>
-          <td><code>10.0.61.0/24</code></td>
-          <td><code>3001:ABCD:ABCD:E::/64</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>VLAN</th>
+					<th>Nombre</th>
+					<th>IPv4</th>
+					<th>IPv6</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>21</td>
+					<td>Informática</td>
+					<td><code>10.0.21.0/24</code></td>
+					<td><code>3001:ABCD:ABCD:A::/64</code></td>
+			</tr>
+			<tr>
+					<td>22</td>
+					<td>Servidores</td>
+					<td><code>10.0.31.0/24</code></td>
+					<td><code>3001:ABCD:ABCD:B::/64</code></td>
+			</tr>
+			<tr>
+					<td>23</td>
+					<td>Finanzas</td>
+					<td><code>10.0.41.0/24</code></td>
+					<td><code>3001:ABCD:ABCD:C::/64</code></td>
+			</tr>
+			<tr>
+					<td>24</td>
+					<td>Gestión</td>
+					<td><code>10.0.51.0/24</code></td>
+					<td><code>3001:ABCD:ABCD:D::/64</code></td>
+			</tr>
+			<tr>
+					<td>25</td>
+					<td>Administración</td>
+					<td><code>10.0.61.0/24</code></td>
+					<td><code>3001:ABCD:ABCD:E::/64</code></td>
+			</tr>
+	</tbody>
 </table>
 <h1 id="requerimientos">
   Requerimientos
@@ -298,7 +339,7 @@
   </a>
 </h2>
 <p>Se crean las cinco VLANs en los seis switches. En modo <code>transparent</code> cada switch mantiene su propia base de datos y no aprende VLANs por VTP.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>vlan 21-25
 </span></span><span style="display:flex;"><span>ex
@@ -321,7 +362,7 @@
 <li><code>spanning-tree portfast</code>: pasa el puerto a <em>forwarding</em> de inmediato.</li>
 </ul>
 <p><strong>SWC</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>sw mo acc
 </span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>sw port-security
@@ -342,7 +383,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>SWD</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>sw mo acc
 </span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">23</span>
 </span></span><span style="display:flex;"><span>sw port-security
@@ -371,7 +412,7 @@
 </h2>
 <p>Todos los enlaces entre switches transportan las VLAN 21 a 25. Se desactiva DTP con <code>switchport nonegotiate</code> y se permite solo ese rango.</p>
 <p><strong>SWA</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1, e0/3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1, e0/3
 </span></span><span style="display:flex;"><span>sw tr encapsu dot1q
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw nonegotiate
@@ -379,7 +420,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>SWB</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1, e0/3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1, e0/3
 </span></span><span style="display:flex;"><span>sw tr encapsu dot1q
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw nonegotiate
@@ -387,7 +428,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>SWC</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1
 </span></span><span style="display:flex;"><span>sw tr encapsu dot1q
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw nonegotiate
@@ -395,7 +436,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>SWD</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-3, e0/0-1
 </span></span><span style="display:flex;"><span>sw tr encapsu dot1q
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw nonegotiate
@@ -403,7 +444,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS2 y MLS3</strong> — enlace hacia el switch de acceso</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/3
 </span></span><span style="display:flex;"><span>sw tr encapsu dot1q
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw nonegotiate
@@ -424,55 +465,55 @@
 <li><code>desirable</code> / <code>auto</code>: PAgP.</li>
 </ul>
 <table>
-  <thead>
-      <tr>
-          <th>Port-channel</th>
-          <th>Switches</th>
-          <th>Modo</th>
-          <th>Interfaces</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Po6</td>
-          <td>SWA-SWB</td>
-          <td>LACP active/passive</td>
-          <td>e1/0-1</td>
-      </tr>
-      <tr>
-          <td>Po5</td>
-          <td>SWA-SWC</td>
-          <td>Estático <code>on</code></td>
-          <td>e1/2-3</td>
-      </tr>
-      <tr>
-          <td>Po4</td>
-          <td>SWB-SWC</td>
-          <td>PAgP desirable/auto</td>
-          <td>e0/0-1</td>
-      </tr>
-      <tr>
-          <td>Po2</td>
-          <td>SWA-SWD</td>
-          <td>LACP active/passive</td>
-          <td>e0/0-1</td>
-      </tr>
-      <tr>
-          <td>Po3</td>
-          <td>SWB-SWD</td>
-          <td>Estático <code>on</code></td>
-          <td>e1/2-3</td>
-      </tr>
-      <tr>
-          <td>Po1</td>
-          <td>SWC-SWD</td>
-          <td>PAgP desirable/auto</td>
-          <td>e1/0-1</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Port-channel</th>
+					<th>Switches</th>
+					<th>Modo</th>
+					<th>Interfaces</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Po6</td>
+					<td>SWA-SWB</td>
+					<td>LACP active/passive</td>
+					<td>e1/0-1</td>
+			</tr>
+			<tr>
+					<td>Po5</td>
+					<td>SWA-SWC</td>
+					<td>Estático <code>on</code></td>
+					<td>e1/2-3</td>
+			</tr>
+			<tr>
+					<td>Po4</td>
+					<td>SWB-SWC</td>
+					<td>PAgP desirable/auto</td>
+					<td>e0/0-1</td>
+			</tr>
+			<tr>
+					<td>Po2</td>
+					<td>SWA-SWD</td>
+					<td>LACP active/passive</td>
+					<td>e0/0-1</td>
+			</tr>
+			<tr>
+					<td>Po3</td>
+					<td>SWB-SWD</td>
+					<td>Estático <code>on</code></td>
+					<td>e1/2-3</td>
+			</tr>
+			<tr>
+					<td>Po1</td>
+					<td>SWC-SWD</td>
+					<td>PAgP desirable/auto</td>
+					<td>e1/0-1</td>
+			</tr>
+	</tbody>
 </table>
 <p><strong>SWA</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
 </span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">5</span> mode on
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int ran e0/0-1
@@ -483,7 +524,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>spanning-tree mode rapid-pvst
 </span></span></code></pre></div><p><strong>SWB</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
 </span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">3</span> mode on
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int ran e0/0-1
@@ -494,7 +535,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>spanning-tree mode rapid-pvst
 </span></span></code></pre></div><p><strong>SWC</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
 </span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">5</span> mode on
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int ran e0/0-1
@@ -505,7 +546,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>spanning-tree mode rapid-pvst
 </span></span></code></pre></div><p><strong>SWD</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
 </span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">3</span> mode on
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int ran e0/0-1
@@ -524,25 +565,25 @@
 </h2>
 <p>Cada switch recibe una SVI en la VLAN 25 y un <code>default-gateway</code> que apunta a la IP virtual de HSRP (<code>10.0.61.1</code>).</p>
 <p><strong>SWA</strong> — <code>10.0.61.7</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.61.7 255.255.255.0
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ip default-gateway 10.0.61.1
 </span></span></code></pre></div><p><strong>SWB</strong> — <code>10.0.61.21</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.61.21 255.255.255.0
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ip default-gateway 10.0.61.1
 </span></span></code></pre></div><p><strong>SWC</strong> — <code>10.0.61.14</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.61.14 255.255.255.0
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ip default-gateway 10.0.61.1
 </span></span></code></pre></div><p><strong>SWD</strong> — <code>10.0.61.28</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">25</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.61.28 255.255.255.0
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
@@ -556,7 +597,7 @@
 </h2>
 <p>MLS2 y MLS3 tienen una SVI por VLAN. Cada uno usa la dirección <code>.2</code> o <code>.3</code> de la subred; la <code>.1</code> queda reservada para el gateway virtual de HSRP.</p>
 <p><strong>MLS2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.21.2 255.255.255.0
 </span></span><span style="display:flex;"><span>ipv6 address 3001:ABCD:ABCD:A::2/64
 </span></span><span style="display:flex;"><span>no shut
@@ -582,7 +623,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>ip add 10.0.21.3 255.255.255.0
 </span></span><span style="display:flex;"><span>ipv6 address 3001:ABCD:ABCD:A::3/64
 </span></span><span style="display:flex;"><span>no shut
@@ -608,18 +649,18 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Habilitar el routing de capa 3 en ambos switches:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip routing
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip routing
 </span></span><span style="display:flex;"><span>ipv6 unicast-routing
 </span></span></code></pre></div><p>Y configurar los enlaces enrutados hacia R1:</p>
 <p><strong>MLS2</strong> — <code>e0/1</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
 </span></span><span style="display:flex;"><span>no switchport
 </span></span><span style="display:flex;"><span>ip add 192.168.12.2 255.255.255.0
 </span></span><span style="display:flex;"><span>ipv6 address 3001:ABCD:ABCD:12::2/64
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong> — <code>e0/2</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>no switchport
 </span></span><span style="display:flex;"><span>ip add 192.168.13.3 255.255.255.0
 </span></span><span style="display:flex;"><span>ipv6 address 3001:ABCD:ABCD:13::3/64
@@ -641,7 +682,7 @@
 </ul>
 <p>Los grupos IPv4 son 21-25 y los grupos IPv6 son 211, 222, 233, 244 y 255.</p>
 <p><strong>MLS2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>standby version <span style="color:#a5d6ff">2</span>
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">21</span> ip 10.0.21.1
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">21</span> priority <span style="color:#a5d6ff">120</span>
@@ -697,7 +738,7 @@
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">255</span> timers msec <span style="color:#a5d6ff">200</span> msec <span style="color:#a5d6ff">800</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>standby version <span style="color:#a5d6ff">2</span>
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">21</span> ip 10.0.21.1
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">21</span> priority <span style="color:#a5d6ff">90</span>
@@ -761,7 +802,7 @@
 </h2>
 <p>MLS2 monitorea <code>8.8.8.8</code> con IP SLA. Si el destino deja de responder, el objeto de tracking baja y HSRP resta 40 puntos a la prioridad IPv4 de MLS2 (120 → 80). Como MLS3 tiene 90, toma el rol activo.</p>
 <p><strong>MLS2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip sla <span style="color:#a5d6ff">1</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip sla <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>icmp-echo 8.8.8.8
 </span></span><span style="display:flex;"><span>frequency <span style="color:#a5d6ff">5</span>
 </span></span><span style="display:flex;"><span>exit
@@ -770,7 +811,7 @@
 </span></span><span style="display:flex;"><span>delay down <span style="color:#a5d6ff">5</span> up <span style="color:#a5d6ff">3</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Aplicar el tracking a cada grupo HSRP IPv4:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>standby <span style="color:#a5d6ff">21</span> track <span style="color:#a5d6ff">1</span> decrement <span style="color:#a5d6ff">40</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">22</span>
@@ -794,7 +835,7 @@
 </h2>
 <p>MLS2, MLS3 y R1 corren EIGRP AS 123. Las SVIs de las VLANs se marcan como pasivas porque no tienen vecinos EIGRP; solo las interfaces hacia R1 forman vecindad.</p>
 <p><strong>MLS2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>eigrp router-id 2.2.2.2
 </span></span><span style="display:flex;"><span>network 192.168.12.0 255.255.255.0
 </span></span><span style="display:flex;"><span>network 10.0.21.0 255.255.255.0
@@ -835,7 +876,7 @@
 </span></span><span style="display:flex;"><span>ipv6 eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>eigrp router-id 3.3.3.3
 </span></span><span style="display:flex;"><span>network 192.168.13.0 255.255.255.0
 </span></span><span style="display:flex;"><span>network 10.0.21.0 255.255.255.0
@@ -876,7 +917,7 @@
 </span></span><span style="display:flex;"><span>ipv6 eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>R1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ipv6 unicast-routing
 </span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
@@ -899,7 +940,7 @@
 </h2>
 <p>R1 es el servidor DHCP de las VLANs de datos. Como los clientes están en otras subredes, MLS2 y MLS3 reenvían las peticiones con <code>ip helper-address</code> hacia R1.</p>
 <p><strong>R1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp excluded-address 10.0.21.1 10.0.21.5
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp excluded-address 10.0.21.1 10.0.21.5
 </span></span><span style="display:flex;"><span>ip dhcp excluded-address 10.0.31.1 10.0.31.5
 </span></span><span style="display:flex;"><span>ip dhcp excluded-address 10.0.41.1 10.0.41.5
 </span></span><span style="display:flex;"><span>ip dhcp excluded-address 10.0.51.1 10.0.51.5
@@ -920,7 +961,7 @@
 </span></span><span style="display:flex;"><span>network 10.0.51.0 255.255.255.0
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>ip helper-address 192.168.12.1
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">22</span>
@@ -933,7 +974,7 @@
 </span></span><span style="display:flex;"><span>ip helper-address 192.168.12.1
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">21</span>
 </span></span><span style="display:flex;"><span>ip helper-address 192.168.13.1
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">22</span>
@@ -958,12 +999,12 @@
 <li><strong>IPv6</strong>: <code>3001:ABCD:ABCD:8::/61</code> cubre los prefijos <code>A::</code> a <code>E::</code>.</li>
 </ul>
 <p><strong>MLS2</strong> — en <code>e0/1</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
 </span></span><span style="display:flex;"><span>ip summary-address eigrp <span style="color:#a5d6ff">123</span> 10.0.0.0 255.255.192.0
 </span></span><span style="display:flex;"><span>ipv6 summary-address eigrp <span style="color:#a5d6ff">123</span> 3001:ABCD:ABCD:8::/61
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>MLS3</strong> — en <code>e0/2</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>ip summary-address eigrp <span style="color:#a5d6ff">123</span> 10.0.0.0 255.255.192.0
 </span></span><span style="display:flex;"><span>ipv6 summary-address eigrp <span style="color:#a5d6ff">123</span> 3001:ABCD:ABCD:8::/61
 </span></span><span style="display:flex;"><span>ex
@@ -976,7 +1017,7 @@
 </h2>
 <p>R1 conoce al ISP por una ruta estática por defecto y la redistribuye en EIGRP para que toda la red interna sepa salir.</p>
 <p><strong>R1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 209.50.0.2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 209.50.0.2
 </span></span><span style="display:flex;"><span>ipv6 route ::/0 3001:ABCD:ABCD:209::2
 </span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>redistribute static
@@ -993,7 +1034,7 @@
 </h2>
 <p>R1 forma eBGP con el ISP (AS 100) en IPv4 e IPv6. El ISP también forma eBGP con BR (AS 64800), que anuncia su loopback como red de prueba.</p>
 <p><strong>R1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65000</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65000</span>
 </span></span><span style="display:flex;"><span>bgp router-id 1.1.1.1
 </span></span><span style="display:flex;"><span>address-family ipv4
 </span></span><span style="display:flex;"><span>neighbor 209.50.0.2 remote-as <span style="color:#a5d6ff">100</span>
@@ -1002,7 +1043,7 @@
 </span></span><span style="display:flex;"><span>neighbor 3001:ABCD:ABCD:209::2 remote-as <span style="color:#a5d6ff">100</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>ISP</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ipv6 unicast-routing
 </span></span><span style="display:flex;"><span>int e0/2
@@ -1021,7 +1062,7 @@
 </span></span><span style="display:flex;"><span>network 3001:ABCD:ABCD:8::8/128
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>BR</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ipv6 unicast-routing
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">64800</span>
@@ -1049,7 +1090,7 @@
   </a>
 </h3>
 <p><strong>R1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
 </span></span><span style="display:flex;"><span>redistribute bgp <span style="color:#a5d6ff">65000</span> metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65000</span>
@@ -1064,7 +1105,7 @@
   </a>
 </h3>
 <p><strong>EIGRP → BGP</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list RUTAS-EIGRP permit 192.168.12.0/24
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list RUTAS-EIGRP permit 192.168.12.0/24
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-EIGRP permit 192.168.13.0/24
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-EIGRP permit 10.0.0.0/18
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-EIGRP permit 0.0.0.0/0
@@ -1077,7 +1118,7 @@
 </span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">123</span> route-map BGP
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>BGP → EIGRP</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list RUTAS-BGP permit 209.50.0.0/30
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list RUTAS-BGP permit 209.50.0.0/30
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-BGP permit 219.50.0.0/30
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-BGP permit 8.8.8.8/32
 </span></span><span style="display:flex;"><span>ip prefix-list RUTAS-BGP permit 10.0.71.1/32
@@ -1152,6 +1193,20 @@
 <p>Los puntos críticos al reproducirlo son: que los dos extremos del EtherChannel usen modos compatibles, que las prioridades de HSRP estén invertidas entre IPv4 e IPv6, que el <code>decrement</code> del tracking deje la prioridad por debajo del respaldo, que el <code>ip helper-address</code> apunte a R1, y que las rutas sumarizadas cubran exactamente las VLANs anunciadas.</p>
 
       </div>
+      <footer>
+        <nav class="prevnext" aria-label="Más labs">
+    <a class="prevnext-link prev" href="/labs/lab-atributos-bgp/">
+      <span class="prevnext-label">Lab anterior</span>
+      <span class="prevnext-name">Implementación de Atributos de BGP</span>
+      
+    </a>
+    <a class="prevnext-link next" href="/labs/lab-pacl-vacl/">
+      <span class="prevnext-label">Lab siguiente</span>
+      <span class="prevnext-name">Implementación de PACL y VACL</span>
+      
+    </a>
+  </nav>
+      </footer>
     </article>
 
     
@@ -1166,7 +1221,7 @@
       2025 -
     
     2026
-     CeleroRKX 
+     Celero0 
     ·
     
     Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
@@ -1187,6 +1242,11 @@
   
   
   <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
   
   
 

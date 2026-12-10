@@ -3,7 +3,7 @@
 
 <head>
   <title>
-  MPLS VPN de Capa 3 · Celero0 Blog
+  MPLS VPN de Capa 3 · Celero0
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,25 +12,25 @@
 
 
 
-<meta name="author" content="CeleroRKX">
+<meta name="author" content="Celero0">
 <meta name="description" content="Laboratorio de MPLS VPN L3: backbone MPLS con LDP, rangos de etiquetas, VRF, MP-BGP VPNv4 y conectividad entre sucursales.">
 <meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MPLS VPN de Capa 3">
-  <meta name="twitter:description" content="Laboratorio de MPLS VPN L3: backbone MPLS con LDP, rangos de etiquetas, VRF, MP-BGP VPNv4 y conectividad entre sucursales.">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="MPLS VPN de Capa 3">
+	<meta name="twitter:description" content="Laboratorio de MPLS VPN L3: backbone MPLS con LDP, rangos de etiquetas, VRF, MP-BGP VPNv4 y conectividad entre sucursales.">
 
 <meta property="og:url" content="https://celero0.github.io/labs/lab-mpls-vpn-capa-3/">
-  <meta property="og:site_name" content="Celero0 Blog">
-  <meta property="og:title" content="MPLS VPN de Capa 3">
-  <meta property="og:description" content="Laboratorio de MPLS VPN L3: backbone MPLS con LDP, rangos de etiquetas, VRF, MP-BGP VPNv4 y conectividad entre sucursales.">
-  <meta property="og:locale" content="es">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="labs">
-    <meta property="article:published_time" content="2026-11-07T08:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-07T08:00:00+00:00">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="MPLS VPN de Capa 3">
+	<meta property="og:description" content="Laboratorio de MPLS VPN L3: backbone MPLS con LDP, rangos de etiquetas, VRF, MP-BGP VPNv4 y conectividad entre sucursales.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="labs">
+		<meta property="article:published_time" content="2026-11-07T08:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-07T08:00:00+00:00">
 
 
 
@@ -39,13 +39,12 @@
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.7931813641e92789c3090650cf34e053bf0a09b258f1e73ca3b5ba54e5c35b4f.css" integrity="sha256-eTGBNkHpJ4nDCQZQzzTgU78KCbJY8ec8o7W6VOXDW08=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -55,7 +54,7 @@
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.c170d9bb5caa71f3db9a208ff97e771abf73c1f55b67a1df27ba5666cd49fa9b.css" integrity="sha256-wXDZu1yqcfPbmiCP&#43;X53Gr9zwfVbZ6HfJ7pWZs1J&#43;ps=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -66,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.940f835c40977fce2ddd2fd8c55eb94de7e488a3ba45c0396d26445901b77774.css" integrity="sha256-lA&#43;DXECXf84t3S/YxV65TefkiKO6RcA5bSZEWQG3d3Q=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -87,6 +86,8 @@
 
 
 
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+
 
 
 </head>
@@ -97,20 +98,14 @@
 
 
 <body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
-</div>
-
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
     
     <a class="navigation-title" href="https://celero0.github.io/">
-      Celero0 Blog
+      Celero0
     </a>
     
     
@@ -121,28 +116,44 @@
       <ul class="navigation-list">
         
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Writeups</a>
             </li>
           
+            
+            
             <li class="navigation-item">
-              <a class="navigation-link " href="/labs/">Labs</a>
+              <a class="navigation-link  is-active" href="/labs/" aria-current="true">Labs</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/projects/">Proyectos</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
         
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
       </ul>
     
   </section>
 </nav>
+<span id="contenido" tabindex="-1"></span>
 
 
     <div class="content">
@@ -178,6 +189,32 @@
 
       <div class="post-content">
         
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#contexto-previo">Contexto previo</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-backbone-mpls-con-ldp">1. Backbone MPLS con LDP</a></li>
+        <li><a href="#2-costos-ospf-para-elegir-el-path">2. Costos OSPF para elegir el path</a></li>
+        <li><a href="#3-rango-de-etiquetas-por-router">3. Rango de etiquetas por router</a></li>
+        <li><a href="#4-vrf-y-route-targets">4. VRF y route-targets</a></li>
+        <li><a href="#5-asignación-de-vrf-a-las-interfaces">5. Asignación de VRF a las interfaces</a></li>
+        <li><a href="#6-ibgp-en-el-backbone">6. iBGP en el backbone</a></li>
+        <li><a href="#7-address-family-vpnv4">7. Address-family VPNv4</a></li>
+        <li><a href="#8-bgp-con-los-clientes-ce">8. BGP con los clientes (CE)</a></li>
+        <li><a href="#9-allowas-in-repetición-de-as">9. allowas-in: repetición de AS</a></li>
+        <li><a href="#verificación">Verificación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </details>
         <hr>
 <ul>
 <li>Tags: #MPLS #LDP #VPN #BGP #VRF #MP-BGP</li>
@@ -208,7 +245,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img src="/images/Pasted image 20251122201711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Topología" width="1751" height="481" decoding="async" src="/images/Pasted image 20251122201711.png" style="width:100%; height:auto; display:block; margin:auto;">
 <ul>
 <li><strong>P1, P2, P3 y P4</strong>: routers del core MPLS. Corren OSPF en el área 0 y no tienen VRFs de clientes.</li>
 <li><strong>PE5 y PE6</strong>: routers de borde del proveedor. Conectan a los clientes y forman iBGP entre sí (AS 65100).</li>
@@ -270,21 +307,21 @@
   </a>
 </h3>
 <p>Primero se habilita MPLS en PE5 y se activa en la interfaz que lo conecta con P1.</p>
-<img src="/images/Pasted image 20251122204013.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="658" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20251122204013.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
 </span></span><span style="display:flex;"><span>mpls ldp router-id loopback0
-</span></span></code></pre></div><img src="/images/Pasted image 20251122204133.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="425" height="472" loading="lazy" decoding="async" src="/images/Pasted image 20251122204133.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>PE5 — interfaz hacia el core</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>mpls ip
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>El mismo proceso se repite en P1.</p>
 <p><strong>P1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -293,7 +330,7 @@
 </span></span><span style="display:flex;"><span>mpls ip
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Cuando ambos extremos tienen MPLS habilitado y LDP puede alcanzarse, se forma la vecindad y aparece un mensaje de adyacencia en la consola.</p>
-<img src="/images/Pasted image 20251122204426.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="1167" height="196" loading="lazy" decoding="async" src="/images/Pasted image 20251122204426.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h3 id="configuración-automática-con-mpls-ldp-autoconfig">
   Configuración automática con <code>mpls ldp autoconfig</code>
   <a class="heading-link" href="#configuraci%c3%b3n-autom%c3%a1tica-con-mpls-ldp-autoconfig">
@@ -303,13 +340,13 @@
 </h3>
 <p>Habilitar MPLS interfaz por interfaz es tedioso en un backbone grande. Si todos los routers corren el mismo IGP, <code>mpls ldp autoconfig</code> dentro de OSPF activa MPLS en todas las interfaces que participan del protocolo.</p>
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>mpls ldp router-id loopback0
 </span></span></code></pre></div><p>El bloque completo para el resto de los routers del core queda así:</p>
 <p><strong>P1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -318,7 +355,7 @@
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>P2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -327,7 +364,7 @@
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>P3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -336,7 +373,7 @@
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>P4</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -345,7 +382,7 @@
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
@@ -354,7 +391,7 @@
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Para comprobar que el path MPLS funciona se puede usar:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>traceroute 5.5.5.5 numeric
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>traceroute 5.5.5.5 numeric
 </span></span></code></pre></div><h2 id="2-costos-ospf-para-elegir-el-path">
   2. Costos OSPF para elegir el path
   <a class="heading-link" href="#2-costos-ospf-para-elegir-el-path">
@@ -364,23 +401,23 @@
 </h2>
 <p>En el core hay varios caminos posibles entre PE5 y PE6. Si dos rutas tienen el mismo costo, OSPF instala ambas y el tráfico se reparte. Para forzar un path se sube el costo de la interfaz que no se quiere preferir.</p>
 <p>En PE6, <code>show ip route</code> muestra las rutas aprendidas por OSPF hacia el mismo destino:</p>
-<img src="/images/Pasted image 20251122210722.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img src="/images/Pasted image 20251122210823.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="801" height="66" loading="lazy" decoding="async" src="/images/Pasted image 20251122210722.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="1169" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20251122210823.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Se agrega costo 888 al enlace <code>10.10.13.0/24</code> entre P1 y P3, en ambos extremos:</p>
 <p><strong>P1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
 </span></span><span style="display:flex;"><span>ip ospf cost <span style="color:#a5d6ff">888</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>end
 </span></span><span style="display:flex;"><span>clear ip ospf process
 </span></span></code></pre></div><p><strong>P3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
 </span></span><span style="display:flex;"><span>ip ospf cost <span style="color:#a5d6ff">888</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>end
 </span></span><span style="display:flex;"><span>clear ip ospf process
 </span></span></code></pre></div><p>Después del cambio, PE6 debe ver una sola ruta hacia el destino:</p>
-<img src="/images/Pasted image 20251122211145.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="790" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20251122211145.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="3-rango-de-etiquetas-por-router">
   3. Rango de etiquetas por router
   <a class="heading-link" href="#3-rango-de-etiquetas-por-router">
@@ -390,31 +427,31 @@
 </h2>
 <p>Cada router MPLS asigna etiquetas locales a los prefijos que anuncia. Para facilitar la lectura de la tabla de reenvío se reserva un rango distinto por equipo.</p>
 <p>Primero se consulta el rango actual con:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show mpls forwarding-table
-</span></span></code></pre></div><img src="/images/Pasted image 20251122211344.png" style="width:100%; height:auto; display:block; margin:auto;">
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show mpls forwarding-table
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 3. Rango de etiquetas por router" width="760" height="289" loading="lazy" decoding="async" src="/images/Pasted image 20251122211344.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Luego se ajusta el rango en cada router:</p>
 <p><strong>P1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">199</span>
 </span></span></code></pre></div><p><strong>P2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">200</span> <span style="color:#a5d6ff">299</span>
 </span></span></code></pre></div><p><strong>P3</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">300</span> <span style="color:#a5d6ff">399</span>
 </span></span></code></pre></div><p><strong>P4</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">400</span> <span style="color:#a5d6ff">499</span>
 </span></span></code></pre></div><p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">500</span> <span style="color:#a5d6ff">599</span>
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>mpls label range <span style="color:#a5d6ff">600</span> <span style="color:#a5d6ff">699</span>
 </span></span></code></pre></div><h2 id="4-vrf-y-route-targets">
@@ -430,12 +467,12 @@
 <li><strong>RD (Route Distinguisher)</strong>: prefijo que hace única una ruta dentro de MP-BGP. Se asocia al AS del cliente y a la sucursal.</li>
 <li><strong>Route-target (RT)</strong>: controla qué rutas se exportan e importan entre VRFs. El <code>export</code> de una sucursal debe coincidir con el <code>import</code> de la otra.</li>
 </ul>
-<img src="/images/Pasted image 20251122225711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="654" height="579" loading="lazy" decoding="async" src="/images/Pasted image 20251122225711.png" style="width:100%; height:auto; display:block; margin:auto;">
 <blockquote>
 <p><strong>Nota:</strong> <code>ip vrf [nombre]</code> es la forma heredada, solo IPv4. <code>vrf definition [nombre]</code> es la forma moderna y permite IPv6. En este laboratorio se usa <code>ip vrf</code> porque el direccionamiento es IPv4.</p>
 </blockquote>
 <p><strong>PE5 — Cliente A</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip vrf CLIENTE-A
 </span></span><span style="display:flex;"><span>rd 65200:1
@@ -443,7 +480,7 @@
 </span></span><span style="display:flex;"><span>route-target import 65300:2
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE5 — Cliente B</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip vrf CLIENTE-B
 </span></span><span style="display:flex;"><span>rd 65200:2
@@ -451,7 +488,7 @@
 </span></span><span style="display:flex;"><span>route-target import 65400:2
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6 — Cliente A</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip vrf CLIENTE-A
 </span></span><span style="display:flex;"><span>rd 65300:2
@@ -459,14 +496,14 @@
 </span></span><span style="display:flex;"><span>route-target import 65200:1
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6 — Cliente B</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip vrf CLIENTE-B
 </span></span><span style="display:flex;"><span>rd 65400:2
 </span></span><span style="display:flex;"><span>route-target export 65400:2
 </span></span><span style="display:flex;"><span>route-target import 65400:1
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img src="/images/Pasted image 20251122230041.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="586" height="589" loading="lazy" decoding="async" src="/images/Pasted image 20251122230041.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="5-asignación-de-vrf-a-las-interfaces">
   5. Asignación de VRF a las interfaces
   <a class="heading-link" href="#5-asignaci%c3%b3n-de-vrf-a-las-interfaces">
@@ -476,7 +513,7 @@
 </h2>
 <p>Cada interfaz del PE que conecta a un cliente se asocia a su VRF. Al hacerlo, la interfaz deja de usar la tabla global y pasa a la tabla del cliente.</p>
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>ip vrf forwarding CLIENTE-A
@@ -489,7 +526,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>ip vrf forwarding CLIENTE-A
@@ -502,7 +539,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Para probar la conectividad dentro de una VRF se usa <code>ping vrf</code>, porque la tabla global no conoce esas redes:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ping vrf CLIENTE-A 192.168.15.1
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ping vrf CLIENTE-A 192.168.15.1
 </span></span></code></pre></div><h2 id="6-ibgp-en-el-backbone">
   6. iBGP en el backbone
   <a class="heading-link" href="#6-ibgp-en-el-backbone">
@@ -511,9 +548,9 @@
   </a>
 </h2>
 <p>PE5 y PE6 forman una sesión iBGP dentro del AS 65100 usando sus loopbacks como origen. Esta sesión transporta las rutas VPNv4 de los clientes.</p>
-<img src="/images/Pasted image 20251122231240.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 6. iBGP en el backbone" width="948" height="514" loading="lazy" decoding="async" src="/images/Pasted image 20251122231240.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>router-id 5.5.5.5
@@ -521,7 +558,7 @@
 </span></span><span style="display:flex;"><span>neighbor 6.6.6.6 update-source loopback <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>router-id 6.6.6.6
@@ -537,7 +574,7 @@
 </h2>
 <p>La sesión iBGP anterior todavía no transporta rutas VPN. Hay que activar la address-family VPNv4 en cada vecino. Al hacerlo, IOS agrega automáticamente <code>send-community extended</code>, necesario para propagar los route-targets.</p>
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>address-family vpnv4 unicast
@@ -545,7 +582,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>address-family vpnv4 unicast
@@ -553,7 +590,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Al revisar <code>show run</code>, debe aparecer <code>neighbor 5.5.5.5 send-community extended</code>:</p>
-<img src="/images/Pasted image 20251122231828.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 7. Address-family VPNv4" width="342" height="79" loading="lazy" decoding="async" src="/images/Pasted image 20251122231828.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="8-bgp-con-los-clientes-ce">
   8. BGP con los clientes (CE)
   <a class="heading-link" href="#8-bgp-con-los-clientes-ce">
@@ -562,9 +599,9 @@
   </a>
 </h2>
 <p>Cada PE forma eBGP con los routers de cliente dentro de la VRF correspondiente. Para eso se usa <code>address-family ipv4 vrf [nombre]</code>, no la configuración global de BGP.</p>
-<img src="/images/Pasted image 20251123001133.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="748" height="659" loading="lazy" decoding="async" src="/images/Pasted image 20251123001133.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>PE5</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>address-family ipv4 vrf CLIENTE-A
@@ -575,7 +612,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>PE6</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>address-family ipv4 vrf CLIENTE-A
@@ -587,36 +624,36 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Los routers de cliente se configuran de la forma habitual, sin VRF, y anuncian su loopback:</p>
 <p><strong>CLIENTE_A1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65200</span>
 </span></span><span style="display:flex;"><span>neighbor 192.168.15.5 remote-as <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>network 192.168.10.10 mask 255.255.255.255
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>CLIENTE_B1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.15.5 remote-as <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>network 172.16.10.10 mask 255.255.255.255
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>CLIENTE_A2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65300</span>
 </span></span><span style="display:flex;"><span>neighbor 192.168.26.6 remote-as <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>network 192.168.20.20 mask 255.255.255.255
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p><strong>CLIENTE_B2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.26.6 remote-as <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>network 172.16.20.20 mask 255.255.255.255
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img src="/images/Pasted image 20251123002941.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="698" height="621" loading="lazy" decoding="async" src="/images/Pasted image 20251123002941.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Para verificar en los PE:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip bgp vpnv4 all
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip bgp vpnv4 all
 </span></span></code></pre></div><p>Este comando muestra las rutas de los clientes con su RD, su route-target y el next-hop dentro del backbone.</p>
 <h2 id="9-allowas-in-repetición-de-as">
   9. allowas-in: repetición de AS
@@ -627,14 +664,14 @@
 </h2>
 <p>BGP usa el atributo <code>AS_PATH</code> para prevenir bucles: si un router ve su propio AS en el path, descarta la ruta. En este laboratorio, <code>CLIENTE_B1</code> y <code>CLIENTE_B2</code> comparten el AS 65400 y entre ellos está el AS 65100 del proveedor. El path que ve un CE es <code>65400 → 65100 → 65400</code>, por lo que detecta su propio AS y rechaza la ruta.</p>
 <p>La solución es permitir esa repetición con <code>allowas-in</code> en los CE:</p>
-<img src="/images/Pasted image 20251123005043.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="568" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20251123005043.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>CLIENTE_B1</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.15.5 allowas-in
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img src="/images/Pasted image 20251123005119.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="535" height="254" loading="lazy" decoding="async" src="/images/Pasted image 20251123005119.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p><strong>CLIENTE_B2</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.26.6 allowas-in
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><h2 id="verificación">
@@ -686,6 +723,20 @@
 <p>Los puntos críticos al reproducirlo son: que LDP tenga vecindad en todos los enlaces del core, que el RD sea único por VRF, que los route-targets de export/import coincidan entre las dos sucursales del mismo cliente, que la address-family VPNv4 esté activada en los PE, y que los CE con AS repetido usen <code>allowas-in</code>.</p>
 
       </div>
+      <footer>
+        <nav class="prevnext" aria-label="Más labs">
+    <a class="prevnext-link prev" href="/labs/lab-bgp-basico/">
+      <span class="prevnext-label">Lab anterior</span>
+      <span class="prevnext-name">Implementación de BGP Básico</span>
+      
+    </a>
+    <a class="prevnext-link next" href="/labs/lab-stp-redes-datos/">
+      <span class="prevnext-label">Lab siguiente</span>
+      <span class="prevnext-name">Implementación de STP en Redes de Datos</span>
+      
+    </a>
+  </nav>
+      </footer>
     </article>
 
     
@@ -700,7 +751,7 @@
       2025 -
     
     2026
-     CeleroRKX 
+     Celero0 
     ·
     
     Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
@@ -721,6 +772,11 @@
   
   
   <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
   
   
 

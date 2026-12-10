@@ -1,11 +1,367 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Tags on Celero0 Blog</title>
-    <link>https://celero0.github.io/tags/</link>
-    <description>Recent content in Tags on Celero0 Blog</description>
-    <generator>Hugo</generator>
-    <language>es</language>
-    <atom:link href="https://celero0.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
-  </channel>
+	<channel>
+		<title>Tags on Celero0</title>
+		<link>https://celero0.github.io/tags/</link>
+		<description>Recent content in Tags on Celero0</description>
+		<generator>Hugo</generator>
+		<language>es</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 30 Oct 2026 04:43:33 +0000</lastBuildDate>
+		
+			<atom:link href="https://celero0.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>DirtyPipe</title>
+				<link>https://celero0.github.io/tags/dirtypipe/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/dirtypipe/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Laravel</title>
+				<link>https://celero0.github.io/tags/laravel/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/laravel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PHP</title>
+				<link>https://celero0.github.io/tags/php/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/php/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>RateLimitBypass</title>
+				<link>https://celero0.github.io/tags/ratelimitbypass/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/ratelimitbypass/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SQLi</title>
+				<link>https://celero0.github.io/tags/sqli/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/sqli/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>TypeJuggling</title>
+				<link>https://celero0.github.io/tags/typejuggling/</link>
+				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/typejuggling/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>APK</title>
+				<link>https://celero0.github.io/tags/apk/</link>
+				<pubDate>Sun, 18 Oct 2026 02:02:48 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/apk/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LFI</title>
+				<link>https://celero0.github.io/tags/lfi/</link>
+				<pubDate>Sun, 18 Oct 2026 02:02:48 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/lfi/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SolarPutty</title>
+				<link>https://celero0.github.io/tags/solarputty/</link>
+				<pubDate>Sun, 18 Oct 2026 02:02:48 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/solarputty/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Swagger</title>
+				<link>https://celero0.github.io/tags/swagger/</link>
+				<pubDate>Sun, 18 Oct 2026 02:02:48 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/swagger/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AD</title>
+				<link>https://celero0.github.io/tags/ad/</link>
+				<pubDate>Sat, 10 Oct 2026 05:56:37 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/ad/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>ADCS</title>
+				<link>https://celero0.github.io/tags/adcs/</link>
+				<pubDate>Sat, 10 Oct 2026 05:56:37 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/adcs/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LinuxCapabilities</title>
+				<link>https://celero0.github.io/tags/linuxcapabilities/</link>
+				<pubDate>Wed, 17 Jun 2026 06:08:21 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/linuxcapabilities/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>InsecureDeserialization</title>
+				<link>https://celero0.github.io/tags/insecuredeserialization/</link>
+				<pubDate>Fri, 05 Jun 2026 19:58:38 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/insecuredeserialization/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PostgreSQL</title>
+				<link>https://celero0.github.io/tags/postgresql/</link>
+				<pubDate>Fri, 05 Jun 2026 19:58:38 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/postgresql/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SaltedHashes</title>
+				<link>https://celero0.github.io/tags/saltedhashes/</link>
+				<pubDate>Fri, 05 Jun 2026 19:58:38 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/saltedhashes/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LogPoisoning</title>
+				<link>https://celero0.github.io/tags/logpoisoning/</link>
+				<pubDate>Sat, 16 May 2026 07:56:08 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/logpoisoning/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Nano</title>
+				<link>https://celero0.github.io/tags/nano/</link>
+				<pubDate>Sat, 16 May 2026 07:56:08 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/nano/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Rlogin</title>
+				<link>https://celero0.github.io/tags/rlogin/</link>
+				<pubDate>Sat, 16 May 2026 07:56:08 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/rlogin/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>CommandInjection</title>
+				<link>https://celero0.github.io/tags/commandinjection/</link>
+				<pubDate>Thu, 02 Apr 2026 18:08:15 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/commandinjection/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cookie</title>
+				<link>https://celero0.github.io/tags/cookie/</link>
+				<pubDate>Thu, 02 Apr 2026 03:31:41 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/cookie/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>XSS</title>
+				<link>https://celero0.github.io/tags/xss/</link>
+				<pubDate>Thu, 02 Apr 2026 03:31:41 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/xss/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Jinja2</title>
+				<link>https://celero0.github.io/tags/jinja2/</link>
+				<pubDate>Wed, 01 Apr 2026 04:04:12 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/jinja2/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SSTI</title>
+				<link>https://celero0.github.io/tags/ssti/</link>
+				<pubDate>Wed, 01 Apr 2026 04:04:12 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/ssti/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>CVE-2023-4220</title>
+				<link>https://celero0.github.io/tags/cve-2023-4220/</link>
+				<pubDate>Sat, 14 Feb 2026 16:44:24 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/cve-2023-4220/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Fileupload</title>
+				<link>https://celero0.github.io/tags/fileupload/</link>
+				<pubDate>Sat, 31 Jan 2026 01:35:22 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/fileupload/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PathHijacking</title>
+				<link>https://celero0.github.io/tags/pathhijacking/</link>
+				<pubDate>Sat, 31 Jan 2026 01:35:22 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/pathhijacking/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>LAPS</title>
+				<link>https://celero0.github.io/tags/laps/</link>
+				<pubDate>Wed, 14 Jan 2026 21:05:56 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/laps/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Eternalblue</title>
+				<link>https://celero0.github.io/tags/eternalblue/</link>
+				<pubDate>Sat, 10 Jan 2026 03:29:08 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/eternalblue/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Metasploit</title>
+				<link>https://celero0.github.io/tags/metasploit/</link>
+				<pubDate>Sat, 10 Jan 2026 03:29:08 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/metasploit/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Docker</title>
+				<link>https://celero0.github.io/tags/docker/</link>
+				<pubDate>Sun, 07 Dec 2025 17:16:26 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/docker/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Gitea</title>
+				<link>https://celero0.github.io/tags/gitea/</link>
+				<pubDate>Sun, 07 Dec 2025 17:16:26 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/gitea/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Binwalk</title>
+				<link>https://celero0.github.io/tags/binwalk/</link>
+				<pubDate>Sat, 29 Nov 2025 23:36:29 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/binwalk/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Github</title>
+				<link>https://celero0.github.io/tags/github/</link>
+				<pubDate>Sat, 29 Nov 2025 23:36:29 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/github/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Magick</title>
+				<link>https://celero0.github.io/tags/magick/</link>
+				<pubDate>Sat, 29 Nov 2025 23:36:29 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/magick/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>3DESdecrypt</title>
+				<link>https://celero0.github.io/tags/3desdecrypt/</link>
+				<pubDate>Tue, 25 Nov 2025 23:44:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/3desdecrypt/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Below</title>
+				<link>https://celero0.github.io/tags/below/</link>
+				<pubDate>Tue, 25 Nov 2025 23:44:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/below/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Mysql</title>
+				<link>https://celero0.github.io/tags/mysql/</link>
+				<pubDate>Tue, 25 Nov 2025 23:44:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/mysql/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Roundcube</title>
+				<link>https://celero0.github.io/tags/roundcube/</link>
+				<pubDate>Tue, 25 Nov 2025 23:44:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/roundcube/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Curl</title>
+				<link>https://celero0.github.io/tags/curl/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/curl/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>DNSleakInformation</title>
+				<link>https://celero0.github.io/tags/dnsleakinformation/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/dnsleakinformation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ffuf</title>
+				<link>https://celero0.github.io/tags/ffuf/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/ffuf/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Fuzz</title>
+				<link>https://celero0.github.io/tags/fuzz/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/fuzz/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>OpenRedirect</title>
+				<link>https://celero0.github.io/tags/openredirect/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/openredirect/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Port80</title>
+				<link>https://celero0.github.io/tags/port80/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/port80/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>WEB</title>
+				<link>https://celero0.github.io/tags/web/</link>
+				<pubDate>Tue, 25 Nov 2025 23:28:19 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/web/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>IRC</title>
+				<link>https://celero0.github.io/tags/irc/</link>
+				<pubDate>Tue, 25 Nov 2025 23:24:58 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/irc/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Steghide</title>
+				<link>https://celero0.github.io/tags/steghide/</link>
+				<pubDate>Tue, 25 Nov 2025 23:24:58 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/steghide/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>ActiveMQ</title>
+				<link>https://celero0.github.io/tags/activemq/</link>
+				<pubDate>Tue, 25 Nov 2025 23:15:47 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/activemq/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>NgnixEscalation</title>
+				<link>https://celero0.github.io/tags/ngnixescalation/</link>
+				<pubDate>Tue, 25 Nov 2025 23:15:47 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/ngnixescalation/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

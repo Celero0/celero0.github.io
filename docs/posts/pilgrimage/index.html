@@ -3,7 +3,7 @@
 
 <head>
   <title>
-  Pilgrimage Machine - HackTheBox · Celero0 Blog
+  Pilgrimage Machine - HackTheBox · Celero0
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,25 +12,28 @@
 
 
 
-<meta name="author" content="CeleroRKX">
-<meta name="description" content="Esta es una máquina Linux de nivel Easy de la plataforma HackTheBox">
+<meta name="author" content="Celero0">
+<meta name="description" content="Writeup de Pilgrimage (HTB, Easy): código fuente recuperado con git-dumper, lectura de archivos con ImageMagick 7.1.0-49 mediante un PNG malicioso y escalada abusando de binwalk en un script de root.">
 <meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Pilgrimage Machine - HackTheBox">
-  <meta name="twitter:description" content="Esta es una máquina Linux de nivel Easy de la plataforma HackTheBox">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Pilgrimage Machine - HackTheBox">
+	<meta name="twitter:description" content="Writeup de Pilgrimage (HTB, Easy): código fuente recuperado con git-dumper, lectura de archivos con ImageMagick 7.1.0-49 mediante un PNG malicioso y escalada abusando de binwalk en un script de root.">
 
 <meta property="og:url" content="https://celero0.github.io/posts/pilgrimage/">
-  <meta property="og:site_name" content="Celero0 Blog">
-  <meta property="og:title" content="Pilgrimage Machine - HackTheBox">
-  <meta property="og:description" content="Esta es una máquina Linux de nivel Easy de la plataforma HackTheBox">
-  <meta property="og:locale" content="es">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2025-11-29T23:36:29+00:00">
-    <meta property="article:modified_time" content="2025-11-29T23:36:29+00:00">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Pilgrimage Machine - HackTheBox">
+	<meta property="og:description" content="Writeup de Pilgrimage (HTB, Easy): código fuente recuperado con git-dumper, lectura de archivos con ImageMagick 7.1.0-49 mediante un PNG malicioso y escalada abusando de binwalk en un script de root.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-11-29T23:36:29+00:00">
+		<meta property="article:modified_time" content="2025-11-29T23:36:29+00:00">
+		<meta property="article:tag" content="Magick">
+		<meta property="article:tag" content="Binwalk">
+		<meta property="article:tag" content="Github">
 
 
 
@@ -39,13 +42,12 @@
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.7931813641e92789c3090650cf34e053bf0a09b258f1e73ca3b5ba54e5c35b4f.css" integrity="sha256-eTGBNkHpJ4nDCQZQzzTgU78KCbJY8ec8o7W6VOXDW08=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -55,7 +57,7 @@
   
     
     
-    <link rel="stylesheet" href="/css/coder-dark.min.c170d9bb5caa71f3db9a208ff97e771abf73c1f55b67a1df27ba5666cd49fa9b.css" integrity="sha256-wXDZu1yqcfPbmiCP&#43;X53Gr9zwfVbZ6HfJ7pWZs1J&#43;ps=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -66,7 +68,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.940f835c40977fce2ddd2fd8c55eb94de7e488a3ba45c0396d26445901b77774.css" integrity="sha256-lA&#43;DXECXf84t3S/YxV65TefkiKO6RcA5bSZEWQG3d3Q=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -87,7 +89,9 @@
 
 
 
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Celero0","url":"https://celero0.github.io/"},"dateModified":"2025-11-29T23:36:29Z","datePublished":"2025-11-29T23:36:29Z","description":"Writeup de Pilgrimage (HTB, Easy): código fuente recuperado con git-dumper, lectura de archivos con ImageMagick 7.1.0-49 mediante un PNG malicioso y escalada abusando de binwalk en un script de root.","headline":"Pilgrimage Machine - HackTheBox","inLanguage":"es","keywords":"Magick, Binwalk, github","mainEntityOfPage":"https://celero0.github.io/posts/pilgrimage/"}</script>
 
 </head>
 
@@ -97,20 +101,14 @@
 
 
 <body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
-</div>
-
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
     
     <a class="navigation-title" href="https://celero0.github.io/">
-      Celero0 Blog
+      Celero0
     </a>
     
     
@@ -121,28 +119,44 @@
       <ul class="navigation-list">
         
           
+            
+            
             <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">Writeups</a>
+              <a class="navigation-link  is-active" href="/posts/" aria-current="true">Writeups</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/labs/">Labs</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/projects/">Proyectos</a>
             </li>
           
+            
+            
             <li class="navigation-item">
               <a class="navigation-link " href="/about/">About</a>
             </li>
           
         
         
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
       </ul>
     
   </section>
 </nav>
+<span id="contenido" tabindex="-1"></span>
 
 
     <div class="content">
@@ -152,9 +166,7 @@
       <header>
         <div class="post-title">
           <h1 class="title">
-            <a class="title-link" href="https://celero0.github.io/posts/pilgrimage/">
-              Pilgrimage Machine - HackTheBox
-            </a>
+            <a class="title-link" href="https://celero0.github.io/posts/pilgrimage/">Pilgrimage</a>
           </h1>
         </div>
         <div class="post-meta">
@@ -172,18 +184,55 @@
           </div>
           
           
+          <dl class="target-sheet">
+            <div><dt>Sistema</dt><dd>Linux</dd></div>
+            <div><dt>Dificultad</dt><dd><span class="diff diff-easy">Easy</span></dd></div>
+            <div><dt>Tipo</dt><dd>Máquina</dd></div>
+          </dl>
+          
+          
+          
+          
+          <ul class="post-tags" aria-label="Tags">
+            <li><a href="/tags/magick/">Magick</a></li><li><a href="/tags/binwalk/">Binwalk</a></li><li><a href="/tags/github/">Github</a></li>
+          </ul>
           
         </div>
       </header>
 
       <div class="post-content">
         
-        <hr>
-<ul>
-<li>Tags: #Linux #Magick #Binwalk #github</li>
-</ul>
-<hr>
-<h1 id="enumeración-nmap">
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#enumeración-nmap">Enumeración Nmap</a></li>
+    <li><a href="#enumeración-http-puerto-80">Enumeración HTTP puerto 80</a></li>
+    <li><a href="#enumeración-github">Enumeración Github</a>
+      <ul>
+        <li><a href="#entorno-virtual-en-python">Entorno virtual en python</a></li>
+      </ul>
+    </li>
+    <li><a href="#explotando-imagemagick-710-49">Explotando ImageMagick 7.1.0-49</a>
+      <ul>
+        <li><a href="#dependencias">Dependencias</a></li>
+        <li><a href="#creación-de-png-malicioso">Creación de Png Malicioso</a></li>
+        <li><a href="#verificamos-el-archivo-malicioso">Verificamos el archivo malicioso</a></li>
+        <li><a href="#subimos-el-archivo-malicioso-a-la-web">Subimos el archivo malicioso a la web</a></li>
+        <li><a href="#leemos-el-contenido">Leemos el contenido</a></li>
+        <li><a href="#transformar-el-contenido">Transformar el contenido</a></li>
+      </ul>
+    </li>
+    <li><a href="#extrayendo-credenciales-desde-database">Extrayendo credenciales desde database</a></li>
+    <li><a href="#escalada-de-privilegios">Escalada de privilegios</a>
+      <ul>
+        <li><a href="#explotar-vulnerabilidad">Explotar vulnerabilidad</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+        <h1 id="enumeración-nmap">
   Enumeración Nmap
   <a class="heading-link" href="#enumeraci%c3%b3n-nmap">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
@@ -191,11 +240,11 @@
   </a>
 </h1>
 <p><strong>Comando:</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.11.219 -oG allPorts
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.11.219 -oG allPorts
 </span></span></code></pre></div><p>En el escaneo vemos el dominio <code>pilgrimage.htb</code></p>
-<img src="/images/Pasted image 20251103181357.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Enumeración Nmap" width="677" height="217" decoding="async" src="/images/Pasted image 20251103181357.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Procederemos a agregarlo a nuestro <code>/etc/hosts</code></p>
-<img src="/images/Pasted image 20251103181502.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Enumeración Nmap" width="536" height="148" loading="lazy" decoding="async" src="/images/Pasted image 20251103181502.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="enumeración-http-puerto-80">
   Enumeración HTTP puerto 80
   <a class="heading-link" href="#enumeraci%c3%b3n-http-puerto-80">
@@ -204,11 +253,11 @@
   </a>
 </h1>
 <p>Viendo la página web, vemos que podemos subir archivos, al parecer imagenes y que estas se editan</p>
-<img src="/images/Pasted image 20251103181756.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Enumeración HTTP puerto 80" width="1914" height="874" loading="lazy" decoding="async" src="/images/Pasted image 20251103181756.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Nos registraremos con las credenciales <code>rkx:rkx</code> y al loguearnos nos lleva al <code>dashboard.php</code></p>
-<img src="/images/Pasted image 20251103181902.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Enumeración HTTP puerto 80" width="1884" height="595" loading="lazy" decoding="async" src="/images/Pasted image 20251103181902.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Revisando la web, no encontramos nada interesante, por tanto seguimos enumerando directorios con <code>fuzz</code> con el siguiente comando</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffuf -u http://pilgrimage.htb/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -t <span style="color:#a5d6ff">100</span> -fs <span style="color:#a5d6ff">7621</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffuf -u http://pilgrimage.htb/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -t <span style="color:#a5d6ff">100</span> -fs <span style="color:#a5d6ff">7621</span>
 </span></span></code></pre></div><h1 id="enumeración-github">
   Enumeración Github
   <a class="heading-link" href="#enumeraci%c3%b3n-github">
@@ -218,10 +267,10 @@
 </h1>
 <p>#github</p>
 <p>Y encontramos el directorio <code>.git</code> de github</p>
-<img src="/images/Pasted image 20251103214438.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Enumeración Github" width="696" height="99" loading="lazy" decoding="async" src="/images/Pasted image 20251103214438.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Para enumerar github descargaremos el siguiente recurso de github</p>
 <p><code>https://github.com/arthaud/git-dumper</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/arthaud/git-dumper
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/arthaud/git-dumper
 </span></span></code></pre></div><h2 id="entorno-virtual-en-python">
   Entorno virtual en python
   <a class="heading-link" href="#entorno-virtual-en-python">
@@ -230,19 +279,19 @@
   </a>
 </h2>
 <p>Se crea un entorno virtual para no instalar librerías innecesarias que pueden generar conflictos en nuestro sistema</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv .venv
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 -m venv .venv
 </span></span><span style="display:flex;"><span>source .venv/bin/activate
 </span></span><span style="display:flex;"><span>pip install -r requirements.txt
 </span></span></code></pre></div><p>Usamos git-dumper de la siguiente forma</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 git_dumper.py http://pilgrimage.htb/.git git
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 git_dumper.py http://pilgrimage.htb/.git git
 </span></span></code></pre></div><p>para salir del entorno virtual usar</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>deactivate
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>deactivate
 </span></span></code></pre></div><p>Haciendo un tree al recurso que descargamos con git-dumper tenemos lo siguiente</p>
-<img src="/images/Pasted image 20251103221052.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Entorno virtual en python" width="289" height="661" loading="lazy" decoding="async" src="/images/Pasted image 20251103221052.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Vemos que se está usando <code>magick</code> para hacer la transformación de la imagen, con la bandera <code>-version</code> vemos la versión</p>
-<img src="/images/Pasted image 20251103221203.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Entorno virtual en python" width="1192" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20251103221203.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Además si vemos el archivo <code>login.php</code>, nos muestra la ruta que alberga la base de datos sqlite, en este caso <code>/var/db/pilgrimage</code></p>
-<img src="/images/Pasted image 20251103222027.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Entorno virtual en python" width="836" height="89" loading="lazy" decoding="async" src="/images/Pasted image 20251103222027.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="explotando-imagemagick-710-49">
   Explotando ImageMagick 7.1.0-49
   <a class="heading-link" href="#explotando-imagemagick-710-49">
@@ -252,9 +301,9 @@
 </h1>
 <p>Buscando por vulnerabilidades a la versión de magick encontramos un information disclosure.</p>
 <p>La vulnerabilidad consiste en insertar una ruta en los metadatos de una imagen con extensión .png, luego al subir la imagen y tratarse con <code>ImageMagick 7.1.0-49</code> podemos descargar el archivo tratado, y al usar <code>exiv2</code> leer la ruta en hexadecimal.</p>
-<img src="/images/Pasted image 20251103221500.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Explotando ImageMagick 7.1.0-49" width="885" height="675" loading="lazy" decoding="async" src="/images/Pasted image 20251103221500.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Buscando por un PoC para la CVE-2022-44268, encontramos el siguiente PoC en github</p>
-<img src="/images/Pasted image 20251103221543.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Explotando ImageMagick 7.1.0-49" width="1239" height="809" loading="lazy" decoding="async" src="/images/Pasted image 20251103221543.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="dependencias">
   Dependencias
   <a class="heading-link" href="#dependencias">
@@ -271,11 +320,11 @@
   </a>
 </h2>
 <p>Primeramente descargar un archivo .png cualquiera</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wget https://w7.pngwing.com/pngs/151/483/png-transparent-brown-tabby-cat-cat-dog-kitten-pet-sitting-the-waving-cat-animals-cat-like-mammal-pet-thumbnail.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wget https://w7.pngwing.com/pngs/151/483/png-transparent-brown-tabby-cat-cat-dog-kitten-pet-sitting-the-waving-cat-animals-cat-like-mammal-pet-thumbnail.png
 </span></span></code></pre></div><p>Renombramos el archivo por comodidad a <code>gato.png</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mv png-transparent-brown-tabby-cat-cat-dog-kitten-pet-sitting-the-waving-cat-animals-cat-like-mammal-pet-thumbnail.png gato.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mv png-transparent-brown-tabby-cat-cat-dog-kitten-pet-sitting-the-waving-cat-animals-cat-like-mammal-pet-thumbnail.png gato.png
 </span></span></code></pre></div><p>Creamos el archivo <code>pngout.png</code> malicioso</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pngcrush -text a <span style="color:#a5d6ff">&#34;profile&#34;</span> <span style="color:#a5d6ff">&#34;/var/db/pilgrimage&#34;</span> gato.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pngcrush -text a <span style="color:#a5d6ff">&#34;profile&#34;</span> <span style="color:#a5d6ff">&#34;/var/db/pilgrimage&#34;</span> gato.png
 </span></span></code></pre></div><h2 id="verificamos-el-archivo-malicioso">
   Verificamos el archivo malicioso
   <a class="heading-link" href="#verificamos-el-archivo-malicioso">
@@ -284,9 +333,9 @@
   </a>
 </h2>
 <p>Para verificar si creamos bien el archivo malicioso usamos</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exiv2 -pS pngout.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exiv2 -pS pngout.png
 </span></span></code></pre></div><p>y tenemos lo siguiente</p>
-<img src="/images/Pasted image 20251103222516.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Verificamos el archivo malicioso" width="749" height="203" loading="lazy" decoding="async" src="/images/Pasted image 20251103222516.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="subimos-el-archivo-malicioso-a-la-web">
   Subimos el archivo malicioso a la web
   <a class="heading-link" href="#subimos-el-archivo-malicioso-a-la-web">
@@ -294,9 +343,9 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<img src="/images/Pasted image 20251103222553.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Subimos el archivo malicioso a la web" width="1560" height="358" loading="lazy" decoding="async" src="/images/Pasted image 20251103222553.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Descargamos la imagen una vez convertida</p>
-<img src="/images/Pasted image 20251103222612.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Subimos el archivo malicioso a la web" width="949" height="648" loading="lazy" decoding="async" src="/images/Pasted image 20251103222612.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="leemos-el-contenido">
   Leemos el contenido
   <a class="heading-link" href="#leemos-el-contenido">
@@ -305,18 +354,18 @@
   </a>
 </h2>
 <p>Para leer el contenido usamos el siguiente comando, recordar que el output es en hexadecimal</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>identify -verbose 69095618b889b.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>identify -verbose 69095618b889b.png
 </span></span></code></pre></div><p>El contenido que nos muestra es bastante largo, ya que es una base de datos</p>
-<img src="/images/Pasted image 20251103222801.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Leemos el contenido" width="618" height="843" loading="lazy" decoding="async" src="/images/Pasted image 20251103222801.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>A nosotros lo que nos interesa es el contenido que está en <code>Raw profile type:</code>, por tanto filtraremos por la primera línea completa de la siguiente forma:</p>
-<img src="/images/Pasted image 20251103222911.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Leemos el contenido" width="593" height="75" loading="lazy" decoding="async" src="/images/Pasted image 20251103222911.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Luego para ver las demás lineas de abajo tenemos la flag <code>-A [número]</code></p>
 <p>con -A 570 tenemos lo siguiente</p>
-<img src="/images/Pasted image 20251103223031.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Leemos el contenido" width="651" height="326" loading="lazy" decoding="async" src="/images/Pasted image 20251103223031.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>y con -A 569 muestra lo siguiente</p>
-<img src="/images/Pasted image 20251103223056.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Leemos el contenido" width="598" height="312" loading="lazy" decoding="async" src="/images/Pasted image 20251103223056.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Por tanto utilizaremos -A 569 para tomar todo el contenido</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>identify -verbose 69095618b889b.png | grep -A <span style="color:#a5d6ff">569</span> <span style="color:#a5d6ff">&#34;53514c69&#34;</span> &gt; hex.txt
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>identify -verbose 69095618b889b.png | grep -A <span style="color:#a5d6ff">569</span> <span style="color:#a5d6ff">&#34;53514c69&#34;</span> &gt; hex.txt
 </span></span></code></pre></div><h2 id="transformar-el-contenido">
   Transformar el contenido
   <a class="heading-link" href="#transformar-el-contenido">
@@ -325,9 +374,9 @@
   </a>
 </h2>
 <p>Para transformar desde hexadecimal a texto legible usaremos <code>xxd</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xxd -r -p hex.txt &gt; database.db
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xxd -r -p hex.txt &gt; database.db
 </span></span></code></pre></div><p>Teniendo lo siguiente</p>
-<img src="/images/Pasted image 20251103223349.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Transformar el contenido" width="1315" height="121" loading="lazy" decoding="async" src="/images/Pasted image 20251103223349.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="extrayendo-credenciales-desde-database">
   Extrayendo credenciales desde database
   <a class="heading-link" href="#extrayendo-credenciales-desde-database">
@@ -336,11 +385,11 @@
   </a>
 </h1>
 <p>Teniendo la base de datos que obtuvimos gracias a la vulnerabilidad la procedemos a leer con <code>sqlite3</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sqlite3 database.db
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sqlite3 database.db
 </span></span><span style="display:flex;"><span>.tables
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">select</span> * from users;
 </span></span></code></pre></div><p>y obtenemos las siguientes credenciales: <code>emily|abigchonkyboi123</code></p>
-<img src="/images/Pasted image 20251103223558.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Extrayendo credenciales desde database" width="381" height="138" loading="lazy" decoding="async" src="/images/Pasted image 20251103223558.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h1 id="escalada-de-privilegios">
   Escalada de privilegios
   <a class="heading-link" href="#escalada-de-privilegios">
@@ -349,15 +398,15 @@
   </a>
 </h1>
 <p>Nos conectamos por <code>ssh</code> con las credenciales obtenidas, y leemos la flag de <code>user.txt</code></p>
-<img src="/images/Pasted image 20251103223700.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Escalada de privilegios" width="629" height="258" loading="lazy" decoding="async" src="/images/Pasted image 20251103223700.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Buscando por los procesos que se ejecutan en la máquina víctima con <code>ps -aux</code> encontramos el siguiente script <code>/usr/sbin/malwarescan.sh</code> que lo ejecuta root</p>
-<img src="/images/Pasted image 20251103230938.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Escalada de privilegios" width="1391" height="170" loading="lazy" decoding="async" src="/images/Pasted image 20251103230938.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Viendo el script en cuestión tenemos que ejecuta <code>inotifywait</code> en la ruta <code>/var/www/pilgrimage.htb/shrunk</code> y luego utiliza <code>binwalk</code></p>
-<img src="/images/Pasted image 20251103231027.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Escalada de privilegios" width="1355" height="321" loading="lazy" decoding="async" src="/images/Pasted image 20251103231027.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Buscando vulnerabilidades de las herramientas que se utilizan encontramos la siguiente de <code>binwalk</code></p>
-<img src="/images/Pasted image 20251103231235.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Escalada de privilegios" width="850" height="604" loading="lazy" decoding="async" src="/images/Pasted image 20251103231235.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Buscando específicamente por el <code>CVE-2022-4510</code> encontramos el siguiente script en github <code>https://github.com/adhikara13/CVE-2022-4510-WalkingPath</code></p>
-<img src="/images/Pasted image 20251103231330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Escalada de privilegios" width="1230" height="446" loading="lazy" decoding="async" src="/images/Pasted image 20251103231330.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="explotar-vulnerabilidad">
   Explotar vulnerabilidad
   <a class="heading-link" href="#explotar-vulnerabilidad">
@@ -367,18 +416,30 @@
 </h2>
 <p>Para explotar la vulnerabilidad debemos pasar el script descargado y una imagen png a la máquina víctima</p>
 <p>Una vez descargadas las almacenamos en la carpeta que está analizando binwalk, en este caso <code>/var/www/pilgrimage.htb/shrunk</code></p>
-<img src="/images/Pasted image 20251103231508.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Explotar vulnerabilidad" width="552" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20251103231508.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora corremos el script de la siguiente forma:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 walkingpath.py command --command <span style="color:#a5d6ff">&#34;chmod u+s /usr/bin/bash&#34;</span> gato.png
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python3 walkingpath.py command --command <span style="color:#a5d6ff">&#34;chmod u+s /usr/bin/bash&#34;</span> gato.png
 </span></span></code></pre></div><p>Y lo que hará es dar permiso SUUID a la bash</p>
-<img src="/images/Pasted image 20251103231616.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Explotar vulnerabilidad" width="1249" height="119" loading="lazy" decoding="async" src="/images/Pasted image 20251103231616.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Ahora con <code>bash -p</code> accedemos a los privilegios de root y podemos leer la flag de <code>root.txt</code></p>
-<img src="/images/Pasted image 20251103231659.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Pilgrimage Machine: Explotar vulnerabilidad" width="644" height="140" loading="lazy" decoding="async" src="/images/Pasted image 20251103231659.png" style="width:100%; height:auto; display:block; margin:auto;">
 
       </div>
 
 
       <footer>
+        <nav class="prevnext" aria-label="Más writeups">
+    <a class="prevnext-link prev" href="/posts/outbound/">
+      <span class="prevnext-label">Writeup anterior</span>
+      <span class="prevnext-name">Outbound</span>
+      <span class="diff diff-easy">Easy</span>
+    </a>
+    <a class="prevnext-link next" href="/posts/busqueda/">
+      <span class="prevnext-label">Writeup siguiente</span>
+      <span class="prevnext-name">Busqueda</span>
+      <span class="diff diff-easy">Easy</span>
+    </a>
+  </nav>
         
 
 
@@ -404,7 +465,7 @@
       2025 -
     
     2026
-     CeleroRKX 
+     Celero0 
     ·
     
     Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
@@ -425,6 +486,11 @@
   
   
   <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
   
   
 

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <title>
+  Troubleshooting de Routing: EIGRP, OSPF y BGP · Celero0
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Celero0">
+<meta name="description" content="Diagnóstico por tickets de interfaces, EIGRP named, OSPF multiárea, sesiones BGP, rutas por defecto y summarización.">
+<meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Troubleshooting de Routing: EIGRP, OSPF y BGP">
+	<meta name="twitter:description" content="Diagnóstico por tickets de interfaces, EIGRP named, OSPF multiárea, sesiones BGP, rutas por defecto y summarización.">
+
+<meta property="og:url" content="https://celero0.github.io/labs/lab-troubleshooting-routing/">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Troubleshooting de Routing: EIGRP, OSPF y BGP">
+	<meta property="og:description" content="Diagnóstico por tickets de interfaces, EIGRP named, OSPF multiárea, sesiones BGP, rutas por defecto y summarización.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="labs">
+		<meta property="article:published_time" content="2026-12-02T12:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-02T12:00:00+00:00">
+
+
+
+
+<link rel="canonical" href="https://celero0.github.io/labs/lab-troubleshooting-routing/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-dark">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://celero0.github.io/">
+      Celero0
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Writeups</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link  is-active" href="/labs/" aria-current="true">Labs</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">Proyectos</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/about/">About</a>
+            </li>
+          
+        
+        
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
+      </ul>
+    
+  </section>
+</nav>
+<span id="contenido" tabindex="-1"></span>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="https://celero0.github.io/labs/lab-troubleshooting-routing/">
+              Troubleshooting de Routing: EIGRP, OSPF y BGP
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-12-02T12:00:00Z">
+                2 de diciembre de 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              8 minutos de lectura.
+            </span>
+          </div>
+          
+          
+          
+        </div>
+      </header>
+
+      <div class="post-content">
+        
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-interfaces-y-direccionamiento">1. Interfaces y direccionamiento</a></li>
+        <li><a href="#2-eigrp-named-en-la-sede-principal">2. EIGRP named en la sede principal</a></li>
+        <li><a href="#3-ibgp-en-el-as-100">3. iBGP en el AS 100</a></li>
+        <li><a href="#4-ruta-por-defecto-en-el-borde">4. Ruta por defecto en el borde</a></li>
+        <li><a href="#5-ospf-en-la-sede-remota">5. OSPF en la sede remota</a></li>
+        <li><a href="#6-bgp-en-la-sede-remota">6. BGP en la sede remota</a></li>
+        <li><a href="#7-resúmenes-de-eigrp">7. Resúmenes de EIGRP</a></li>
+        <li><a href="#8-área-ospf-totalmente-stub">8. Área OSPF totalmente stub</a></li>
+        <li><a href="#9-anuncio-de-loopbacks-y-next-hop-bgp">9. Anuncio de loopbacks y next-hop BGP</a></li>
+        <li><a href="#10-ocultar-la-loopback-66-fuera-del-área">10. Ocultar la loopback 66 fuera del área</a></li>
+        <li><a href="#11-exportación-del-igp-mediante-route-maps">11. Exportación del IGP mediante route-maps</a></li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#interfaces-y-planos-de-control">Interfaces y planos de control</a></li>
+        <li><a href="#objetivos-de-los-tickets">Objetivos de los tickets</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </details>
+        <hr>
+<ul>
+<li>Tags: #Troubleshooting #EIGRP #OSPF #BGP #Redistribución</li>
+</ul>
+<hr>
+<h1 id="introducción">
+  Introducción
+  <a class="heading-link" href="#introducci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>Este ejercicio practica <strong>troubleshooting por capas y por tickets</strong>. La topología conecta una sede EIGRP/iBGP AS 100 con otra OSPF/iBGP AS 300 a través de un ISP AS 200.</p>
+<p>El objetivo es recuperar conectividad sin introducir cambios indiscriminados: verificar primero interfaces y direccionamiento, después vecindades IGP, luego BGP y finalmente redistribución y políticas de routing.</p>
+<ul>
+<li><strong>R1, R2 y R3</strong>: EIGRP named AS 1 e iBGP AS 100.</li>
+<li><strong>ISP</strong>: eBGP AS 200.</li>
+<li><strong>R4, R5 y R6</strong>: iBGP AS 300; OSPF área 0 y área 1.</li>
+<li><strong>R5</strong>: ABR hacia el área aislada de R6.</li>
+</ul>
+<p>Los errores descritos en el desarrollo pertenecen al escenario de diagnóstico: cada intervención identifica un síntoma y aplica una solución concreta.</p>
+<h1 id="topología">
+  Topología
+  <a class="heading-link" href="#topolog%c3%ada">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Topología" width="1822" height="695" decoding="async" src="/images/Pasted image 20251027153524.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h1 id="requerimientos">
+  Requerimientos
+  <a class="heading-link" href="#requerimientos">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<ul>
+<li>Recuperar vecindades EIGRP, OSPF y BGP.</li>
+<li>Ajustar interfaces pasivas y anuncios de red.</li>
+<li>Sumarizar las loopbacks y revisar balanceo EIGRP.</li>
+<li>Restringir el área aislada a una ruta por defecto para destinos externos.</li>
+<li>Ocultar la loopback 66 fuera de su área.</li>
+<li>Exportar el IGP a BGP mediante mapas de rutas.</li>
+</ul>
+<h1 id="desarrollo">
+  Desarrollo
+  <a class="heading-link" href="#desarrollo">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="1-interfaces-y-direccionamiento">
+  1. Interfaces y direccionamiento
+  <a class="heading-link" href="#1-interfaces-y-direccionamiento">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Primeramente Verificaremos IPs, interfaces encendidas, y además veremos que están correctamente los puertos que aparecen en el diagrama.</p>
+<h3 id="interfaz-apagada">
+  Interfaz apagada
+  <a class="heading-link" href="#interfaz-apagada">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>R1 tiene la interfaz e0/0 y e0/1 apagada</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/1
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="interfaz-mal-notificada">
+  Interfaz mal notificada
+  <a class="heading-link" href="#interfaz-mal-notificada">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="700" height="429" loading="lazy" decoding="async" src="/images/Pasted image 20251027153605.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="785" height="523" loading="lazy" decoding="async" src="/images/Pasted image 20251027153617.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p>No usaremos e0/1, se utiliza s1/0.
+No usaremos e0/2, se utiliza s1/1.</p>
+<h3 id="r5-interfaz-mal">
+  R5 interfaz mal
+  <a class="heading-link" href="#r5-interfaz-mal">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="341" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20251027154302.png" style="width:100%; height:auto; display:block; margin:auto;">
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>int e0/1
+</span></span><span style="display:flex;"><span>no ip add 192.168.45.5 255.255.255.0
+</span></span><span style="display:flex;"><span>no ip ospf dead-interval <span style="color:#a5d6ff">39</span>
+</span></span><span style="display:flex;"><span>shutdown
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int se1/0
+</span></span><span style="display:flex;"><span>ip add 192.168.45.5 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="891" height="23" loading="lazy" decoding="async" src="/images/Pasted image 20251027155037.png" style="width:100%; height:auto; display:block; margin:auto;">
+```bash
+conf t
+int e0/2
+no ip add 192.168.56.5 255.255.255.0
+shutdown
+ex
+int se1/1
+ip add 192.168.56.5 255.255.255.0
+no shut
+ex
+```
+<h3 id="r6-interfaz-mal">
+  R6 interfaz mal
+  <a class="heading-link" href="#r6-interfaz-mal">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R6 interfaz mal" width="440" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20251027154603.png" style="width:100%; height:auto; display:block; margin:auto;">
+```bash
+en
+conf t
+int e0/2
+no ip add 192.168.56.6 255.255.255.0
+shutdown
+ex
+int se1/1
+ip add 192.168.56.6 255.255.255.0
+no shut
+ex
+```
+<h2 id="2-eigrp-named-en-la-sede-principal">
+  2. EIGRP named en la sede principal
+  <a class="heading-link" href="#2-eigrp-named-en-la-sede-principal">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Vamos a empezar solucionando EIGRP named de esta parte de la red
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="858" height="684" loading="lazy" decoding="async" src="/images/Pasted image 20251027155341.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<p>haremos primeramente un show run para buscar error</p>
+<p>Encontramos 2 errores en  R1:</p>
+<p>1- Están mal declaradas las interfaces pasivas, se declaran todas.</p>
+<p>2- Las redes están mal declaradas.</p>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="560" height="348" loading="lazy" decoding="async" src="/images/Pasted image 20251027155417.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p>SOLUCIÓN: Están mal declaradas las interfaces pasivas, se declaran todas.</p>
+<h3 id="r1">
+  R1
+  <a class="heading-link" href="#r1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp TSHOOT
+</span></span><span style="display:flex;"><span>address-family ipv4 unicast autonomous-system <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>af-interface default
+</span></span><span style="display:flex;"><span>no passive-inter
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>af-interface l1
+</span></span><span style="display:flex;"><span>passive-inter
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>af-interface l11
+</span></span><span style="display:flex;"><span>passive-inter
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>SOLUCIÓN: Las redes están mal declaradas.</p>
+<h3 id="r1-1">
+  R1
+  <a class="heading-link" href="#r1-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp TSHOOT
+</span></span><span style="display:flex;"><span>address-family ipv4 unicast autonomous-system <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>no network 192.168.12.0 0.0.0.0
+</span></span><span style="display:flex;"><span>no network 192.168.13.0 0.0.0.0
+</span></span><span style="display:flex;"><span>network 192.168.12.1 0.0.0.0
+</span></span><span style="display:flex;"><span>network 192.168.13.1 0.0.0.0
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>En R3 encontramos dos errores:</p>
+<p>1- Pasivas no declaradas.</p>
+<p>2- Red 192.168.13.0/24 mal declarada
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R1" width="546" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20251027184825.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<h3 id="r3">
+  R3
+  <a class="heading-link" href="#r3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp TSHOOT
+</span></span><span style="display:flex;"><span>address-family ipv4 unicast autonomous-system <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>no network 192.168.13.0 0.0.0.0
+</span></span><span style="display:flex;"><span>network 192.168.13.3 0.0.0.0
+</span></span><span style="display:flex;"><span>af-interface l3
+</span></span><span style="display:flex;"><span>passive-inter
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>af-interface l33
+</span></span><span style="display:flex;"><span>passive-inter
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="3-ibgp-en-el-as-100">
+  3. iBGP en el AS 100
+  <a class="heading-link" href="#3-ibgp-en-el-as-100">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Se revisa primero el AS 100 y su conexión hacia el ISP.</p>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="1372" height="752" loading="lazy" decoding="async" src="/images/Pasted image 20251027185136.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p>En R1 encontramos un error:</p>
+<p>1- La red 192.168.13.3 le cambian el AS de BGP</p>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="461" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20251027191358.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h3 id="r1-2">
+  R1
+  <a class="heading-link" href="#r1-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>no neighbor 192.168.13.3 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.13.3 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>En R3 encontramos un error:</p>
+<p>1- La red 192.168.23.2  tiene cambiado el AS, tiene 200 y es 100</p>
+<h3 id="r3-1">
+  R3
+  <a class="heading-link" href="#r3-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>no neighbor 192.168.23.2 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.23.2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="router-isp">
+  Router ISP
+  <a class="heading-link" href="#router-isp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>En el ISP se definen las sesiones eBGP hacia ambos sistemas autónomos de clientes.</p>
+<h3 id="isp">
+  ISP
+  <a class="heading-link" href="#isp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>bgp router-id 7.7.7.7
+</span></span><span style="display:flex;"><span>neighbor 209.50.0.2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.2 remote-as <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="4-ruta-por-defecto-en-el-borde">
+  4. Ruta por defecto en el borde
+  <a class="heading-link" href="#4-ruta-por-defecto-en-el-borde">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Hacer: show run | sec rou</p>
+<p>Ver que router ISP tiene la ruta por defecto
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="398" height="146" loading="lazy" decoding="async" src="/images/Pasted image 20251027193603.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<p>Pero R2 no tiene ruta
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="559" height="358" loading="lazy" decoding="async" src="/images/Pasted image 20251027193628.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<p>Por tanto agregaremos la ruta en R2</p>
+<h3 id="r2">
+  R2
+  <a class="heading-link" href="#r2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 Ethernet0/1 209.50.0.1
+</span></span></code></pre></div><p>Volvemos a realizar el Paso 2 en la otra red</p>
+<h2 id="5-ospf-en-la-sede-remota">
+  5. OSPF en la sede remota
+  <a class="heading-link" href="#5-ospf-en-la-sede-remota">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>En R5 la red 192.168.45.0/24 están mal declarada, el área que está puesta es 1, y debería ser 0.</p>
+<h3 id="r5">
+  R5
+  <a class="heading-link" href="#r5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>no network 192.168.45.5 0.0.0.0 area <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>network 192.168.45.5 0.0.0.0 area <span style="color:#a5d6ff">0</span>
+</span></span></code></pre></div><p>en R6 no están declaradas las interfaces pasivas</p>
+<h3 id="r6">
+  R6
+  <a class="heading-link" href="#r6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>passive-inter l6
+</span></span><span style="display:flex;"><span>passive-inter l66
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="6-bgp-en-la-sede-remota">
+  6. BGP en la sede remota
+  <a class="heading-link" href="#6-bgp-en-la-sede-remota">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>en R4 no está declarada la ruta de eBGP</p>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 6. BGP en la sede remota" width="424" height="165" loading="lazy" decoding="async" src="/images/Pasted image 20251027205052.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h3 id="r4">
+  R4
+  <a class="heading-link" href="#r4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.1 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>En R5 no tiene nada configurado de bgp</p>
+<h3 id="r5-1">
+  R5
+  <a class="heading-link" href="#r5-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>bgp router-id 5.5.5.5
+</span></span><span style="display:flex;"><span>neighbor 192.168.45.4 remote-as <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.56.6 remote-as <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="7-resúmenes-de-eigrp">
+  7. Resúmenes de EIGRP
+  <a class="heading-link" href="#7-res%c3%bamenes-de-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="r2-1">
+  R2
+  <a class="heading-link" href="#r2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router eigrp TSHOOT
+</span></span><span style="display:flex;"><span>address-family ipv4 unicast autonomous-system <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>af-interface e0/0
+</span></span><span style="display:flex;"><span>summary-address 11.11.0.0 255.255.224.0
+</span></span><span style="display:flex;"><span>summary-address 33.33.32.0 255.255.252.0
+</span></span><span style="display:flex;"><span>exit-af-interface
+</span></span><span style="display:flex;"><span>af-interface e0/2
+</span></span><span style="display:flex;"><span>summary-address 11.11.0.0 255.255.224.0
+</span></span><span style="display:flex;"><span>summary-address 33.33.32.0 255.255.252.0
+</span></span><span style="display:flex;"><span>exit-af-interface
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>exit
+</span></span></code></pre></div><h2 id="8-área-ospf-totalmente-stub">
+  8. Área OSPF totalmente stub
+  <a class="heading-link" href="#8-%c3%a1rea-ospf-totalmente-stub">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>El área 1 conserva sus rutas internas, pero recibe solo una ruta por defecto para destinos externos al área. R5 es el ABR y R6 el router interno.</p>
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 8. Área OSPF totalmente stub" width="885" height="494" loading="lazy" decoding="async" src="/images/Pasted image 20251027212259.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p>Para esto tenemos que poner el área más aislado como stub</p>
+<p>En el Router Borde de áreas debemos utilzar los siguientes comandos</p>
+<h3 id="r5-2">
+  R5
+  <a class="heading-link" href="#r5-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>area <span style="color:#a5d6ff">1</span> stub no-summary
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>y en el Router Aislado el siguient comando</p>
+<h3 id="r6-1">
+  R6
+  <a class="heading-link" href="#r6-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>area <span style="color:#a5d6ff">1</span> stub
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="9-anuncio-de-loopbacks-y-next-hop-bgp">
+  9. Anuncio de loopbacks y next-hop BGP
+  <a class="heading-link" href="#9-anuncio-de-loopbacks-y-next-hop-bgp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Las loopbacks deben existir en la tabla local antes de anunciarlas. En R1 y R3 se anuncian los prefijos de prueba; R2 reescribe el next-hop de las rutas externas hacia sus vecinos iBGP.</p>
+<h3 id="r1-3">
+  R1
+  <a class="heading-link" href="#r1-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>network 11.11.11.1 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>network 11.11.21.1 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>neighbor 192.168.12.2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r3-2">
+  R3
+  <a class="heading-link" href="#r3-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>network 33.33.33.3 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>network 33.33.34.3 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>neighbor 192.168.13.1 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r2-2">
+  R2
+  <a class="heading-link" href="#r2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.12.1 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.23.3 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 209.50.0.1 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.12.1 next-hop-self
+</span></span><span style="display:flex;"><span>neighbor 192.168.23.3 next-hop-self
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r4-1">
+  R4
+  <a class="heading-link" href="#r4-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.45.5 remote-as <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.45.5 next-hop-self
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="r6-2">
+  R6
+  <a class="heading-link" href="#r6-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>bgp router-id 6.6.6.6
+</span></span><span style="display:flex;"><span>neighbor 192.168.56.5 remote-as <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>network 192.168.60.6 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>La sede OSPF utiliza R5 como reflector para no depender de un camino iBGP R4–R6 a través de un área totalmente stub.</p>
+<h3 id="r5-3">
+  R5
+  <a class="heading-link" href="#r5-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>neighbor 192.168.45.4 route-reflector-client
+</span></span><span style="display:flex;"><span>neighbor 192.168.56.6 route-reflector-client
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="10-ocultar-la-loopback-66-fuera-del-área">
+  10. Ocultar la loopback 66 fuera del área
+  <a class="heading-link" href="#10-ocultar-la-loopback-66-fuera-del-%c3%a1rea">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>R5 puede suprimir el anuncio interárea de una ruta específica con <code>area range not-advertise</code>, sin distribute-list, prefix-list ni route-map.</p>
+<h3 id="r5-4">
+  R5
+  <a class="heading-link" href="#r5-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>area <span style="color:#a5d6ff">1</span> range 192.168.66.6 255.255.255.255 not-advertise
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="11-exportación-del-igp-mediante-route-maps">
+  11. Exportación del IGP mediante route-maps
+  <a class="heading-link" href="#11-exportaci%c3%b3n-del-igp-mediante-route-maps">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Los routers de borde exportan únicamente prefijos propios. No se redistribuye BGP de vuelta al IGP de forma indiscriminada: las sedes utilizan una ruta por defecto para salir.</p>
+<h3 id="r2-3">
+  R2
+  <a class="heading-link" href="#r2-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list SEDE-EIGRP permit 11.11.0.0/19
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-EIGRP permit 33.33.32.0/22
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-EIGRP permit 192.168.12.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-EIGRP permit 192.168.13.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-EIGRP permit 192.168.23.0/24
+</span></span><span style="display:flex;"><span>route-map EXPORTAR-EIGRP permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ip address prefix-list SEDE-EIGRP
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">1</span> route-map EXPORTAR-EIGRP
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router eigrp TSHOOT
+</span></span><span style="display:flex;"><span>address-family ipv4 unicast autonomous-system <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>af-topology base
+</span></span><span style="display:flex;"><span>redistribute static metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span>
+</span></span><span style="display:flex;"><span>variance <span style="color:#a5d6ff">2</span>
+</span></span><span style="display:flex;"><span>exit-af-topology
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>exit
+</span></span></code></pre></div><h3 id="r4-2">
+  R4
+  <a class="heading-link" href="#r4-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list SEDE-OSPF permit 192.168.45.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-OSPF permit 192.168.56.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list SEDE-OSPF permit 192.168.60.6/32
+</span></span><span style="display:flex;"><span>route-map EXPORTAR-OSPF permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ip address prefix-list SEDE-OSPF
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">300</span>
+</span></span><span style="display:flex;"><span>redistribute ospf <span style="color:#a5d6ff">1</span> route-map EXPORTAR-OSPF
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ip route 0.0.0.0 0.0.0.0 219.50.0.1
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>default-information originate
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p><code>variance 2</code> solo incorpora alternativas que cumplan la condición de factibilidad de EIGRP. Comprueba la distancia reportada antes de esperar balanceo por caminos de distinta métrica.</p>
+<h1 id="verificación">
+  Verificación
+  <a class="heading-link" href="#verificaci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="interfaces-y-planos-de-control">
+  Interfaces y planos de control
+  <a class="heading-link" href="#interfaces-y-planos-de-control">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip interface brief
+</span></span><span style="display:flex;"><span>show ip protocols
+</span></span><span style="display:flex;"><span>show eigrp address-family ipv4 neighbors
+</span></span><span style="display:flex;"><span>show ip ospf neighbor
+</span></span><span style="display:flex;"><span>show ip bgp summary
+</span></span><span style="display:flex;"><span>show ip route
+</span></span><span style="display:flex;"><span>show route-map
+</span></span></code></pre></div><h2 id="objetivos-de-los-tickets">
+  Objetivos de los tickets
+  <a class="heading-link" href="#objetivos-de-los-tickets">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<ul>
+<li>Las interfaces de tránsito están activas y usan las direcciones de la topología.</li>
+<li>R1/R2/R3 forman vecindad EIGRP y sesiones iBGP.</li>
+<li>R4/R5/R6 forman las sesiones iBGP del AS 300.</li>
+<li>R6 no instala prefijos interárea en el área totalmente stub: recibe una ruta por defecto, además de las rutas propias del área.</li>
+<li>R2 recibe los resúmenes de las loopbacks por el enlace adecuado.</li>
+<li>R4 no recibe la loopback 66 de R6.</li>
+<li>Las redes propias se exportan mediante los route-maps previstos.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip route 0.0.0.0
+</span></span><span style="display:flex;"><span>show ip route 192.168.66.6
+</span></span><span style="display:flex;"><span>show ip eigrp topology
+</span></span><span style="display:flex;"><span>show ip bgp
+</span></span></code></pre></div><p>Prueba pings con origen en las loopbacks y traceroute entre sedes. Si una vecindad funciona pero un prefijo falta, revisa su selección y redistribución antes de reiniciar procesos.</p>
+<h1 id="conclusión">
+  Conclusión
+  <a class="heading-link" href="#conclusi%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>El método evita confundir un fallo de interfaz con uno de routing o de política. La secuencia interfaces → IGP → BGP → redistribución permite acotar cada ticket y verificar el efecto de cada cambio antes de pasar al siguiente.</p>
+
+      </div>
+      <footer>
+        <nav class="prevnext" aria-label="Más labs">
+    <a class="prevnext-link prev" href="/labs/lab-dmvpn-red-corporativa/">
+      <span class="prevnext-label">Lab anterior</span>
+      <span class="prevnext-name">Implementación de DMVPN en una Red Corporativa</span>
+      
+    </a>
+  </nav>
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2025 -
+    
+    2026
+     Celero0 
+    ·
+    
+    Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+  
+  
+  <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+</html>

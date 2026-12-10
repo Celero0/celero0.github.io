@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <title>
+  Caso de Estudio 2: Routing y Switching Corporativo · Celero0
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Celero0">
+<meta name="description" content="Campus dual-stack con EtherChannel, Rapid PVST&#43;, DHCP Snooping, OSPF, EIGRP y MP-BGP con manipulación de MED y AS_PATH.">
+<meta name="keywords" content="ciberseguridad, pentesting, hacking ético, HackTheBox, writeups, redes, eJPT, CWES">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Caso de Estudio 2: Routing y Switching Corporativo">
+	<meta name="twitter:description" content="Campus dual-stack con EtherChannel, Rapid PVST&#43;, DHCP Snooping, OSPF, EIGRP y MP-BGP con manipulación de MED y AS_PATH.">
+
+<meta property="og:url" content="https://celero0.github.io/labs/lab-caso-estudio-2-routing-switching/">
+	<meta property="og:site_name" content="Celero0">
+	<meta property="og:title" content="Caso de Estudio 2: Routing y Switching Corporativo">
+	<meta property="og:description" content="Campus dual-stack con EtherChannel, Rapid PVST&#43;, DHCP Snooping, OSPF, EIGRP y MP-BGP con manipulación de MED y AS_PATH.">
+	<meta property="og:locale" content="es">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="labs">
+		<meta property="article:published_time" content="2026-11-17T12:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-17T12:00:00+00:00">
+
+
+
+
+<link rel="canonical" href="https://celero0.github.io/labs/lab-caso-estudio-2-routing-switching/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.min.16f7bbed7652e8597bbf4d493d4cfeb530390c5091c198c43f69c7e5ca800928.css" integrity="sha256-Fve77XZS6Fl7v01JPUz&#43;tTA5DFCRwZjEP2nH5cqACSg=" crossorigin="anonymous" media="screen" />
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.min.7bae3723f236dac3024e7729da8f0d026ba33c06ce79d59f1f7a1811c81cd52c.css" integrity="sha256-e643I/I22sMCTncp2o8NAmujPAbOedWfH3oYEcgc1Sw=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+ 
+
+
+  
+  
+    
+    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+  
+
+
+
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+<link rel="preload" href="/fonts/site/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-dark">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="https://celero0.github.io/">
+      Celero0
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Writeups</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link  is-active" href="/labs/" aria-current="true">Labs</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">Proyectos</a>
+            </li>
+          
+            
+            
+            <li class="navigation-item">
+              <a class="navigation-link " href="/about/">About</a>
+            </li>
+          
+        
+        
+        
+          <li class="navigation-item nav-toggle-item">
+            <button id="dark-mode-toggle" class="colorscheme-toggle nav-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+              <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+            </button>
+          </li>
+        
+      </ul>
+    
+  </section>
+</nav>
+<span id="contenido" tabindex="-1"></span>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="https://celero0.github.io/labs/lab-caso-estudio-2-routing-switching/">
+              Caso de Estudio 2: Routing y Switching Corporativo
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-11-17T12:00:00Z">
+                17 de noviembre de 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              13 minutos de lectura.
+            </span>
+          </div>
+          
+          
+          
+        </div>
+      </header>
+
+      <div class="post-content">
+        
+        <details class="toc">
+    <summary>Contenido</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-configuración-de-vlans">1. Configuración de VLANs</a></li>
+        <li><a href="#2-configuración-etherchannel">2. Configuración etherchannel</a></li>
+        <li><a href="#3-configuración-de-troncales">3. Configuración de troncales</a></li>
+        <li><a href="#4-configuración-de-enlace-acceso-y-seguridad">4. Configuración de enlace acceso y seguridad</a></li>
+        <li><a href="#5-configuración-rpvst-y-temporizadores">5. Configuración RPVST+ y temporizadores</a></li>
+        <li><a href="#6-configuración-root-stp">6. Configuración Root STP</a></li>
+        <li><a href="#7-filtrado-de-dhcp-en-switch">7. Filtrado de dhcp en Switch</a></li>
+        <li><a href="#8-realizar-ruteo-con-switch-capa-3">8. Realizar Ruteo con Switch Capa 3</a></li>
+        <li><a href="#9-configuración-ip-layer-3">9. Configuración IP layer 3</a></li>
+        <li><a href="#10-direccionamiento-de-ra-y-rb">10. Direccionamiento de RA y RB</a></li>
+        <li><a href="#11-configuración-dhcp">11. Configuración DHCP</a></li>
+        <li><a href="#12-configuración-ospf-y-svi">12. Configuración OSPF y SVI</a></li>
+        <li><a href="#13-ip-helper-en-layer-3">13. IP HELPER EN LAYER 3</a></li>
+        <li><a href="#14-configuración-eigrp">14. Configuración EIGRP</a></li>
+        <li><a href="#15-mp-bgp-dual-stack">15. MP-BGP dual-stack</a></li>
+        <li><a href="#16-routemap-med">16. Routemap MED</a></li>
+        <li><a href="#17-dhcp-snooping-en-el-switch-multilayer">17. DHCP Snooping en el switch multilayer</a></li>
+        <li><a href="#18-redistribución-ospf-y-eigrp">18. Redistribución OSPF y EIGRP</a></li>
+        <li><a href="#19-redistribución-igp-y-bgp">19. Redistribución IGP y BGP</a></li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#switching-y-dhcp">Switching y DHCP</a></li>
+        <li><a href="#vecindades-y-redistribución">Vecindades y redistribución</a></li>
+        <li><a href="#bgp-y-conectividad">BGP y conectividad</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </details>
+        <hr>
+<ul>
+<li>Tags: #CCNP #EtherChannel #RapidPVST #OSPF #EIGRP #BGP #IPv6</li>
+</ul>
+<hr>
+<h1 id="introducción">
+  Introducción
+  <a class="heading-link" href="#introducci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>Este caso de estudio integra una <strong>red de campus dual-stack</strong> con dos switches de acceso y un switch multilayer. La conectividad hacia una sucursal remota atraviesa un dominio OSPF, otro EIGRP y dos sistemas autónomos externos.</p>
+<p>El desarrollo recorre switching, seguridad de acceso, DHCP centralizado y enrutamiento entre dominios. Al final se manipulan <strong>MED y AS_PATH</strong> para observar cómo cambian los atributos de las rutas BGP.</p>
+<ul>
+<li><strong>ALS1 y ALS2</strong>: acceso para las VLAN 10, 20, 30 y 40.</li>
+<li><strong>MLS</strong>: gateway inter-VLAN y extremo del dominio OSPF.</li>
+<li><strong>RA</strong>: servidor DHCP y frontera OSPF/EIGRP.</li>
+<li><strong>RB (AS 200)</strong>: borde EIGRP/BGP.</li>
+<li><strong>ISP (AS 100)</strong> y <strong>BR (AS 65500)</strong>: conectividad externa y loopback de prueba <code>8.8.8.8/32</code>.</li>
+</ul>
+<p>Los enlaces externos y la loopback de BR parten direccionados según la topología. Los bloques se ejecutan desde configuración global; los comandos <code>show</code> y las pruebas de conectividad se utilizan en modo EXEC.</p>
+<h1 id="topología">
+  Topología
+  <a class="heading-link" href="#topolog%c3%ada">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: Topología" width="897" height="613" decoding="async" src="/images/Pasted image 20250526192747.png" style="width:100%; height:auto; display:block; margin:auto;">
+<h1 id="requerimientos">
+  Requerimientos
+  <a class="heading-link" href="#requerimientos">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h3 id="a-configuración-de-switching-básico">
+  A. Configuración de Switching Básico:
+  <a class="heading-link" href="#a-configuraci%c3%b3n-de-switching-b%c3%a1sico">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>Implementar microsegmentación de dominio de broadcast, según ID propuesto y nombre de referencia.</li>
+<li>Permitir el paso de VLANs creadas por interfaces correspondientes.</li>
+<li>Desactivar DTP en todas las interfaces de los SW.</li>
+<li>Asignar las interfaces correspondientes a las VLANs de datos.</li>
+<li>Implementar algún tipo de seguridad que permita desactivar la puerta del SW en caso que exceda la cantidad máxima de MAC por defecto que tiene los SW.</li>
+<li>Implementar solución de agregado de enlace L2, en base a protocolos propuestos. Toda conexión que comience en MLS deberá negociar de forma automática. Solo debe pasar las VLAN de datos respectivas.</li>
+</ul>
+<h3 id="b-configuración-de-switching-intermedio">
+  B. Configuración de Switching Intermedio:
+  <a class="heading-link" href="#b-configuraci%c3%b3n-de-switching-intermedio">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>Implementar RPVST+ en todos los SW.</li>
+<li>Por políticas de la empresa la VLAN10 y VLAN20, deben ser root a través de ALS1 y root secondary a través de ALS2.</li>
+<li>Por políticas de la empresa la VLAN30 y VLAN40, deben ser root a través de ALS2 y root secondary a través de ALS1.</li>
+<li>Limitar a 2 mensajes DHCP por segundo en los puertos de acceso; al superar el límite, el puerto debe pasar a err-disable.</li>
+<li>Reducir a la mitad los temporizadores de protocolo RPVST+.</li>
+<li>Implementar mecanismos de estabilización de STP en interfaces de equipos finales, según corresponda.</li>
+</ul>
+<h3 id="c-configuración-de-enrutamiento">
+  C. Configuración de Enrutamiento:
+  <a class="heading-link" href="#c-configuraci%c3%b3n-de-enrutamiento">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>Implementar protocolos de enrutamiento propuestos en IPv4/IPv6, configurando interfaces pasivas según corresponda.</li>
+<li>Utilizar a router RA para asignar IPv4 por DHCP a los equipos finales. Se ha solicitado excluir las primeras 5 direcciones IP.</li>
+<li>Implementar solución de MP-BGP para garantizar que sucursal principal alcance a red remota de equipo BR en IPv4/IPv6. Las loopbacks deben participar como prefijos para BGP.</li>
+<li>En router BR, manipular atributo MED, donde la loopback tenga una métrica 50 para IPv4 y de 100 para IPv6. Realizar manipulación mediante mapas de rutas.</li>
+<li>En router ISP, deberá manipular atributo AS-PATH donde hacia BR tenga dos saltos adicionales en el atributo solicitado para IPv6.</li>
+<li>La redistribución entre protocolo estado de enlace y vector distancia a nivel IPv4 será mediante mapas de rutas. Para el caso de IPv6 será de manera directa.</li>
+<li>La redistribución entre protocolos de enrutamiento IGP y EGP a nivel de IPv4/IPv6 será de manera directa.</li>
+<li>Comprobar conectividad completa en la topología.</li>
+</ul>
+<h1 id="desarrollo">
+  Desarrollo
+  <a class="heading-link" href="#desarrollo">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="1-configuración-de-vlans">
+  1. Configuración de VLANs
+  <a class="heading-link" href="#1-configuraci%c3%b3n-de-vlans">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: 1. Configuración de VLANs" width="289" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20250526193215.png" style="width:100%; height:auto; display:block; margin:auto;">
+### ALS1
+```bash
+en
+conf t
+vlan 10
+name ENCOR
+vlan 20
+name ENARSI
+vlan 30
+name ROUTE
+vlan 40
+name SWITCH
+ex
+int ran e0/2-3
+duplex half
+ex
+```
+<h3 id="als2">
+  ALS2
+  <a class="heading-link" href="#als2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>name ENCOR
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>name ENARSI
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>name ROUTE
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>name SWITCH
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e0/2-3
+</span></span><span style="display:flex;"><span>duplex half
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="mls">
+  MLS
+  <a class="heading-link" href="#mls">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>name ENCOR
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>name ENARSI
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>name ROUTE
+</span></span><span style="display:flex;"><span>vlan <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>name SWITCH
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="2-configuración-etherchannel">
+  2. Configuración etherchannel
+  <a class="heading-link" href="#2-configuraci%c3%b3n-etherchannel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="als1">
+  ALS1
+  <a class="heading-link" href="#als1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-1
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">2</span> mode passive
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e0/0-1
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">6</span> mode on
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="als2-1">
+  ALS2
+  <a class="heading-link" href="#als2-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">4</span> mode auto
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e0/0-1
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">6</span> mode on
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="mls-1">
+  MLS
+  <a class="heading-link" href="#mls-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">4</span> mode desirable
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e1/0-1
+</span></span><span style="display:flex;"><span>channel-group <span style="color:#a5d6ff">2</span> mode active
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="3-configuración-de-troncales">
+  3. Configuración de troncales
+  <a class="heading-link" href="#3-configuraci%c3%b3n-de-troncales">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="als1-1">
+  ALS1
+  <a class="heading-link" href="#als1-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/0-1, e0/0-1
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan 10,20,30,40
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="als2-2">
+  ALS2
+  <a class="heading-link" href="#als2-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3, e0/0-1
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan 10,20,30,40
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="mls-2">
+  MLS
+  <a class="heading-link" href="#mls-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e1/2-3, e1/0-1
+</span></span><span style="display:flex;"><span>sw tr encap dot1q
+</span></span><span style="display:flex;"><span>sw mo tr
+</span></span><span style="display:flex;"><span>sw tr all vlan 10,20,30,40
+</span></span><span style="display:flex;"><span>sw nonego
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="4-configuración-de-enlace-acceso-y-seguridad">
+  4. Configuración de enlace acceso y seguridad
+  <a class="heading-link" href="#4-configuraci%c3%b3n-de-enlace-acceso-y-seguridad">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="als1-2">
+  ALS1
+  <a class="heading-link" href="#als1-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>sw mo acc
+</span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>sw port-security
+</span></span><span style="display:flex;"><span>sw port-security maximum <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>sw port-security violation shutdown
+</span></span><span style="display:flex;"><span>spanning-tree bpduguard enable
+</span></span><span style="display:flex;"><span>spanning-tree bpdufilter enable
+</span></span><span style="display:flex;"><span>spanning-tree portfast
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/3
+</span></span><span style="display:flex;"><span>sw mo acc
+</span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>sw port-security
+</span></span><span style="display:flex;"><span>sw port-security maximum <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>sw port-security violation shutdown
+</span></span><span style="display:flex;"><span>spanning-tree bpduguard enable
+</span></span><span style="display:flex;"><span>spanning-tree bpdufilter enable
+</span></span><span style="display:flex;"><span>spanning-tree portfast
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="als2-3">
+  ALS2
+  <a class="heading-link" href="#als2-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>sw mo acc
+</span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>sw port-security
+</span></span><span style="display:flex;"><span>sw port-security maximum <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>sw port-security violation shutdown
+</span></span><span style="display:flex;"><span>spanning-tree bpduguard enable
+</span></span><span style="display:flex;"><span>spanning-tree bpdufilter enable
+</span></span><span style="display:flex;"><span>spanning-tree portfast
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/3
+</span></span><span style="display:flex;"><span>sw mo acc
+</span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>sw port-security
+</span></span><span style="display:flex;"><span>sw port-security maximum <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>sw port-security violation shutdown
+</span></span><span style="display:flex;"><span>spanning-tree bpduguard enable
+</span></span><span style="display:flex;"><span>spanning-tree bpdufilter enable
+</span></span><span style="display:flex;"><span>spanning-tree portfast
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="5-configuración-rpvst-y-temporizadores">
+  5. Configuración RPVST+ y temporizadores
+  <a class="heading-link" href="#5-configuraci%c3%b3n-rpvst-y-temporizadores">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="als1-3">
+  ALS1
+  <a class="heading-link" href="#als1-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree mode rapid-pvst
+</span></span><span style="display:flex;"><span>vtp mode transparent
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span></code></pre></div><h3 id="als2-4">
+  ALS2
+  <a class="heading-link" href="#als2-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree mode rapid-pvst
+</span></span><span style="display:flex;"><span>vtp mode transparent
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span></code></pre></div><h3 id="mls-3">
+  MLS
+  <a class="heading-link" href="#mls-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree mode rapid-pvst
+</span></span><span style="display:flex;"><span>vtp mode transparent
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">10</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">20</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">30</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> hello-time <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> forward-time <span style="color:#a5d6ff">8</span>
+</span></span><span style="display:flex;"><span>spanning-tree vlan <span style="color:#a5d6ff">40</span> max-age <span style="color:#a5d6ff">10</span>
+</span></span></code></pre></div><h2 id="6-configuración-root-stp">
+  6. Configuración Root STP
+  <a class="heading-link" href="#6-configuraci%c3%b3n-root-stp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="als1-4">
+  ALS1
+  <a class="heading-link" href="#als1-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree vlan 10,20 root primary
+</span></span><span style="display:flex;"><span>spanning-tree vlan 30,40 root secondary
+</span></span></code></pre></div><h3 id="als2-5">
+  ALS2
+  <a class="heading-link" href="#als2-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree vlan 10,20 root secondary
+</span></span><span style="display:flex;"><span>spanning-tree vlan 30,40 root primary
+</span></span></code></pre></div><h2 id="7-filtrado-de-dhcp-en-switch">
+  7. Filtrado de dhcp en Switch
+  <a class="heading-link" href="#7-filtrado-de-dhcp-en-switch">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>DHCP Snooping valida las respuestas del servidor y limita a 2 mensajes DHCP por segundo en los puertos de acceso. Los enlaces hacia el servidor se marcan como confiables.</p>
+<h3 id="als1-5">
+  ALS1
+  <a class="heading-link" href="#als1-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp snooping
+</span></span><span style="display:flex;"><span>ip dhcp snooping vlan 10,20
+</span></span><span style="display:flex;"><span>int ran e0/2-3
+</span></span><span style="display:flex;"><span>ip dhcp snooping limit rate <span style="color:#a5d6ff">2</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e1/0-1, e0/0-1
+</span></span><span style="display:flex;"><span>ip dhcp snooping trust
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="als2-6">
+  ALS2
+  <a class="heading-link" href="#als2-6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp snooping
+</span></span><span style="display:flex;"><span>ip dhcp snooping vlan 30,40
+</span></span><span style="display:flex;"><span>int ran e0/2-3
+</span></span><span style="display:flex;"><span>ip dhcp snooping limit rate <span style="color:#a5d6ff">2</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int ran e0/0-1, e1/2-3
+</span></span><span style="display:flex;"><span>ip dhcp snooping trust
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="8-realizar-ruteo-con-switch-capa-3">
+  8. Realizar Ruteo con Switch Capa 3
+  <a class="heading-link" href="#8-realizar-ruteo-con-switch-capa-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="mls-4">
+  MLS
+  <a class="heading-link" href="#mls-4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip routing
+</span></span><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span></code></pre></div><h2 id="9-configuración-ip-layer-3">
+  9. Configuración IP layer 3
+  <a class="heading-link" href="#9-configuraci%c3%b3n-ip-layer-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="mls-5">
+  MLS
+  <a class="heading-link" href="#mls-5">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>no sw
+</span></span><span style="display:flex;"><span>ip add 192.168.13.1 255.255.255.252
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:13::1/112
+</span></span><span style="display:flex;"><span>no shut
+</span></span></code></pre></div><h2 id="10-direccionamiento-de-ra-y-rb">
+  10. Direccionamiento de RA y RB
+  <a class="heading-link" href="#10-direccionamiento-de-ra-y-rb">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ra">
+  RA
+  <a class="heading-link" href="#ra">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span><span style="display:flex;"><span>no router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>no ipv6 router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>no interface loopback <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip add 192.168.13.2 255.255.255.252
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:13::2/112
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>ip add 172.16.100.1 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:100::1/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="rb">
+  RB
+  <a class="heading-link" href="#rb">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
+</span></span><span style="display:flex;"><span>conf t
+</span></span><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>ip add 172.16.100.2 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:100::2/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="11-configuración-dhcp">
+  11. Configuración DHCP
+  <a class="heading-link" href="#11-configuraci%c3%b3n-dhcp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ra-1">
+  RA
+  <a class="heading-link" href="#ra-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp excluded-address 172.16.10.1 172.16.10.5
+</span></span><span style="display:flex;"><span>ip dhcp excluded-address 172.16.20.1 172.16.20.5
+</span></span><span style="display:flex;"><span>ip dhcp excluded-address 172.16.30.1 172.16.30.5
+</span></span><span style="display:flex;"><span>ip dhcp excluded-address 172.16.40.1 172.16.40.5
+</span></span><span style="display:flex;"><span>ip dhcp pool VLAN10
+</span></span><span style="display:flex;"><span>network 172.16.10.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.10.1
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ip dhcp pool VLAN20
+</span></span><span style="display:flex;"><span>network 172.16.20.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.20.1
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ip dhcp pool VLAN30
+</span></span><span style="display:flex;"><span>network 172.16.30.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.30.1
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ip dhcp pool VLAN40
+</span></span><span style="display:flex;"><span>network 172.16.40.0 255.255.255.0
+</span></span><span style="display:flex;"><span>default-router 172.16.40.1
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="12-configuración-ospf-y-svi">
+  12. Configuración OSPF y SVI
+  <a class="heading-link" href="#12-configuraci%c3%b3n-ospf-y-svi">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="mls-6">
+  MLS
+  <a class="heading-link" href="#mls-6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 1.1.1.1
+</span></span><span style="display:flex;"><span>network 192.168.13.0 0.0.0.3 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 172.16.10.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 172.16.20.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 172.16.30.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 172.16.40.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>passive-interface vlan10
+</span></span><span style="display:flex;"><span>passive-interface vlan20
+</span></span><span style="display:flex;"><span>passive-interface vlan30
+</span></span><span style="display:flex;"><span>passive-interface vlan40
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 1.1.1.1
+</span></span><span style="display:flex;"><span>passive-interface vlan10
+</span></span><span style="display:flex;"><span>passive-interface vlan20
+</span></span><span style="display:flex;"><span>passive-interface vlan30
+</span></span><span style="display:flex;"><span>passive-interface vlan40
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.10.1 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:10::1/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.20.1 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:20::1/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.30.1 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:30::1/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>ip add 172.16.40.1 255.255.255.0
+</span></span><span style="display:flex;"><span>ipv6 add 3001:ACAD:ACAD:40::1/64
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="13-ip-helper-en-layer-3">
+  13. IP HELPER EN LAYER 3
+  <a class="heading-link" href="#13-ip-helper-en-layer-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="mls-7">
+  MLS
+  <a class="heading-link" href="#mls-7">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>ip helper-address 192.168.13.2
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>ip helper-address 192.168.13.2
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>ip helper-address 192.168.13.2
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>ip helper-address 192.168.13.2
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ra-2">
+  RA
+  <a class="heading-link" href="#ra-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 2.2.2.2
+</span></span><span style="display:flex;"><span>network 192.168.13.0 0.0.0.3 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>router-id 2.2.2.2
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ipv6 ospf <span style="color:#a5d6ff">1</span> area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="14-configuración-eigrp">
+  14. Configuración EIGRP
+  <a class="heading-link" href="#14-configuraci%c3%b3n-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="ra-3">
+  RA
+  <a class="heading-link" href="#ra-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>eigrp router-id 2.2.2.2
+</span></span><span style="display:flex;"><span>network 172.16.100.0 0.0.0.255
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>eigrp router-id 2.2.2.2
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>ipv6 eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="rb-1">
+  RB
+  <a class="heading-link" href="#rb-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>eigrp router-id 3.3.3.3
+</span></span><span style="display:flex;"><span>network 172.16.100.0 0.0.0.255
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>eigrp router-id 3.3.3.3
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/0
+</span></span><span style="display:flex;"><span>ipv6 eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="15-mp-bgp-dual-stack">
+  15. MP-BGP dual-stack
+  <a class="heading-link" href="#15-mp-bgp-dual-stack">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Implementar solución de MP-BGP para garantizar que sucursal principal alcance a red remota de equipo BR en IPv4/IPv6. Las loopbacks deben participar como prefijos para BGP.</p>
+<h3 id="br">
+  BR
+  <a class="heading-link" href="#br">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65500</span>
+</span></span><span style="display:flex;"><span> neighbor 220.50.0.2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span> neighbor 3001:ACAD:ACAD:220::2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span> address-family ipv4
+</span></span><span style="display:flex;"><span>  network 8.8.8.8 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>  neighbor 220.50.0.2 activate
+</span></span><span style="display:flex;"><span> exit-address-family
+</span></span><span style="display:flex;"><span> address-family ipv6
+</span></span><span style="display:flex;"><span>  network 3001:ACAD:ACAD:8::8/128
+</span></span><span style="display:flex;"><span>  neighbor 3001:ACAD:ACAD:220::2 activate
+</span></span><span style="display:flex;"><span> exit-address-family
+</span></span></code></pre></div><h3 id="isp">
+  ISP
+  <a class="heading-link" href="#isp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span> neighbor 220.50.0.1 remote-as <span style="color:#a5d6ff">65500</span>
+</span></span><span style="display:flex;"><span> neighbor 3001:ACAD:ACAD:220::1 remote-as <span style="color:#a5d6ff">65500</span>
+</span></span><span style="display:flex;"><span> address-family ipv4
+</span></span><span style="display:flex;"><span>  neighbor 220.50.0.1 activate
+</span></span><span style="display:flex;"><span> exit-address-family
+</span></span><span style="display:flex;"><span> address-family ipv6
+</span></span><span style="display:flex;"><span>  neighbor 3001:ACAD:ACAD:220::1 activate
+</span></span><span style="display:flex;"><span> exit-address-family
+</span></span></code></pre></div><h3 id="rb-2">
+  RB
+  <a class="heading-link" href="#rb-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 unicast-routing
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:219::2 remote-as <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>address-family ipv4
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.2 activate
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>address-family ipv6
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:219::2 activate
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span></code></pre></div><h2 id="16-routemap-med">
+  16. Routemap MED
+  <a class="heading-link" href="#16-routemap-med">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>En router BR, manipular atributo MED, donde la loopback tenga una métrica 50 para IPv4 y de 100 para IPv6. Realizar manipulación mediante mapas de rutas.</p>
+<h3 id="br-1">
+  BR
+  <a class="heading-link" href="#br-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list LOOPBACK-IPv4 permit 8.8.8.8/32
+</span></span><span style="display:flex;"><span>route-map SET-MED-IPv4 permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ip address prefix-list LOOPBACK-IPv4
+</span></span><span style="display:flex;"><span>set metric <span style="color:#a5d6ff">50</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65500</span>
+</span></span><span style="display:flex;"><span>address-family ipv4
+</span></span><span style="display:flex;"><span>network 8.8.8.8 mask 255.255.255.255
+</span></span><span style="display:flex;"><span>neighbor 220.50.0.2 route-map SET-MED-IPv4 out
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ipv6 prefix-list LOOPBACK-IPv6 permit 3001:ACAD:ACAD:8::8/128
+</span></span><span style="display:flex;"><span>route-map SET-MED-IPv6 permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ipv6 address prefix-list LOOPBACK-IPv6
+</span></span><span style="display:flex;"><span>set metric <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65500</span>
+</span></span><span style="display:flex;"><span>address-family ipv6
+</span></span><span style="display:flex;"><span>network 3001:ACAD:ACAD:8::8/128
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:220::2 route-map SET-MED-IPv6 out
+</span></span><span style="display:flex;"><span>exit
+</span></span></code></pre></div><h3 id="isp-1">
+  ISP
+  <a class="heading-link" href="#isp-1">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<p>En router ISP, deberá manipular atributo AS-PATH donde hacia BR tenga dos saltos adicionales en el atributo solicitado para IPv6.</p>
+<p><em>Explicación el comando set as-path prepend 100 100 , agrega dos saltos extra, el 100 es por el AS del router ISP y dos veces porque piden dos saltos</em></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>route-map AS-PATH-MODIFY-IPv6 permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>set as-path prepend <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>address-family ipv6
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:220::1 route-map AS-PATH-MODIFY-IPv6 out
+</span></span><span style="display:flex;"><span>exit
+</span></span></code></pre></div><h2 id="17-dhcp-snooping-en-el-switch-multilayer">
+  17. DHCP Snooping en el switch multilayer
+  <a class="heading-link" href="#17-dhcp-snooping-en-el-switch-multilayer">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>El MLS conecta con el servidor DHCP de RA. Confía únicamente en ese enlace de entrada y mantiene Snooping activo en las VLAN de datos.</p>
+<h3 id="mls-8">
+  MLS
+  <a class="heading-link" href="#mls-8">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip dhcp snooping
+</span></span><span style="display:flex;"><span>ip dhcp snooping vlan 10,20,30,40
+</span></span><span style="display:flex;"><span>int e0/2
+</span></span><span style="display:flex;"><span>ip dhcp snooping trust
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="18-redistribución-ospf-y-eigrp">
+  18. Redistribución OSPF y EIGRP
+  <a class="heading-link" href="#18-redistribuci%c3%b3n-ospf-y-eigrp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>RA selecciona las redes del campus mediante prefix-list y utiliza route-maps en IPv4. En IPv6 se incluyen las redes conectadas del protocolo de origen.</p>
+<h3 id="ra--ipv4">
+  RA — IPv4
+  <a class="heading-link" href="#ra--ipv4">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-OSPF permit 192.168.13.0/30
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-OSPF permit 172.16.10.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-OSPF permit 172.16.20.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-OSPF permit 172.16.30.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-OSPF permit 172.16.40.0/24
+</span></span><span style="display:flex;"><span>route-map OSPF-TO-EIGRP permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ip address prefix-list REDISTRIBUIR-OSPF
+</span></span><span style="display:flex;"><span>set metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-EIGRP permit 172.16.100.0/24
+</span></span><span style="display:flex;"><span>ip prefix-list REDISTRIBUIR-EIGRP permit 8.8.8.8/32
+</span></span><span style="display:flex;"><span>route-map EIGRP-TO-OSPF permit <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>match ip address prefix-list REDISTRIBUIR-EIGRP
+</span></span><span style="display:flex;"><span>set metric <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>redistribute ospf <span style="color:#a5d6ff">1</span> route-map OSPF-TO-EIGRP
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">123</span> subnets route-map EIGRP-TO-OSPF
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="ra--ipv6">
+  RA — IPv6
+  <a class="heading-link" href="#ra--ipv6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ipv6 router ospf <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">123</span> include-connected
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>redistribute ospf <span style="color:#a5d6ff">1</span> metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span> include-connected
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h2 id="19-redistribución-igp-y-bgp">
+  19. Redistribución IGP y BGP
+  <a class="heading-link" href="#19-redistribuci%c3%b3n-igp-y-bgp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>RB exporta el dominio EIGRP y distribuye las rutas externas a la sede. ISP activa también la sesión IPv6 hacia RB.</p>
+<h3 id="rb-3">
+  RB
+  <a class="heading-link" href="#rb-3">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>address-family ipv4
+</span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>address-family ipv6
+</span></span><span style="display:flex;"><span>redistribute eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>redistribute bgp <span style="color:#a5d6ff">200</span> metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>ipv6 router eigrp <span style="color:#a5d6ff">123</span>
+</span></span><span style="display:flex;"><span>redistribute bgp <span style="color:#a5d6ff">200</span> metric <span style="color:#a5d6ff">10000</span> <span style="color:#a5d6ff">100</span> <span style="color:#a5d6ff">255</span> <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">1500</span>
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><h3 id="isp-2">
+  ISP
+  <a class="heading-link" href="#isp-2">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">100</span>
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.1 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:219::1 remote-as <span style="color:#a5d6ff">200</span>
+</span></span><span style="display:flex;"><span>address-family ipv4
+</span></span><span style="display:flex;"><span>neighbor 219.50.0.1 activate
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>address-family ipv6
+</span></span><span style="display:flex;"><span>neighbor 3001:ACAD:ACAD:219::1 activate
+</span></span><span style="display:flex;"><span>exit-address-family
+</span></span><span style="display:flex;"><span>exit
+</span></span></code></pre></div><h1 id="verificación">
+  Verificación
+  <a class="heading-link" href="#verificaci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="switching-y-dhcp">
+  Switching y DHCP
+  <a class="heading-link" href="#switching-y-dhcp">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show vlan brief
+</span></span><span style="display:flex;"><span>show interfaces trunk
+</span></span><span style="display:flex;"><span>show etherchannel summary
+</span></span><span style="display:flex;"><span>show spanning-tree vlan <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>show spanning-tree vlan <span style="color:#a5d6ff">30</span>
+</span></span><span style="display:flex;"><span>show ip dhcp snooping
+</span></span><span style="display:flex;"><span>show ip dhcp snooping binding
+</span></span><span style="display:flex;"><span>show port-security
+</span></span></code></pre></div><p>ALS1 debe ser raíz para VLAN 10/20 y ALS2 para VLAN 30/40. Los canales deben agrupar sus enlaces físicos y permitir las cuatro VLAN.</p>
+<p>En RA, comprueba los préstamos y los pools:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip dhcp binding
+</span></span><span style="display:flex;"><span>show ip dhcp pool
+</span></span></code></pre></div><h2 id="vecindades-y-redistribución">
+  Vecindades y redistribución
+  <a class="heading-link" href="#vecindades-y-redistribuci%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip ospf neighbor
+</span></span><span style="display:flex;"><span>show ipv6 ospf neighbor
+</span></span><span style="display:flex;"><span>show ip eigrp neighbors
+</span></span><span style="display:flex;"><span>show ipv6 eigrp neighbors
+</span></span><span style="display:flex;"><span>show ip route
+</span></span><span style="display:flex;"><span>show ipv6 route
+</span></span><span style="display:flex;"><span>show route-map
+</span></span></code></pre></div><h2 id="bgp-y-conectividad">
+  BGP y conectividad
+  <a class="heading-link" href="#bgp-y-conectividad">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip bgp summary
+</span></span><span style="display:flex;"><span>show bgp ipv6 unicast summary
+</span></span><span style="display:flex;"><span>show ip bgp 8.8.8.8
+</span></span><span style="display:flex;"><span>show bgp ipv6 unicast 3001:ACAD:ACAD:8::8/128
+</span></span><span style="display:flex;"><span>ping 8.8.8.8
+</span></span><span style="display:flex;"><span>ping 3001:ACAD:ACAD:8::8
+</span></span></code></pre></div><p>En ISP, la ruta de BR debe llevar MED 50 en IPv4 y 100 en IPv6. En BR, los anuncios IPv6 recibidos del ISP incorporan dos repeticiones adicionales de AS 100.</p>
+<h1 id="conclusión">
+  Conclusión
+  <a class="heading-link" href="#conclusi%c3%b3n">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<p>El caso de estudio reúne switching redundante, direccionamiento dinámico y tres dominios de enrutamiento. La validación debe hacerse por capas: primero VLAN y EtherChannel, después gateways y DHCP, luego vecindades y redistribución, y finalmente atributos BGP y conectividad dual-stack.</p>
+
+      </div>
+      <footer>
+        <nav class="prevnext" aria-label="Más labs">
+    <a class="prevnext-link prev" href="/labs/lab-seguridad-tuneles/">
+      <span class="prevnext-label">Lab anterior</span>
+      <span class="prevnext-name">Implementación de Seguridad sobre Túneles</span>
+      
+    </a>
+    <a class="prevnext-link next" href="/labs/lab-caso-estudio-3-routing-switching/">
+      <span class="prevnext-label">Lab siguiente</span>
+      <span class="prevnext-name">Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa</span>
+      
+    </a>
+  </nav>
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2025 -
+    
+    2026
+     Celero0 
+    ·
+    
+    Desarrollado por <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
+  
+
+  
+  
+  
+  <script src="/js/gestures.min.6cbd91590032e7f15addfe0af40403b55908afeef98fe1be098e196656366619.js" integrity="sha256-bL2RWQAy5/Fa3f4K9AQDtVkIr&#43;75j&#43;G&#43;CY4ZZlY2Zhk="></script>
+  
+  
+  
+  
+  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+</html>

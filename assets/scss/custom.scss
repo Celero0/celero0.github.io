@@ -748,10 +748,11 @@ h1, h2, h3, h4,
   letter-spacing: -0.025em;
 }
 
-// Ancho de lectura cómodo; el código puede usar todo el ancho.
+// Texto, código, imágenes y tablas comparten el ancho completo de la columna
+// (86 rem), con los mismos bordes izquierdo y derecho.
 .post .post-content {
   > p, > ul, > ol, > blockquote, > h1, > h2, > h3, > h4 {
-    max-width: 68rem;
+    max-width: none;
   }
   p { text-align: left; }
   h1 { font-size: 2.6rem; margin-top: 4.8rem; }
@@ -865,7 +866,8 @@ h1, h2, h3, h4,
   width: auto !important;
   max-width: 100%;
   height: auto !important;
-  margin: 2.4rem auto !important;
+  // Alineadas a la izquierda, como el texto.
+  margin: 2.4rem 0 !important;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
 }
@@ -905,7 +907,6 @@ h1, h2, h3, h4,
 
 // ---------- Índice desplegable ----------
 .toc {
-  max-width: 68rem;
   margin: 0 0 3.2rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;

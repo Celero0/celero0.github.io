@@ -1101,7 +1101,9 @@ h1, h2, h3, h4,
 // con el mismo ancho (86 rem) y centrado que la barra y el resto de páginas;
 // el índice ocupa la columna derecha. Debajo de 1300 px queda el desplegable.
 @media (min-width: 1300px) {
-  .container.post.has-toc { max-width: none; }
+  // Sin relleno lateral: la grilla ya centra el artículo y así el índice
+  // puede llegar más cerca del borde derecho.
+  .container.post.has-toc { max-width: none; padding-left: 0; padding-right: 0; }
 
   .has-toc .post-layout {
     display: grid;
@@ -1116,8 +1118,11 @@ h1, h2, h3, h4,
     display: block;
     grid-column: 3;
     grid-row: 1;
-    width: unquote("min(32rem, 100% - 3.6rem)");
-    margin-left: 2.4rem;
+    // Separación del texto que crece con la ventana; el ancho se ajusta para
+    // dejar siempre 1.2 rem libres en el borde derecho.
+    --toc-gap: clamp(2.4rem, 4vw, 8rem);
+    margin-left: var(--toc-gap);
+    width: unquote("min(32rem, 100% - var(--toc-gap) - 1.2rem)");
     position: sticky;
     top: 2.4rem;
     align-self: start;

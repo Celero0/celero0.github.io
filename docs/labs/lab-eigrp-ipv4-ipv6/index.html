@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -274,7 +274,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: Topología" width="1909" height="489" decoding="async" src="/images/Pasted image 20250514165134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: Topología" width="1909" height="489" decoding="async" src="/images/Pasted image 20250514165134.png">
 <ul>
 <li><strong>R1</strong>: tres loopbacks (<code>172.16.10.1/24</code>, <code>172.16.20.1/24</code>, <code>172.16.30.1/24</code>) y un enlace hacia R2 por <code>192.168.12.0/24</code>. EIGRPv4 AS 20 / EIGRPv6 AS 40.</li>
 <li><strong>R2</strong>: router frontera entre los dos dominios. Conecta con R1 (<code>192.168.12.0/24</code>), con R4 (<code>192.168.24.0/24</code>) y con R3 (<code>192.168.23.0/24</code>).</li>
@@ -405,7 +405,7 @@
   </a>
 </h3>
 <p>La configuración previa del AS 5 estaba mal: usaba una máscara <code>0.0.0.0</code>, lo que anunciaba una única dirección en lugar de la subred completa. Se elimina el proceso y se crea de nuevo.</p>
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: R2 — AS 5 (configuración defectuosa)" width="248" height="81" loading="lazy" decoding="async" src="/images/Pasted image 20250514185532.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: R2 — AS 5 (configuración defectuosa)" width="248" height="81" loading="lazy" decoding="async" src="/images/Pasted image 20250514185532.png">
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>no router eigrp <span style="color:#a5d6ff">5</span>
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp <span style="color:#a5d6ff">5</span>
 </span></span><span style="display:flex;"><span>router-id 2.2.2.2
@@ -630,7 +630,7 @@
   </a>
 </h2>
 <p>R1 debe enviar sus tres loopbacks como una sola ruta sumarizada hacia R2. El comando se aplica <strong>en la interfaz de salida</strong>, no en el proceso EIGRP.</p>
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: 8. Summarización de rutas en R1" width="487" height="308" loading="lazy" decoding="async" src="/images/Pasted image 20250519165121.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: 8. Summarización de rutas en R1" width="487" height="308" loading="lazy" decoding="async" src="/images/Pasted image 20250519165121.png">
 <h3 id="ipv4">
   IPv4
   <a class="heading-link" href="#ipv4">
@@ -639,7 +639,7 @@
   </a>
 </h3>
 <p>Las loopbacks <code>172.16.10.0/24</code>, <code>172.16.20.0/24</code> y <code>172.16.30.0/24</code> se resumen en <code>172.16.0.0/19</code> (máscara <code>255.255.224.0</code>), que cubre el rango <code>172.16.0.0</code>–<code>172.16.31.255</code>.</p>
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv4" width="477" height="271" loading="lazy" decoding="async" src="/images/Pasted image 20250519165152.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv4" width="477" height="271" loading="lazy" decoding="async" src="/images/Pasted image 20250519165152.png">
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>ip summary-address eigrp <span style="color:#a5d6ff">20</span> 172.16.0.0 255.255.224.0
 </span></span><span style="display:flex;"><span>ex
@@ -650,7 +650,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv6" width="236" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250519173115.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv6" width="236" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250519173115.png">
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>ipv6 summary-address eigrp <span style="color:#a5d6ff">40</span> 3001:ABCD:ABCD:A::/74
 </span></span><span style="display:flex;"><span>ex

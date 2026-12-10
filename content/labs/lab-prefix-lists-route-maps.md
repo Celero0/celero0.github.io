@@ -32,7 +32,7 @@ A lo largo del laboratorio se practica:
 
 # Topología
 
-<img alt="Captura de Prefix-Lists y Route-Maps: Topología" width="1857" height="607" decoding="async" src="/images/Pasted image 20250520145456.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Prefix-Lists y Route-Maps: Topología" width="1857" height="607" decoding="async" src="/images/Pasted image 20250520145456.png">
 
 - **R1**: router de acceso OSPF en el área 2. Conecta una LAN (`172.16.10.0/24`) y los enlaces hacia R2 y R3.
 - **R2**: router interno del área 2, con tres loopbacks (`20.20.20.1/24`, `20.20.21.1/26`, `20.20.22.1/28`).
@@ -410,7 +410,7 @@ ex
 
 Se crea una `prefix-list` que niega `20.20.20.0/24` y permite todo lo demás. La última línea es imprescindible: sin ella, el `deny` implícito bloquearía todas las rutas.
 
-<img alt="Captura de Prefix-Lists y Route-Maps: 8.1 R1 no debe ver la loopback 2 (IPv4)" width="665" height="616" loading="lazy" decoding="async" src="/images/Pasted image 20250520221626.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Prefix-Lists y Route-Maps: 8.1 R1 no debe ver la loopback 2 (IPv4)" width="665" height="616" loading="lazy" decoding="async" src="/images/Pasted image 20250520221626.png">
 
 ```bash
 ip prefix-list FILTRO-1 deny 20.20.20.0/24

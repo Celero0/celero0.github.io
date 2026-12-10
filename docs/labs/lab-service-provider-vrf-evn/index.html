@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -252,7 +252,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: Topología" width="1685" height="365" decoding="async" src="/images/Pasted image 20251120163833.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: Topología" width="1685" height="365" decoding="async" src="/images/Pasted image 20251120163833.png">
 <h1 id="requerimientos">
   Requerimientos
   <a class="heading-link" href="#requerimientos">
@@ -424,7 +424,7 @@
 <li>Asociar las interfaces a las VRF solicitadas.</li>
 </ul>
 <p>Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.</p>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png">
 <p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2.10
 </span></span><span style="display:flex;"><span>encapsulation dot1Q <span style="color:#a5d6ff">10</span>
@@ -439,7 +439,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.</p>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png">
 <p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0.10
 </span></span><span style="display:flex;"><span>encapsulation dot1Q <span style="color:#a5d6ff">10</span>
@@ -461,7 +461,7 @@
   </a>
 </h2>
 <p>Acá haremos lo mismo que en los routers <code>PE1</code> y <code>PE2</code>, pero con el Router INTERNET</p>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png">
 <p>Creación VRF</p>
 <p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
@@ -515,7 +515,7 @@
 <ul>
 <li>Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.</li>
 </ul>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png">
 <p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>vnet trunk
@@ -538,7 +538,7 @@
 <ul>
 <li>Implementar protocolos de enrutamiento IGP, procurando asociar a la VRF respectiva, enrutando de la manera más exacta posible. No olvide configurar interfaces pasivas según corresponda.</li>
 </ul>
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png">
 <p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span> vrf CLIENTE-B
 </span></span><span style="display:flex;"><span>router-id 1.1.1.1

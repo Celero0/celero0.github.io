@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -222,9 +222,9 @@
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.10.6 -oG allPorts
 </span></span></code></pre></div><p>En el escaneo encontramos dos puertos abiertos, el puerto 22 que corre el servicio SSH, el cual por su versión 5.1p1 es vulnerable a <code>UserEnumeration</code>. Además del servicio HTTP que corre por el puerto 80, donde nos muestra el nombre de dominio <code>popcorn.htb</code>
-<img alt="Captura de Popcorn Machine: Enumeración Nmap" width="804" height="213" decoding="async" src="/images/Pasted image 20251031205654.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración Nmap" width="804" height="213" decoding="async" src="/images/Pasted image 20251031205654.png"></p>
 <p>Por lo tanto, procederemos a agregar el dominio <code>popcorn.htb</code> a nuestro <code>/etc/hosts</code>
-<img alt="Captura de Popcorn Machine: Enumeración Nmap" width="541" height="186" loading="lazy" decoding="async" src="/images/Pasted image 20251031210718.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración Nmap" width="541" height="186" loading="lazy" decoding="async" src="/images/Pasted image 20251031210718.png"></p>
 <h1 id="enumeración-http-puerto-80">
   Enumeración HTTP puerto 80
   <a class="heading-link" href="#enumeraci%c3%b3n-http-puerto-80">
@@ -233,19 +233,19 @@
   </a>
 </h1>
 <p>Entrando en el dominio <code>popcorn.htb</code> encontramos una página estatica
-<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="723" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251031213420.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="723" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251031213420.png"></p>
 <p>Utilizando <code>fuzz</code> de la siguiente manera</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffuf -u http://popcorn.htb/FUZZ -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -t <span style="color:#a5d6ff">100</span> -fs <span style="color:#a5d6ff">177</span>
 </span></span></code></pre></div><p>Encontramos los siguientes 3 directorios:
-<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="973" height="111" loading="lazy" decoding="async" src="/images/Pasted image 20251031213541.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="973" height="111" loading="lazy" decoding="async" src="/images/Pasted image 20251031213541.png"></p>
 <p>En el directorio <code>test</code>, encontramos una página de <code>PHP 5.2.10</code> por defecto
-<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="1100" height="573" loading="lazy" decoding="async" src="/images/Pasted image 20251031213650.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="1100" height="573" loading="lazy" decoding="async" src="/images/Pasted image 20251031213650.png"></p>
 <p>En el directorio <code>torrent</code> encontramos la página de #TorrentHoster
-<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="1282" height="796" loading="lazy" decoding="async" src="/images/Pasted image 20251031213720.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="1282" height="796" loading="lazy" decoding="async" src="/images/Pasted image 20251031213720.png"></p>
 <p>Y en el directiorio <code>rename</code> nos encontramos con el siguiente mensaje
 <code>Renamer API Syntax: index.php?filename=old_file_path_an_name&amp;newfilename=new_file_path_and_name</code></p>
 <p>El cual parece ser un script en PHP que permite cambiar el nombre de un archivo proporcionando la ruta absoluta del archivo.
-<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="915" height="156" loading="lazy" decoding="async" src="/images/Pasted image 20251031213803.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración HTTP puerto 80" width="915" height="156" loading="lazy" decoding="async" src="/images/Pasted image 20251031213803.png"></p>
 <h2 id="enumeración-de-torrenthoster">
   Enumeración de TorrentHoster
   <a class="heading-link" href="#enumeraci%c3%b3n-de-torrenthoster">
@@ -254,11 +254,11 @@
   </a>
 </h2>
 <p>En la página de TorrentHoster nos permite loguearnos o registrarnos, como no tenemos credenciales procederemos a registrarnos con <code>rkx:rkx</code>
-<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="565" height="427" loading="lazy" decoding="async" src="/images/Pasted image 20251031214030.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="565" height="427" loading="lazy" decoding="async" src="/images/Pasted image 20251031214030.png"></p>
 <p>Al loguearnos con nuestra cuenta registrada, vemos el inciso de upload <code>http://popcorn.htb/torrent/torrents.php?mode=upload</code> que nos permite subir algún archivo torrent
-<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="937" height="660" loading="lazy" decoding="async" src="/images/Pasted image 20251031214146.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="937" height="660" loading="lazy" decoding="async" src="/images/Pasted image 20251031214146.png"></p>
 <p>Buscamos en la web un archivo .torrent de ejemplo y lo descargamos
-<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="983" height="353" loading="lazy" decoding="async" src="/images/Pasted image 20251031220034.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Enumeración de TorrentHoster" width="983" height="353" loading="lazy" decoding="async" src="/images/Pasted image 20251031220034.png"></p>
 <h1 id="subida-archivo-maliciosa">
   Subida archivo maliciosa
   <a class="heading-link" href="#subida-archivo-maliciosa">
@@ -267,31 +267,31 @@
   </a>
 </h1>
 <p>Con el archivo de ejemplo subimos el .torrent
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="853" height="653" loading="lazy" decoding="async" src="/images/Pasted image 20251031220134.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="853" height="653" loading="lazy" decoding="async" src="/images/Pasted image 20251031220134.png"></p>
 <p>Y Vemos que nos permite subir una imagen en nuestro archivo
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="996" height="688" loading="lazy" decoding="async" src="/images/Pasted image 20251031220628.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="996" height="688" loading="lazy" decoding="async" src="/images/Pasted image 20251031220628.png"></p>
 <p>Pasando el click por encima de la imagen vemos la ruta <code>popcorn.htb/torrent/upload/noss.png</code>, por tanto subiremos un archivo .png con una reverseshell en php, para posteriormente con la utilidad  <code>rename</code> renombrar la extensión a .php y ser interpretado el codigo</p>
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="873" height="505" loading="lazy" decoding="async" src="/images/Pasted image 20251031220910.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="873" height="505" loading="lazy" decoding="async" src="/images/Pasted image 20251031220910.png">
 <p>Vamos a subir el archivo <code>reverse.png</code>
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="645" height="637" loading="lazy" decoding="async" src="/images/Pasted image 20251031220938.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="645" height="637" loading="lazy" decoding="async" src="/images/Pasted image 20251031220938.png">
 y nos muestra que se subió exitosamente
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="383" height="207" loading="lazy" decoding="async" src="/images/Pasted image 20251031220953.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="383" height="207" loading="lazy" decoding="async" src="/images/Pasted image 20251031220953.png"></p>
 <p>El archivo al subirse se le cambio el nombre, pero podemos verlo
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="915" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251031222335.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="915" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251031222335.png">
 su nombre es <code>d0d14c926e6e99761a2fdcff27b403d96376eff6.png</code></p>
 <p>Ahora vamos a la ruta <code>popcorn.htb/rename/</code> y vemos que la API se utiliza con <code>index.php?filename=nombre del archivo viejo&amp;newfilename=nombre del archivo nuevo</code></p>
 <p>Como no sabemos la ruta absoluta de donde se alberga el torrent podemos intentar adivinarla, pero no es necesario, ya que al poner cualquier valor vemos un mensaje de error mostrandonos la ruta de la aplicación siendo <code>/var/www/rename/index.php</code></p>
 <p>Por lo tanto podemos hacer la estructura por detrás de la web</p>
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="624" height="210" loading="lazy" decoding="async" src="/images/Pasted image 20251031222420.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="624" height="210" loading="lazy" decoding="async" src="/images/Pasted image 20251031222420.png">
 <p>Nuestra reverse shell se encuentra en la ruta <code>/var/www/torrent/upload/d0d14c926e6e99761a2fdcff27b403d96376eff6.png</code>, por tanto para cambiarle el nombre, y que sea interpretado el código debemos hacer lo siguiente</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>http://popcorn.htb/rename/index.php?filename<span style="color:#ff7b72;font-weight:bold">=</span>/var/www/torrent/upload/d0d14c926e6e99761a2fdcff27b403d96376eff6.png&amp;<span style="color:#79c0ff">newfilename</span><span style="color:#ff7b72;font-weight:bold">=</span>/var/www/torrent/upload/reverse.php
 </span></span></code></pre></div><p>y obtenemos un OK!, por tanto podemos suponer que el cambio de nombre resultó exitoso
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="1526" height="125" loading="lazy" decoding="async" src="/images/Pasted image 20251031222540.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="1526" height="125" loading="lazy" decoding="async" src="/images/Pasted image 20251031222540.png"></p>
 <p>Ahora nos pondremos en escucha por el puerto 4443 con <code>nc</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nc -nlvp <span style="color:#a5d6ff">4443</span>
-</span></span></code></pre></div><img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="479" height="99" loading="lazy" decoding="async" src="/images/Pasted image 20251031222622.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="479" height="99" loading="lazy" decoding="async" src="/images/Pasted image 20251031222622.png">
 <p>Y hacemos un curl a <code>http://popcorn.htb/torrent/upload/reverse.php</code>, y obtenemos la shell
-<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="999" height="414" loading="lazy" decoding="async" src="/images/Pasted image 20251031223055.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Subida archivo maliciosa" width="999" height="414" loading="lazy" decoding="async" src="/images/Pasted image 20251031223055.png"></p>
 <h1 id="escalada-de-privilegios">
   Escalada de privilegios
   <a class="heading-link" href="#escalada-de-privilegios">
@@ -302,19 +302,19 @@ su nombre es <code>d0d14c926e6e99761a2fdcff27b403d96376eff6.png</code></p>
 <p>Para escalar privilegios primero vemos la versión del kernel, con el comando <code>uname</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>uname -r
 </span></span></code></pre></div><p>Tenemos que la versión del kernel es <code>2.6.31-14</code>
-<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="448" height="80" loading="lazy" decoding="async" src="/images/Pasted image 20251031225646.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="448" height="80" loading="lazy" decoding="async" src="/images/Pasted image 20251031225646.png"></p>
 <p>Por tanto buscamos por vulnerabilidades a esa versión y encontramos el dirtycow
-<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="921" height="581" loading="lazy" decoding="async" src="/images/Pasted image 20251031225730.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="921" height="581" loading="lazy" decoding="async" src="/images/Pasted image 20251031225730.png"></p>
 <p>#Dirtycow</p>
 <p>El dirty cow es una vulnerabilidad de kernel que afecta a <code>Linux Kernel 2.6.22 &lt; 3.9</code>, la vulnerabilidad edita el archivo <code>/etc/passwd</code> agregando un usuario en este caso <code>firefart</code> con privilegios root</p>
-<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="721" height="788" loading="lazy" decoding="async" src="/images/Pasted image 20251031225940.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="721" height="788" loading="lazy" decoding="async" src="/images/Pasted image 20251031225940.png">
 <p>Copiamos todo el script y creamos el archivo dirtycow.c, el archivo se compila de la siguiente forma</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gcc -pthread dirtycow.c -o dirty -lcrypt
 </span></span></code></pre></div><p>Una vez compilado tenemos el archivo <code>dirty</code>
-<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="703" height="195" loading="lazy" decoding="async" src="/images/Pasted image 20251031230142.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="703" height="195" loading="lazy" decoding="async" src="/images/Pasted image 20251031230142.png"></p>
 <p>Ahora si corremos el archivo con  <code>./dirty</code>, nos pedirá escribir una contraseña. Deberemos escribir una contraseña robusta y hacemos <code>su firefart</code>
 obteniendo permisos <code>root</code> y la flag <code>/root/root.txt</code>
-<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="433" height="156" loading="lazy" decoding="async" src="/images/Pasted image 20251031230517.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Popcorn Machine: Escalada de privilegios" width="433" height="156" loading="lazy" decoding="async" src="/images/Pasted image 20251031230517.png"></p>
 
       </div>
 

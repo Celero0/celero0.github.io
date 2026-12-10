@@ -35,7 +35,7 @@ Además se practica:
 
 # Topología
 
-<img alt="Captura de Implementación de PACL y VACL: Topología" width="1027" height="953" decoding="async" src="/images/Pasted image 20250620180540.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de PACL y VACL: Topología" width="1027" height="953" decoding="async" src="/images/Pasted image 20250620180540.png">
 
 - **R3**: router de borde con salida al ISP (`205.0.0.0/30`) y enlace hacia R2 (`172.16.23.0/24`). OSPF área 0.
 - **R2**: router intermedio. Corre EIGRP hacia MLS y OSPF hacia R3; además es el servidor DHCP.
@@ -657,7 +657,7 @@ end
 show mac address-table
 ```
 
-<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener la MAC de PC80" width="592" height="229" loading="lazy" decoding="async" src="/images/Pasted image 20250620221643.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener la MAC de PC80" width="592" height="229" loading="lazy" decoding="async" src="/images/Pasted image 20250620221643.png">
 
 La MAC de PC80 es `AABB.CC00.0A30` y su IP es `172.16.80.6`.
 
@@ -701,7 +701,7 @@ end
 show mac address-table
 ```
 
-<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener MAC e IP de ambos PC" width="577" height="341" loading="lazy" decoding="async" src="/images/Pasted image 20250620223929.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener MAC e IP de ambos PC" width="577" height="341" loading="lazy" decoding="async" src="/images/Pasted image 20250620223929.png">
 
 - MAC: `AABB.CC00.0B30`
 - IP: `172.16.90.6`
@@ -713,7 +713,7 @@ end
 show mac address-table
 ```
 
-<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener MAC e IP de ambos PC" width="576" height="329" loading="lazy" decoding="async" src="/images/Pasted image 20250620223944.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de PACL y VACL: Paso 1: obtener MAC e IP de ambos PC" width="576" height="329" loading="lazy" decoding="async" src="/images/Pasted image 20250620223944.png">
 
 - MAC: `AABB.CC00.0C30`
 - IP: `172.16.100.7`

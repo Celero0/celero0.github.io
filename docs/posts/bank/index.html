@@ -71,7 +71,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -229,19 +229,19 @@
 </h1>
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.11.35 -oG allPorts
-</span></span></code></pre></div><img alt="Captura de Bank Machine: Enumeración Nmap" width="440" height="113" decoding="async" src="/images/Pasted image 20250327224124.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Bank Machine: Enumeración Nmap" width="440" height="113" decoding="async" src="/images/Pasted image 20250327224124.png">
 Como trabajamos con HackTheBox, asumiremos el dominio bank.htb
 <p>Agregándolo en nuestro /etc/hosts
-<img alt="Captura de Bank Machine: Enumeración Nmap" width="306" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20250327224258.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Enumeración Nmap" width="306" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20250327224258.png">
 Luego como tenemos el puerto 53 asociado a DNS
-<img alt="Captura de Bank Machine: Enumeración Nmap" width="756" height="55" loading="lazy" decoding="async" src="/images/Pasted image 20250327224406.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Enumeración Nmap" width="756" height="55" loading="lazy" decoding="async" src="/images/Pasted image 20250327224406.png">
 utilizamos el siguiente comando para recopilar información de demás servidores
 <strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig any @10.10.10.29 bank.htb
 </span></span></code></pre></div><p>Teniendo como respuesta un posible subdominio &ldquo;chris.bank.htb&rdquo; en la siguiente sección:
-<img alt="Captura de Bank Machine: Enumeración Nmap" width="1057" height="120" loading="lazy" decoding="async" src="/images/Pasted image 20250327224712.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Enumeración Nmap" width="1057" height="120" loading="lazy" decoding="async" src="/images/Pasted image 20250327224712.png">
 Lo agregamos a nuestro /etc/hosts
-<img alt="Captura de Bank Machine: Enumeración Nmap" width="413" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250327224812.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Enumeración Nmap" width="413" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250327224812.png"></p>
 <h1 id="enumeración-puerto-http-80">
   Enumeración puerto HTTP 80
   <a class="heading-link" href="#enumeraci%c3%b3n-puerto-http-80">
@@ -250,8 +250,8 @@ Lo agregamos a nuestro /etc/hosts
   </a>
 </h1>
 <p>en <a href="http://chris.bank.htb"  class="external-link" target="_blank" rel="noopener">http://chris.bank.htb</a> tenemos una página de apache por default
-<img alt="Captura de Bank Machine: Enumeración puerto HTTP 80" width="888" height="796" loading="lazy" decoding="async" src="/images/Pasted image 20250327225020.png" style="width:100%; height:auto; display:block; margin:auto;">Mientras en <a href="http://bank.htb"  class="external-link" target="_blank" rel="noopener">http://bank.htb</a> solamente tenemos un login
-<img alt="Captura de Bank Machine: Enumeración puerto HTTP 80" width="895" height="460" loading="lazy" decoding="async" src="/images/Pasted image 20250327225051.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Enumeración puerto HTTP 80" width="888" height="796" loading="lazy" decoding="async" src="/images/Pasted image 20250327225020.png">Mientras en <a href="http://bank.htb"  class="external-link" target="_blank" rel="noopener">http://bank.htb</a> solamente tenemos un login
+<img alt="Captura de Bank Machine: Enumeración puerto HTTP 80" width="895" height="460" loading="lazy" decoding="async" src="/images/Pasted image 20250327225051.png"></p>
 <h1 id="opción-1-open-redirect">
   Opción 1 (Open Redirect):
   <a class="heading-link" href="#opci%c3%b3n-1-open-redirect">
@@ -261,21 +261,21 @@ Lo agregamos a nuestro /etc/hosts
 </h1>
 <p>#OpenRedirect
 Al entrar a <a href="http://bank.htb"  class="external-link" target="_blank" rel="noopener">http://bank.htb</a> nos lleva al login, siendo un login.php
-<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="226" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250327230023.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="226" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250327230023.png">
 Por tanto fuzzeamos la página buscando archivos .php
 <strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffuf -u http://bank.htb/FUZZ.php -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -fs <span style="color:#a5d6ff">7322</span> -t <span style="color:#a5d6ff">120</span>
 </span></span></code></pre></div><p>Descubrimos 3 archivos disponibles (recordar que son archivos php), teniendo la ruta support con el código de estado 302, posible redirect
-<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="908" height="94" loading="lazy" decoding="async" src="/images/Pasted image 20250327230304.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="908" height="94" loading="lazy" decoding="async" src="/images/Pasted image 20250327230304.png">
 por tanto intentamos acceder a la ruta <a href="http://bank.htb/support.php"  class="external-link" target="_blank" rel="noopener">http://bank.htb/support.php</a>
 y nos redirige a la página de login
-<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="301" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20250327230522.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="301" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20250327230522.png"></p>
 <p>Para evitar el redirect utilizaremos burpsuite de la siguiente manera
-<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="899" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20250327231451.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="899" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20250327231451.png">
 Cambiamos 302 Found por 200 OK en Response header</p>
 <p>Ahora vamos a <a href="http://bank.htb/support.php"  class="external-link" target="_blank" rel="noopener">http://bank.htb/support.php</a>
 y se realiza con éxito el Open Redirect
-<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="777" height="553" loading="lazy" decoding="async" src="/images/Pasted image 20250327231607.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Opción 1 (Open Redirect)" width="777" height="553" loading="lazy" decoding="async" src="/images/Pasted image 20250327231607.png"></p>
 <h1 id="opción-2">
   Opción 2:
   <a class="heading-link" href="#opci%c3%b3n-2">
@@ -287,27 +287,27 @@ y se realiza con éxito el Open Redirect
 <strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ffuf -u http://bank.htb/FUZZ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -fs <span style="color:#a5d6ff">7322</span> -t <span style="color:#a5d6ff">120</span>
 </span></span></code></pre></div><p>Descubrimos 5 rutas disponibles
-<img alt="Captura de Bank Machine: Opción 2" width="884" height="114" loading="lazy" decoding="async" src="/images/Pasted image 20250327225631.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Opción 2" width="884" height="114" loading="lazy" decoding="async" src="/images/Pasted image 20250327225631.png"></p>
 <p>La ruta uploads es interesante, al momento de tener alguna vía de subir archivos podemos consultar por ese directorio para poder apuntar al archivo subido</p>
 <p>en cuanto a otra ruta interesante es <a href="http://bank.htb/balance-transfer"  class="external-link" target="_blank" rel="noopener">http://bank.htb/balance-transfer</a>
-<img alt="Captura de Bank Machine: Opción 2" width="842" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20250327231831.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="842" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20250327231831.png">
 Teniendo una lista interminable de archivos, descargando uno al azar nos encontramos con lo siguiente
-<img alt="Captura de Bank Machine: Opción 2" width="1140" height="256" loading="lazy" decoding="async" src="/images/Pasted image 20250327231908.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="1140" height="256" loading="lazy" decoding="async" src="/images/Pasted image 20250327231908.png">
 Un reporte con datos personales, incluyendo email y contraseñas, lamentablemente estos datos están encriptados, como tenemos muchos datos con un peso similar buscamos poder filtrar por el peso del archivo para ver si hay algo interesante
 Por tanto usamos curl para esto</p>
-<img alt="Captura de Bank Machine: Opción 2" width="1388" height="112" loading="lazy" decoding="async" src="/images/Pasted image 20250327233104.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="1388" height="112" loading="lazy" decoding="async" src="/images/Pasted image 20250327233104.png">
 Tratamos la salida para quedarnos solo con el identificador .acc y el peso del archivo y lo guardamos en un texto.txt
 <p>Luego con grep filtramos los datos de la siguiente manera
-<img alt="Captura de Bank Machine: Opción 2" width="904" height="189" loading="lazy" decoding="async" src="/images/Pasted image 20250327233532.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="904" height="189" loading="lazy" decoding="async" src="/images/Pasted image 20250327233532.png">
 y encontramos un archivo que pesa 257
 lo descargamos para ver su contenido
-<img alt="Captura de Bank Machine: Opción 2" width="347" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250327233959.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="347" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250327233959.png">
 Teniendo Email <a href="mailto:chris@bank.htb" >chris@bank.htb</a>
 y Password: !##HTBB4nkP4ssw0rd!##</p>
 <p>ahora podemos irnos a la sección login.php para probar las credenciales obtenidas
-<img alt="Captura de Bank Machine: Opción 2" width="575" height="410" loading="lazy" decoding="async" src="/images/Pasted image 20250327234114.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Opción 2" width="575" height="410" loading="lazy" decoding="async" src="/images/Pasted image 20250327234114.png">
 Entramos éxitosamente
-<img alt="Captura de Bank Machine: Opción 2" width="1866" height="776" loading="lazy" decoding="async" src="/images/Pasted image 20250327234131.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Opción 2" width="1866" height="776" loading="lazy" decoding="async" src="/images/Pasted image 20250327234131.png"></p>
 <h1 id="file-upload">
   File Upload
   <a class="heading-link" href="#file-upload">
@@ -316,23 +316,23 @@ Entramos éxitosamente
   </a>
 </h1>
 <p>yendo a la sección support, nos lleva a la página que anteriormente nos llevaba a un redirect <a href="http://bank.htb/support.htb"  class="external-link" target="_blank" rel="noopener">http://bank.htb/support.htb</a>
-<img alt="Captura de Bank Machine: File Upload" width="1896" height="643" loading="lazy" decoding="async" src="/images/Pasted image 20250327234233.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: File Upload" width="1896" height="643" loading="lazy" decoding="async" src="/images/Pasted image 20250327234233.png">
 La cual nos permite realizar subida de archivos, solamente aceptando imagenes
 buscando en el código fuente de la página encontramos lo siguiente:
-<img alt="Captura de Bank Machine: File Upload" width="937" height="200" loading="lazy" decoding="async" src="/images/Pasted image 20250327234343.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: File Upload" width="937" height="200" loading="lazy" decoding="async" src="/images/Pasted image 20250327234343.png">
 una nota diciendo que las extensiones .htb son válidas y aceptadas para correr aplicaciones .php</p>
 <p>por tanto probamos a subir una reverseshell en php de pentestMonkey, guardando el archivo como reverse.htb
-<img alt="Captura de Bank Machine: File Upload" width="277" height="398" loading="lazy" decoding="async" src="/images/Pasted image 20250327235115.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Bank Machine: File Upload" width="477" height="323" loading="lazy" decoding="async" src="/images/Pasted image 20250327235128.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: File Upload" width="277" height="398" loading="lazy" decoding="async" src="/images/Pasted image 20250327235115.png">
+<img alt="Captura de Bank Machine: File Upload" width="477" height="323" loading="lazy" decoding="async" src="/images/Pasted image 20250327235128.png">
 Y conseguimos subirlo exitosamente,
 como antes encontramos la ruta <a href="http://bank.htb/uploads"  class="external-link" target="_blank" rel="noopener">http://bank.htb/uploads</a>
-<img alt="Captura de Bank Machine: File Upload" width="884" height="114" loading="lazy" decoding="async" src="/images/Pasted image 20250327225631.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: File Upload" width="884" height="114" loading="lazy" decoding="async" src="/images/Pasted image 20250327225631.png">
 nos ponemos en escucha con
 <strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nc -nlvp <span style="color:#a5d6ff">4444</span>
 </span></span></code></pre></div><p>y nos dirigimos a la ruta <a href="http://bank.htb/uploads/reverse.htb"  class="external-link" target="_blank" rel="noopener">http://bank.htb/uploads/reverse.htb</a>
 y nos dan una shell interactiva
-<img alt="Captura de Bank Machine: File Upload" width="1310" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20250327235918.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: File Upload" width="1310" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20250327235918.png">
 hacemos el tratamiento de tty respectivo</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>script /dev/null -c bash
 </span></span><span style="display:flex;"><span>ctrl+z
@@ -349,17 +349,17 @@ hacemos el tratamiento de tty respectivo</p>
   </a>
 </h1>
 <p>Obtenemos la flag de bajos privilegios
-<img alt="Captura de Bank Machine: Escalada de privilegios" width="497" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250328000238.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Bank Machine: Escalada de privilegios" width="497" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250328000238.png"></p>
 <p>Despues de analizar vías potenciales al buscar archivos con privilegios SUID tenemos lo siguiente
 <strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>find / -perm -4000 2&gt;/dev/null
-</span></span></code></pre></div><img alt="Captura de Bank Machine: Escalada de privilegios" width="828" height="583" loading="lazy" decoding="async" src="/images/Pasted image 20250328001844.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Bank Machine: Escalada de privilegios" width="828" height="583" loading="lazy" decoding="async" src="/images/Pasted image 20250328001844.png">
 El archivo /var/htb/bin/emergency no es común, y su propietario es root
-<img alt="Captura de Bank Machine: Escalada de privilegios" width="804" height="83" loading="lazy" decoding="async" src="/images/Pasted image 20250328002007.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Escalada de privilegios" width="804" height="83" loading="lazy" decoding="async" src="/images/Pasted image 20250328002007.png">
 Por tanto corremos el archivo para ver qué hace
-<img alt="Captura de Bank Machine: Escalada de privilegios" width="906" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20250328002050.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Escalada de privilegios" width="906" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20250328002050.png">
 Y nos da una consola con el usuario root, por tanto ahora nos dirigimos a leer la flag de root y pwneamos la máquina
-<img alt="Captura de Bank Machine: Escalada de privilegios" width="438" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20250328002152.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Bank Machine: Escalada de privilegios" width="438" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20250328002152.png">
 
       </div>
 

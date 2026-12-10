@@ -71,7 +71,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -279,13 +279,13 @@
   </a>
 </h1>
 <p>Al ingresar a la página web nos encontramos con un <code>/login</code>, que nos solicita <code>name</code> y <code>password</code>.</p>
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="1483" height="663" decoding="async" src="/images/Pasted image 20261029211649.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="1483" height="663" decoding="async" src="/images/Pasted image 20261029211649.png">
 <p>Como no tenemos credenciales, podemos probar con <code>test:test</code>, a lo cual nos aparece un apartado de <code>Forgot Password?</code> y el mensaje <code>Invalid Username</code>.</p>
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="705" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20261029211903.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="705" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20261029211903.png">
 <p>Si probamos con las credenciales <code>admin:admin</code>, encontramos que el mensaje de error es diferente: <code>Invalid Password</code>. Por lo cual tenemos una vía para realizar <code>user enumeration</code>.</p>
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="728" height="592" loading="lazy" decoding="async" src="/images/Pasted image 20261029211914.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="728" height="592" loading="lazy" decoding="async" src="/images/Pasted image 20261029211914.png">
 <p>Si vamos al apartado de <code>/reset</code> y probamos reiniciar la contraseña de <code>admin</code>, nos aparece que el <code>pin</code> ha sido enviado al correo, y como ejemplo se muestra un código de 4 dígitos.</p>
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="738" height="574" loading="lazy" decoding="async" src="/images/Pasted image 20261029212008.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="738" height="574" loading="lazy" decoding="async" src="/images/Pasted image 20261029212008.png">
 <p>Si interceptamos esta petición con <code>Burpsuite</code>, tenemos la siguiente petición:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-http" data-lang="http"><span style="display:flex;"><span><span style="color:#d2a8ff;font-weight:bold">POST</span> <span style="color:#ff7b72">/api/resettoken</span> <span style="color:#ff7b72">HTTP</span><span style="color:#ff7b72;font-weight:bold">/</span><span style="color:#a5d6ff">1.1</span>
 </span></span><span style="display:flex;"><span>Host<span style="color:#ff7b72;font-weight:bold">:</span> <span style="color:#a5d6ff">10.129.227.109</span>
@@ -459,7 +459,7 @@
 </span></span><span style="display:flex;"><span>    &lt;title&gt;UHC March Finals&lt;/title&gt;
 </span></span><span style="display:flex;"><span>    &lt;meta <span style="color:#79c0ff">name</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;description&#34;</span> <span style="color:#79c0ff">content</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;UHC March Fi
 </span></span></span></code></pre></div><p>Ahora, en <code>/api/resettoken</code> podemos cambiar la contraseña y luego iniciar sesión como <code>admin</code>.</p>
-<img alt="Captura de Altered Machine: Bypass de Rate Limit" width="1918" height="723" loading="lazy" decoding="async" src="/images/Pasted image 20261029215217.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Bypass de Rate Limit" width="1918" height="723" loading="lazy" decoding="async" src="/images/Pasted image 20261029215217.png">
 <h1 id="control-de-acceso-en-apigetprofile">
   Control de acceso en /api/getprofile
   <a class="heading-link" href="#control-de-acceso-en-apigetprofile">

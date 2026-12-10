@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -292,7 +292,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: Topología" width="1709" height="786" decoding="async" src="/images/Pasted image 20251124004507.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: Topología" width="1709" height="786" decoding="async" src="/images/Pasted image 20251124004507.png">
 <h1 id="requerimientos">
   Requerimientos
   <a class="heading-link" href="#requerimientos">
@@ -327,7 +327,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png">
 <p><strong>R1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
@@ -375,7 +375,7 @@
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Para verificar que está todo correcto usamos el comando <code>show ppp all</code>, este comando nos debe mostrar las interfaces involucradas en el multilink, como también el multilink, junto a la ip del peer.</p>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png">
 <h2 id="2-creación-de-servidor-dhcp">
   2. Creación de servidor DHCP
   <a class="heading-link" href="#2-creaci%c3%b3n-de-servidor-dhcp">
@@ -688,7 +688,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png">
 <p><strong>CE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip route 218.50.0.0 255.255.255.252 209.50.0.2
 </span></span><span style="display:flex;"><span>ip route 219.50.0.0 255.255.255.252 209.50.0.2
@@ -709,7 +709,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png">
 <p>La IP del tunnel aparece arriba en rojo: 172.16.100.0/29</p>
 <p><strong>CE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
@@ -804,7 +804,7 @@
 </span></span><span style="display:flex;"><span>ip nhrp map multicast 209.50.0.1
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Para comprobar que todo se creó con éxito podemos utilizar el comando <code>show dmvpn</code>, y mostrará los peer del tunel</p>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png">
 <h2 id="21-configuración-eigrp-en-tunel">
   21. Configuración EIGRP en Tunel
   <a class="heading-link" href="#21-configuraci%c3%b3n-eigrp-en-tunel">
@@ -850,7 +850,7 @@
   </a>
 </h2>
 <p>Sumarizamos las rutas de SUCURSAL ENCOR 1 y 2, y la ruta MPLS VPN L2</p>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png">
 <p><strong>HUB</strong></p>
 <p><strong>CE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
@@ -945,7 +945,7 @@
 </span></span><span style="display:flex;"><span>tunnel protection ipsec profile DMVPN
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Para verificar el IPSEC utilizar <code>show crypto isakmp sa</code></p>
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png">
 <h2 id="24-creación-de-llave-eigrp">
   24. Creación de llave EIGRP
   <a class="heading-link" href="#24-creaci%c3%b3n-de-llave-eigrp">

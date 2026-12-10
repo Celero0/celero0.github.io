@@ -72,19 +72,19 @@ En el resultado identificamos que la web usa `Laravel`, por lo cual podemos supo
 
 Al ingresar a la página web nos encontramos con un `/login`, que nos solicita `name` y `password`.
 
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="1483" height="663" decoding="async" src="/images/Pasted image 20261029211649.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="1483" height="663" decoding="async" src="/images/Pasted image 20261029211649.png">
 
 Como no tenemos credenciales, podemos probar con `test:test`, a lo cual nos aparece un apartado de `Forgot Password?` y el mensaje `Invalid Username`.
 
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="705" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20261029211903.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="705" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20261029211903.png">
 
 Si probamos con las credenciales `admin:admin`, encontramos que el mensaje de error es diferente: `Invalid Password`. Por lo cual tenemos una vía para realizar `user enumeration`.
 
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="728" height="592" loading="lazy" decoding="async" src="/images/Pasted image 20261029211914.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="728" height="592" loading="lazy" decoding="async" src="/images/Pasted image 20261029211914.png">
 
 Si vamos al apartado de `/reset` y probamos reiniciar la contraseña de `admin`, nos aparece que el `pin` ha sido enviado al correo, y como ejemplo se muestra un código de 4 dígitos.
 
-<img alt="Captura de Altered Machine: Enumeración HTTP" width="738" height="574" loading="lazy" decoding="async" src="/images/Pasted image 20261029212008.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="738" height="574" loading="lazy" decoding="async" src="/images/Pasted image 20261029212008.png">
 
 Si interceptamos esta petición con `Burpsuite`, tenemos la siguiente petición:
 
@@ -282,7 +282,7 @@ El script envía las peticiones en paralelo (`ThreadPoolExecutor`), rotando la c
 
 Ahora, en `/api/resettoken` podemos cambiar la contraseña y luego iniciar sesión como `admin`.
 
-<img alt="Captura de Altered Machine: Bypass de Rate Limit" width="1918" height="723" loading="lazy" decoding="async" src="/images/Pasted image 20261029215217.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Bypass de Rate Limit" width="1918" height="723" loading="lazy" decoding="async" src="/images/Pasted image 20261029215217.png">
 
 # Control de acceso en /api/getprofile
 

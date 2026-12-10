@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -249,7 +249,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Enrutamiento Intervlan con OSPF: Topología" width="572" height="826" decoding="async" src="/images/Pasted image 20250409193253.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: Topología" width="572" height="826" decoding="async" src="/images/Pasted image 20250409193253.png">
 <ul>
 <li><strong>SW1, SW2 y SW3</strong>: switches de acceso.</li>
 <li><strong>SW4</strong>: switch de capa 3; concentra las SVIs, el servidor DHCP y el gateway de las VLANs.</li>
@@ -455,8 +455,8 @@
   </a>
 </h2>
 <p>MST agrupa las VLANs en instancias y permite un árbol distinto por instancia, en lugar de uno solo para todas las VLANs. La configuración debe ser idéntica en todos los switches que pertenezcan a la misma región: mismo <code>name</code>, misma <code>revision</code> y el mismo mapeo de VLANs a instancias.</p>
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="1084" height="847" loading="lazy" decoding="async" src="/images/Pasted image 20250409200954.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="667" height="134" loading="lazy" decoding="async" src="/images/Pasted image 20250409201026.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="1084" height="847" loading="lazy" decoding="async" src="/images/Pasted image 20250409200954.png">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="667" height="134" loading="lazy" decoding="async" src="/images/Pasted image 20250409201026.png">
 <p><strong>SW1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree mode mst
 </span></span><span style="display:flex;"><span>spanning-tree mst configuration
@@ -501,7 +501,7 @@
   </a>
 </h2>
 <p>SW4 es el switch de capa 3 y actúa como gateway de cada VLAN mediante interfaces virtuales (SVI). Cada SVI recibe la primera dirección IPv4 e IPv6 de su subred.</p>
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 6. SVIs y direccionamiento de las VLANs" width="676" height="266" loading="lazy" decoding="async" src="/images/Pasted image 20250409200723.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 6. SVIs y direccionamiento de las VLANs" width="676" height="266" loading="lazy" decoding="async" src="/images/Pasted image 20250409200723.png">
 <p><strong>SW4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">12</span>
 </span></span><span style="display:flex;"><span>ip add 192.168.10.1 255.255.255.0
@@ -536,7 +536,7 @@
   </a>
 </h2>
 <p>Para administrar SW1, SW2 y SW3 se les asigna una SVI en la VLAN 12 y un <code>default-gateway</code> que apunta a la SVI de SW4. Sin el gateway, el switch solo podría comunicarse con su propia subred.</p>
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 7. Configuración administrativa de los switches" width="343" height="282" loading="lazy" decoding="async" src="/images/Pasted image 20250409200710.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 7. Configuración administrativa de los switches" width="343" height="282" loading="lazy" decoding="async" src="/images/Pasted image 20250409200710.png">
 <p><strong>SW1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">12</span>
 </span></span><span style="display:flex;"><span>ip add 192.168.10.2 255.255.255.0
@@ -595,7 +595,7 @@
 <p><strong>SW4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip routing
 </span></span><span style="display:flex;"><span>ipv6 unicast-routing
-</span></span></code></pre></div><img alt="Captura de Enrutamiento Intervlan con OSPF: 9. Habilitar el routing de capa 3" width="562" height="512" loading="lazy" decoding="async" src="/images/Pasted image 20250409224950.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Enrutamiento Intervlan con OSPF: 9. Habilitar el routing de capa 3" width="562" height="512" loading="lazy" decoding="async" src="/images/Pasted image 20250409224950.png">
 <p><strong>SW4 — enlace hacia R1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>no sw

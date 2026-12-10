@@ -67,7 +67,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -222,18 +222,18 @@
 </h1>
 <p>Empezamos el desafío con la IP que nos proporciona <code>HackTheBox</code>, la cual es <code>154.57.164.73:31634</code>.</p>
 <p>Al entrar a la IP nos encontramos con la siguiente página web</p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="1903" height="875" decoding="async" src="/images/Pasted image 20260401003907.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="1903" height="875" decoding="async" src="/images/Pasted image 20260401003907.png">
 <p>En cuanto a lo relevante tenemos un <code>login</code>, en el cual nos podemos registrar</p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="1304" height="704" loading="lazy" decoding="async" src="/images/Pasted image 20260401003940.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="1304" height="704" loading="lazy" decoding="async" src="/images/Pasted image 20260401003940.png">
 <p>Nos registramos de la siguiente forma</p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="534" height="636" loading="lazy" decoding="async" src="/images/Pasted image 20260401004018.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="534" height="636" loading="lazy" decoding="async" src="/images/Pasted image 20260401004018.png">
 <p>Ahora iniciamos sesión, encontrándonos con el siguiente dashboard</p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="1783" height="409" loading="lazy" decoding="async" src="/images/Pasted image 20260401004059.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="1783" height="409" loading="lazy" decoding="async" src="/images/Pasted image 20260401004059.png">
 <p>Si le damos a la opción <code>Download Certificate</code>, nos descarga el certificado de vacunación en PDF</p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="982" height="642" loading="lazy" decoding="async" src="/images/Pasted image 20260401004142.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="982" height="642" loading="lazy" decoding="async" src="/images/Pasted image 20260401004142.png">
 <p>Como dato relevante, vemos que nuestro nombre sale reflejado en el certificado, lo cual permite una vía potencial de realizar un <code>Server Side Template Injection</code></p>
 <p>Si vamos al apartado de <code>Personal Info</code>, nos dan la opción de modificar el campo de <code>Full name</code></p>
-<img alt="Captura de JinjaCare Web Challenge: Solución" width="771" height="578" loading="lazy" decoding="async" src="/images/Pasted image 20260401004317.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Solución" width="771" height="578" loading="lazy" decoding="async" src="/images/Pasted image 20260401004317.png">
 <h2 id="explotando-ssti">
   Explotando SSTI
   <a class="heading-link" href="#explotando-ssti">
@@ -242,18 +242,18 @@
   </a>
 </h2>
 <p>Buscando en <code>PayloadsAllTheThings</code> (<a href="http://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Server%20Side%20Template%20Injection/Python.md#jinja2"  class="external-link" target="_blank" rel="noopener">http://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Server%20Side%20Template%20Injection/Python.md#jinja2</a>) por payloads de <code>SSTI</code> encontramos que hay opciones para <code>Jinja2</code>, como la página se llama <code>JinjaCare</code> probaremos estos en un principio</p>
-<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="1104" height="161" loading="lazy" decoding="async" src="/images/Pasted image 20260401004538.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="1104" height="161" loading="lazy" decoding="async" src="/images/Pasted image 20260401004538.png">
 <p>Utilizaremos el siguiente payload para nuestro campo de <code>Full Name</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">{{</span>4*4<span style="color:#ff7b72;font-weight:bold">}}[[</span>5*5<span style="color:#ff7b72;font-weight:bold">]]</span>
-</span></span></code></pre></div><img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="805" height="604" loading="lazy" decoding="async" src="/images/Pasted image 20260401004619.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="805" height="604" loading="lazy" decoding="async" src="/images/Pasted image 20260401004619.png">
 <p>Guardamos y ahora volvemos a descargar el certificado, teniendo como resultado, que la operación <code>{{4*4}}</code> se interpretó, mostrándonos el número 16, por tanto nos confirma la vulnerabilidad <code>SSTI</code>.</p>
-<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="979" height="650" loading="lazy" decoding="async" src="/images/Pasted image 20260401004658.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="979" height="650" loading="lazy" decoding="async" src="/images/Pasted image 20260401004658.png">
 <p>Para realizar ejecución remota de comandos tenemos el siguiente payload</p>
-<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="1073" height="125" loading="lazy" decoding="async" src="/images/Pasted image 20260401004814.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="1073" height="125" loading="lazy" decoding="async" src="/images/Pasted image 20260401004814.png">
 <p>Guardamos los cambios igual que antes</p>
-<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="806" height="601" loading="lazy" decoding="async" src="/images/Pasted image 20260401004848.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="806" height="601" loading="lazy" decoding="async" src="/images/Pasted image 20260401004848.png">
 <p>Y al descargar el certificado, vemos que se ejecuta el comando correctamente, y podemos ver que el usuario el cual ejecuta los comandos es <code>root</code></p>
-<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="987" height="668" loading="lazy" decoding="async" src="/images/Pasted image 20260401004931.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Explotando SSTI" width="987" height="668" loading="lazy" decoding="async" src="/images/Pasted image 20260401004931.png">
 <h2 id="obteniendo-la-flag">
   Obteniendo la Flag
   <a class="heading-link" href="#obteniendo-la-flag">
@@ -266,14 +266,14 @@
 </span></span></code></pre></div><p>Incorporado en el payload anterior quedaría así</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">{{</span> self.__init__.__globals__.__builtins__.__import__<span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#a5d6ff">&#39;os&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>.popen<span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#a5d6ff">&#39;find / -name *flag.txt* 2&gt;/dev/null&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>.read<span style="color:#ff7b72;font-weight:bold">()</span> <span style="color:#ff7b72;font-weight:bold">}}</span>
 </span></span></code></pre></div><p>Nos volvemos a cambiar el nombre</p>
-<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="782" height="569" loading="lazy" decoding="async" src="/images/Pasted image 20260401005140.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="782" height="569" loading="lazy" decoding="async" src="/images/Pasted image 20260401005140.png">
 <p>Descargamos el certificado, y nos muestra que el archivo que necesitamos está en el directorio raíz</p>
-<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="970" height="657" loading="lazy" decoding="async" src="/images/Pasted image 20260401005204.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="970" height="657" loading="lazy" decoding="async" src="/images/Pasted image 20260401005204.png">
 <p>Por tanto para leerlo solo debemos ocupar el siguiente payload</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff7b72;font-weight:bold">{{</span> self.__init__.__globals__.__builtins__.__import__<span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#a5d6ff">&#39;os&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>.popen<span style="color:#ff7b72;font-weight:bold">(</span><span style="color:#a5d6ff">&#39;cat /flag.txt&#39;</span><span style="color:#ff7b72;font-weight:bold">)</span>.read<span style="color:#ff7b72;font-weight:bold">()</span> <span style="color:#ff7b72;font-weight:bold">}}</span>
-</span></span></code></pre></div><img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="767" height="573" loading="lazy" decoding="async" src="/images/Pasted image 20260401005246.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="767" height="573" loading="lazy" decoding="async" src="/images/Pasted image 20260401005246.png">
 <p>Descargamos el certificado, y obtenemos la flag, completando el challenge</p>
-<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="974" height="649" loading="lazy" decoding="async" src="/images/Pasted image 20260401005317.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de JinjaCare Web Challenge: Obteniendo la Flag" width="974" height="649" loading="lazy" decoding="async" src="/images/Pasted image 20260401005317.png">
 
       </div>
 

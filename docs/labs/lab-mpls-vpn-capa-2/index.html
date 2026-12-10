@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -266,7 +266,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: Topología" width="1736" height="581" decoding="async" src="/images/Pasted image 20251123191310.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: Topología" width="1736" height="581" decoding="async" src="/images/Pasted image 20251123191310.png">
 <h1 id="requerimientos">
   Requerimientos
   <a class="heading-link" href="#requerimientos">
@@ -342,7 +342,7 @@
 </h2>
 <p>Para realizar la configuración de MPLS capa 2, debemos configurar los routers bordes del backbone, es decir, los PE.</p>
 <p>En este caso, los routers a configurar son: <code>PE1</code> y el <code>PE4</code>.</p>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png">
 <p>Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B, con los comandos:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>no ip address
 </span></span><span style="display:flex;"><span>xconnect 4.4.4.4 <span style="color:#a5d6ff">222</span> encapsulation mpls
@@ -369,7 +369,7 @@
 <p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show cdp neighbors
 </span></span></code></pre></div><p>El resultado muestra que <code>CE6</code> puede ver a <code>CE8</code></p>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png">
 <h2 id="3-configuración-interfaz-cliente-mpls-capa-2">
   3. Configuración interfaz Cliente MPLS capa 2
   <a class="heading-link" href="#3-configuraci%c3%b3n-interfaz-cliente-mpls-capa-2">
@@ -378,7 +378,7 @@
   </a>
 </h2>
 <p>Ahora configuraremos las interfaces de los clientes</p>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png">
 <p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
@@ -401,7 +401,7 @@
   </a>
 </h2>
 <p>Ahora configuraremos el protocolo de enrutamiento, en este caso es RIPv2</p>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png">
 <p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
@@ -410,7 +410,7 @@
 </span></span><span style="display:flex;"><span>no auto-summary
 </span></span><span style="display:flex;"><span>network 172.16.0.0
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png">
 <p><strong>CE8</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t

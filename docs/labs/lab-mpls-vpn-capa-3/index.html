@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -252,7 +252,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de MPLS VPN de Capa 3: Topología" width="1751" height="481" decoding="async" src="/images/Pasted image 20251122201711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Topología" width="1751" height="481" decoding="async" src="/images/Pasted image 20251122201711.png">
 <ul>
 <li><strong>P1, P2, P3 y P4</strong>: routers del core MPLS. Corren OSPF en el área 0 y no tienen VRFs de clientes.</li>
 <li><strong>PE5 y PE6</strong>: routers de borde del proveedor. Conectan a los clientes y forman iBGP entre sí (AS 65100).</li>
@@ -314,14 +314,14 @@
   </a>
 </h3>
 <p>Primero se habilita MPLS en PE5 y se activa en la interfaz que lo conecta con P1.</p>
-<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="658" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20251122204013.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="658" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20251122204013.png">
 <p><strong>PE5</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
 </span></span><span style="display:flex;"><span>mpls ip
 </span></span><span style="display:flex;"><span>mpls ldp router-id loopback0
-</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="425" height="472" loading="lazy" decoding="async" src="/images/Pasted image 20251122204133.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="425" height="472" loading="lazy" decoding="async" src="/images/Pasted image 20251122204133.png">
 <p><strong>PE5 — interfaz hacia el core</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>mpls ip
@@ -337,7 +337,7 @@
 </span></span><span style="display:flex;"><span>mpls ip
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Cuando ambos extremos tienen MPLS habilitado y LDP puede alcanzarse, se forma la vecindad y aparece un mensaje de adyacencia en la consola.</p>
-<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="1167" height="196" loading="lazy" decoding="async" src="/images/Pasted image 20251122204426.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="1167" height="196" loading="lazy" decoding="async" src="/images/Pasted image 20251122204426.png">
 <h3 id="configuración-automática-con-mpls-ldp-autoconfig">
   Configuración automática con <code>mpls ldp autoconfig</code>
   <a class="heading-link" href="#configuraci%c3%b3n-autom%c3%a1tica-con-mpls-ldp-autoconfig">
@@ -408,8 +408,8 @@
 </h2>
 <p>En el core hay varios caminos posibles entre PE5 y PE6. Si dos rutas tienen el mismo costo, OSPF instala ambas y el tráfico se reparte. Para forzar un path se sube el costo de la interfaz que no se quiere preferir.</p>
 <p>En PE6, <code>show ip route</code> muestra las rutas aprendidas por OSPF hacia el mismo destino:</p>
-<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="801" height="66" loading="lazy" decoding="async" src="/images/Pasted image 20251122210722.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="1169" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20251122210823.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="801" height="66" loading="lazy" decoding="async" src="/images/Pasted image 20251122210722.png">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="1169" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20251122210823.png">
 <p>Se agrega costo 888 al enlace <code>10.10.13.0/24</code> entre P1 y P3, en ambos extremos:</p>
 <p><strong>P1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
@@ -424,7 +424,7 @@
 </span></span><span style="display:flex;"><span>end
 </span></span><span style="display:flex;"><span>clear ip ospf process
 </span></span></code></pre></div><p>Después del cambio, PE6 debe ver una sola ruta hacia el destino:</p>
-<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="790" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20251122211145.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="790" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20251122211145.png">
 <h2 id="3-rango-de-etiquetas-por-router">
   3. Rango de etiquetas por router
   <a class="heading-link" href="#3-rango-de-etiquetas-por-router">
@@ -435,7 +435,7 @@
 <p>Cada router MPLS asigna etiquetas locales a los prefijos que anuncia. Para facilitar la lectura de la tabla de reenvío se reserva un rango distinto por equipo.</p>
 <p>Primero se consulta el rango actual con:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show mpls forwarding-table
-</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 3. Rango de etiquetas por router" width="760" height="289" loading="lazy" decoding="async" src="/images/Pasted image 20251122211344.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 3. Rango de etiquetas por router" width="760" height="289" loading="lazy" decoding="async" src="/images/Pasted image 20251122211344.png">
 <p>Luego se ajusta el rango en cada router:</p>
 <p><strong>P1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
@@ -474,7 +474,7 @@
 <li><strong>RD (Route Distinguisher)</strong>: prefijo que hace única una ruta dentro de MP-BGP. Se asocia al AS del cliente y a la sucursal.</li>
 <li><strong>Route-target (RT)</strong>: controla qué rutas se exportan e importan entre VRFs. El <code>export</code> de una sucursal debe coincidir con el <code>import</code> de la otra.</li>
 </ul>
-<img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="654" height="579" loading="lazy" decoding="async" src="/images/Pasted image 20251122225711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="654" height="579" loading="lazy" decoding="async" src="/images/Pasted image 20251122225711.png">
 <blockquote>
 <p><strong>Nota:</strong> <code>ip vrf [nombre]</code> es la forma heredada, solo IPv4. <code>vrf definition [nombre]</code> es la forma moderna y permite IPv6. En este laboratorio se usa <code>ip vrf</code> porque el direccionamiento es IPv4.</p>
 </blockquote>
@@ -510,7 +510,7 @@
 </span></span><span style="display:flex;"><span>route-target export 65400:2
 </span></span><span style="display:flex;"><span>route-target import 65400:1
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="586" height="589" loading="lazy" decoding="async" src="/images/Pasted image 20251122230041.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="586" height="589" loading="lazy" decoding="async" src="/images/Pasted image 20251122230041.png">
 <h2 id="5-asignación-de-vrf-a-las-interfaces">
   5. Asignación de VRF a las interfaces
   <a class="heading-link" href="#5-asignaci%c3%b3n-de-vrf-a-las-interfaces">
@@ -555,7 +555,7 @@
   </a>
 </h2>
 <p>PE5 y PE6 forman una sesión iBGP dentro del AS 65100 usando sus loopbacks como origen. Esta sesión transporta las rutas VPNv4 de los clientes.</p>
-<img alt="Captura de MPLS VPN de Capa 3: 6. iBGP en el backbone" width="948" height="514" loading="lazy" decoding="async" src="/images/Pasted image 20251122231240.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 6. iBGP en el backbone" width="948" height="514" loading="lazy" decoding="async" src="/images/Pasted image 20251122231240.png">
 <p><strong>PE5</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
@@ -597,7 +597,7 @@
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><p>Al revisar <code>show run</code>, debe aparecer <code>neighbor 5.5.5.5 send-community extended</code>:</p>
-<img alt="Captura de MPLS VPN de Capa 3: 7. Address-family VPNv4" width="342" height="79" loading="lazy" decoding="async" src="/images/Pasted image 20251122231828.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 7. Address-family VPNv4" width="342" height="79" loading="lazy" decoding="async" src="/images/Pasted image 20251122231828.png">
 <h2 id="8-bgp-con-los-clientes-ce">
   8. BGP con los clientes (CE)
   <a class="heading-link" href="#8-bgp-con-los-clientes-ce">
@@ -606,7 +606,7 @@
   </a>
 </h2>
 <p>Cada PE forma eBGP con los routers de cliente dentro de la VRF correspondiente. Para eso se usa <code>address-family ipv4 vrf [nombre]</code>, no la configuración global de BGP.</p>
-<img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="748" height="659" loading="lazy" decoding="async" src="/images/Pasted image 20251123001133.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="748" height="659" loading="lazy" decoding="async" src="/images/Pasted image 20251123001133.png">
 <p><strong>PE5</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
@@ -658,7 +658,7 @@
 </span></span><span style="display:flex;"><span>neighbor 172.16.26.6 remote-as <span style="color:#a5d6ff">65100</span>
 </span></span><span style="display:flex;"><span>network 172.16.20.20 mask 255.255.255.255
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="698" height="621" loading="lazy" decoding="async" src="/images/Pasted image 20251123002941.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="698" height="621" loading="lazy" decoding="async" src="/images/Pasted image 20251123002941.png">
 <p>Para verificar en los PE:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip bgp vpnv4 all
 </span></span></code></pre></div><p>Este comando muestra las rutas de los clientes con su RD, su route-target y el next-hop dentro del backbone.</p>
@@ -671,12 +671,12 @@
 </h2>
 <p>BGP usa el atributo <code>AS_PATH</code> para prevenir bucles: si un router ve su propio AS en el path, descarta la ruta. En este laboratorio, <code>CLIENTE_B1</code> y <code>CLIENTE_B2</code> comparten el AS 65400 y entre ellos está el AS 65100 del proveedor. El path que ve un CE es <code>65400 → 65100 → 65400</code>, por lo que detecta su propio AS y rechaza la ruta.</p>
 <p>La solución es permitir esa repetición con <code>allowas-in</code> en los CE:</p>
-<img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="568" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20251123005043.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="568" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20251123005043.png">
 <p><strong>CLIENTE_B1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.15.5 allowas-in
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="535" height="254" loading="lazy" decoding="async" src="/images/Pasted image 20251123005119.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="535" height="254" loading="lazy" decoding="async" src="/images/Pasted image 20251123005119.png">
 <p><strong>CLIENTE_B2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65400</span>
 </span></span><span style="display:flex;"><span>neighbor 172.16.26.6 allowas-in

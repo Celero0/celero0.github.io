@@ -74,11 +74,11 @@ echo '10.129.231.155 instant.htb' | sudo tee -a /etc/hosts
 
 Al ingresar a la página web, tenemos lo siguiente:
 
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1885" height="641" decoding="async" src="/images/Pasted image 20261017195716.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1885" height="641" decoding="async" src="/images/Pasted image 20261017195716.png">
 
 Existe un endpoint llamado `downloads` que permite descargar un archivo `.apk`; procedemos a descargarlo para analizarlo.
 
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="326" height="278" loading="lazy" decoding="async" src="/images/Pasted image 20261017195912.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="326" height="278" loading="lazy" decoding="async" src="/images/Pasted image 20261017195912.png">
 
 Al ejecutar `file`, obtenemos lo siguiente:
 
@@ -112,7 +112,7 @@ Al revisar el archivo `filter` y filtrarlo con `grep` por `instant.htb`, encontr
 
 que corresponde al endpoint `http://mywalletv1.instant.htb/api/v1/view/profile`.
 
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1902" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20261017202227.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1902" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20261017202227.png">
 
 Ampliando la búsqueda con `rg` para incluir también `instant.htb`:
 
@@ -144,27 +144,27 @@ cat /etc/hosts | tail -n 1
 
 El subdominio `swagger-ui.instant.htb` aloja la interfaz web de Swagger, que permite visualizar la documentación de la API y explorar sus endpoints disponibles.
 
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1726" height="866" loading="lazy" decoding="async" src="/images/Pasted image 20261017212256.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1726" height="866" loading="lazy" decoding="async" src="/images/Pasted image 20261017212256.png">
 
 En `Authorize` podemos ingresar la cookie identificada en el código del APK.
 
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="665" height="340" loading="lazy" decoding="async" src="/images/Pasted image 20261017212335.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="665" height="340" loading="lazy" decoding="async" src="/images/Pasted image 20261017212335.png">
 
 # Explotando LFI
 
 Encontramos un endpoint que permite leer `logs` del sistema, el cual solicita una ruta como parámetro:
 
-<img alt="Captura de Instant Machine: Explotando LFI" width="1449" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20261017212512.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1449" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20261017212512.png">
 
 Al enviar como ruta `/../../../etc/passwd`, confirmamos que tenemos acceso de lectura.
 
-<img alt="Captura de Instant Machine: Explotando LFI" width="960" height="805" loading="lazy" decoding="async" src="/images/Pasted image 20261017212622.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="960" height="805" loading="lazy" decoding="async" src="/images/Pasted image 20261017212622.png">
 
 Identificamos la existencia del usuario `shirohige`, por lo que intentamos leer su `id_rsa` mediante la ruta `/../../../home/shirohige/.ssh/id_rsa`.
 
 Obtenemos el `id_rsa`, aunque con formato incorrecto debido a caracteres adicionales:
 
-<img alt="Captura de Instant Machine: Explotando LFI" width="1252" height="665" loading="lazy" decoding="async" src="/images/Pasted image 20261017212750.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1252" height="665" loading="lazy" decoding="async" src="/images/Pasted image 20261017212750.png">
 
 # Acceso inicial
 

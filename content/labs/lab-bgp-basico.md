@@ -30,7 +30,7 @@ Este laboratorio conecta dos sucursales a través de un ISP usando BGP. Cada suc
 
 # Topología
 
-<img alt="Captura de Implementación de BGP Básico: Topología" width="1889" height="647" decoding="async" src="/images/Pasted image 20250524201939.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: Topología" width="1889" height="647" decoding="async" src="/images/Pasted image 20250524201939.png">
 
 - **Sucursal A**: R1, R2 y R3. EIGRP AS 10 y BGP AS 65000.
 - **Sucursal B**: R5, R6 y R7. EIGRP AS 20 y BGP AS 65100.
@@ -273,7 +273,7 @@ ex
 
 Las loopbacks `L3` (`30.30.30.0/24`) y `L77` (`70.70.71.0/24`) no deben propagarse a los demás routers. Se logra con una `prefix-list` que niega esa red y permite todo lo demás, aplicada como `distribute-list` de salida en las interfaces de EIGRP.
 
-<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="634" height="551" loading="lazy" decoding="async" src="/images/Pasted image 20250524235315.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="634" height="551" loading="lazy" decoding="async" src="/images/Pasted image 20250524235315.png">
 
 **R3** — no anunciar `30.30.30.0/24`
 
@@ -286,7 +286,7 @@ distribute-list prefix FILTRO-1 out s1/2
 ex
 ```
 
-<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="639" height="400" loading="lazy" decoding="async" src="/images/Pasted image 20250524235532.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="639" height="400" loading="lazy" decoding="async" src="/images/Pasted image 20250524235532.png">
 
 **R7** — no anunciar `70.70.71.0/24`
 
@@ -303,7 +303,7 @@ ex
 
 Dentro de la sucursal, los routers forman vecindades iBGP usando las loopbacks como origen de las sesiones (`update-source loopback`). En BGP no se anuncian los enlaces punto a punto: solo las loopbacks y las redes internas que deben ser alcanzables.
 
-<img alt="Captura de Implementación de BGP Básico: 8. iBGP AS 65000 (Sucursal A)" width="1076" height="744" loading="lazy" decoding="async" src="/images/Pasted image 20250525003004.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 8. iBGP AS 65000 (Sucursal A)" width="1076" height="744" loading="lazy" decoding="async" src="/images/Pasted image 20250525003004.png">
 
 **R1**
 
@@ -395,7 +395,7 @@ ex
 
 El ISP tiene una sesión eBGP con el router borde de cada sucursal. R2 usa el AS 65000 y R5 el AS 65100; el ISP es el AS 200 en ambos casos.
 
-<img alt="Captura de Implementación de BGP Básico: 10. eBGP con el ISP" width="999" height="375" loading="lazy" decoding="async" src="/images/Pasted image 20250525010007.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 10. eBGP con el ISP" width="999" height="375" loading="lazy" decoding="async" src="/images/Pasted image 20250525010007.png">
 
 **ISP**
 
@@ -428,7 +428,7 @@ ex
 
 Cuando R1 recibe por iBGP las redes externas que aprendió R2, el next-hop sigue siendo la IP del ISP (`209.50.0.1`), que R1 no conoce. La solución es que R2 reescriba el next-hop con su propia loopback antes de anunciar la ruta a sus vecinos iBGP.
 
-<img alt="Captura de Implementación de BGP Básico: 11. next-hop-self" width="1028" height="462" loading="lazy" decoding="async" src="/images/Pasted image 20250525013013.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 11. next-hop-self" width="1028" height="462" loading="lazy" decoding="async" src="/images/Pasted image 20250525013013.png">
 
 **R2**
 

@@ -35,7 +35,7 @@ El escenario parte con los enlaces de tránsito y las loopbacks de los proveedor
 
 # Topología
 
-<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: Topología" width="1917" height="700" decoding="async" src="/images/Pasted image 20250622230005.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: Topología" width="1917" height="700" decoding="async" src="/images/Pasted image 20250622230005.png">
 
 # Requerimientos
 
@@ -87,7 +87,7 @@ El escenario parte con los enlaces de tránsito y las loopbacks de los proveedor
 - Implementar solución para que los AS 64600 y AS 65000 no sean considerados como sistemas autónomos de tránsito por parte de los ISP.
 - Implementar solución de VPN Site-to-Site, donde el tráfico entre la red 172.16.10.0/24 y 172.16.20.0/24 viaje de forma protegida, utilizando los siguientes parámetros:
 
-<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: D. Configuración de Enrutamiento" width="807" height="768" loading="lazy" decoding="async" src="/images/Pasted image 20250622230502.png" style="width:100%; height:auto;">
+<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: D. Configuración de Enrutamiento" width="807" height="768" loading="lazy" decoding="async" src="/images/Pasted image 20250622230502.png">
 
 # Desarrollo
 
@@ -971,7 +971,7 @@ ex
 Requerimientos:
 - Implementar solución de VPN Site-to-Site, donde el tráfico entre la red 172.16.10.0/24 y 172.16.20.0/24 viaje de forma protegida, utilizando los siguientes parámetros:
 
-<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: 16. Configuración VPN" width="850" height="788" loading="lazy" decoding="async" src="/images/Pasted image 20250623221153.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Caso de Estudio 3: Alta Disponibilidad y Seguridad Corporativa: 16. Configuración VPN" width="850" height="788" loading="lazy" decoding="async" src="/images/Pasted image 20250623221153.png">
 
 #### ISAKMP
 

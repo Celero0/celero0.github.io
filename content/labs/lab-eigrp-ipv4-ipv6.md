@@ -38,7 +38,7 @@ A lo largo del laboratorio se practica:
 
 # Topología
 
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: Topología" width="1909" height="489" decoding="async" src="/images/Pasted image 20250514165134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: Topología" width="1909" height="489" decoding="async" src="/images/Pasted image 20250514165134.png">
 
 - **R1**: tres loopbacks (`172.16.10.1/24`, `172.16.20.1/24`, `172.16.30.1/24`) y un enlace hacia R2 por `192.168.12.0/24`. EIGRPv4 AS 20 / EIGRPv6 AS 40.
 - **R2**: router frontera entre los dos dominios. Conecta con R1 (`192.168.12.0/24`), con R4 (`192.168.24.0/24`) y con R3 (`192.168.23.0/24`).
@@ -118,7 +118,7 @@ ex
 
 La configuración previa del AS 5 estaba mal: usaba una máscara `0.0.0.0`, lo que anunciaba una única dirección en lugar de la subred completa. Se elimina el proceso y se crea de nuevo.
 
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: R2 — AS 5 (configuración defectuosa)" width="248" height="81" loading="lazy" decoding="async" src="/images/Pasted image 20250514185532.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: R2 — AS 5 (configuración defectuosa)" width="248" height="81" loading="lazy" decoding="async" src="/images/Pasted image 20250514185532.png">
 
 ```bash
 no router eigrp 5
@@ -350,13 +350,13 @@ ex
 
 R1 debe enviar sus tres loopbacks como una sola ruta sumarizada hacia R2. El comando se aplica **en la interfaz de salida**, no en el proceso EIGRP.
 
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: 8. Summarización de rutas en R1" width="487" height="308" loading="lazy" decoding="async" src="/images/Pasted image 20250519165121.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: 8. Summarización de rutas en R1" width="487" height="308" loading="lazy" decoding="async" src="/images/Pasted image 20250519165121.png">
 
 ### IPv4
 
 Las loopbacks `172.16.10.0/24`, `172.16.20.0/24` y `172.16.30.0/24` se resumen en `172.16.0.0/19` (máscara `255.255.224.0`), que cubre el rango `172.16.0.0`–`172.16.31.255`.
 
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv4" width="477" height="271" loading="lazy" decoding="async" src="/images/Pasted image 20250519165152.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv4" width="477" height="271" loading="lazy" decoding="async" src="/images/Pasted image 20250519165152.png">
 
 ```bash
 int e0/0
@@ -366,7 +366,7 @@ ex
 
 ### IPv6
 
-<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv6" width="236" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250519173115.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configurando EIGRP en IPv4 e IPv6: IPv6" width="236" height="286" loading="lazy" decoding="async" src="/images/Pasted image 20250519173115.png">
 
 ```bash
 int e0/0

@@ -67,7 +67,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -239,10 +239,10 @@
 <p>Realizamos un escaneo completo de puertos en busca de servicios expuestos:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.129.229.141 -oG allPorts
 </span></span></code></pre></div><p>Obteniendo los siguientes puertos abiertos:</p>
-<img alt="Captura de Waldo Machine: Enumeración Nmap" width="307" height="65" decoding="async" src="/images/Pasted image 20260616012228.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración Nmap" width="307" height="65" decoding="async" src="/images/Pasted image 20260616012228.png">
 <p>A continuación, realizamos un escaneo de versiones y scripts sobre los puertos identificados:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p22,80 -sCV 10.129.229.141 -oN portServices
-</span></span></code></pre></div><img alt="Captura de Waldo Machine: Enumeración Nmap" width="556" height="279" loading="lazy" decoding="async" src="/images/Pasted image 20260616012307.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Waldo Machine: Enumeración Nmap" width="556" height="279" loading="lazy" decoding="async" src="/images/Pasted image 20260616012307.png">
 <h1 id="enumeración-http">
   Enumeración HTTP
   <a class="heading-link" href="#enumeraci%c3%b3n-http">
@@ -251,11 +251,11 @@
   </a>
 </h1>
 <p>Comenzamos la enumeración del servicio web. Al acceder a la aplicación observamos la siguiente página:</p>
-<img alt="Captura de Waldo Machine: Enumeración HTTP" width="1686" height="720" loading="lazy" decoding="async" src="/images/Pasted image 20260616012328.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="1686" height="720" loading="lazy" decoding="async" src="/images/Pasted image 20260616012328.png">
 <p>Vemos que tenemos el apartado <code>List Manager</code>, donde podemos crear o eliminar listas. Además, si entramos a cada lista, podemos agregar, renombrar o eliminar las sublistas.</p>
-<img alt="Captura de Waldo Machine: Enumeración HTTP" width="793" height="454" loading="lazy" decoding="async" src="/images/Pasted image 20260616012454.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="793" height="454" loading="lazy" decoding="async" src="/images/Pasted image 20260616012454.png">
 <p>Al interceptar las peticiones web con <code>Burp Suite</code>, vemos que el mapeado del sitio es el siguiente:</p>
-<img alt="Captura de Waldo Machine: Enumeración HTTP" width="530" height="485" loading="lazy" decoding="async" src="/images/Pasted image 20260616012547.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="530" height="485" loading="lazy" decoding="async" src="/images/Pasted image 20260616012547.png">
 <p>Encontramos dos <code>endpoints</code> interesantes: <code>dirRead.php</code> y <code>fileRead.php</code>.</p>
 <h1 id="explotando-path-traversal">
   Explotando Path Traversal
@@ -265,18 +265,18 @@
   </a>
 </h1>
 <p>Si analizamos la petición hacia <code>dirRead.php</code>, observamos lo siguiente:</p>
-<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="940" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20260616012725.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="940" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20260616012725.png">
 <p>Vemos una solicitud <code>POST</code> con el siguiente valor:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">path</span><span style="color:#ff7b72;font-weight:bold">=</span>./.list/
 </span></span></code></pre></div><p>Esta nos muestra una serie de listas, además de <code>.</code> y <code>..</code>, como si internamente se estuviese ejecutando un comando similar a <code>ls -a</code>.</p>
 <p>Por lo tanto, podemos intentar realizar un <code>Path Traversal</code> utilizando <code>../</code>, pero observamos que no funciona.</p>
-<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="985" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013004.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="985" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013004.png">
 <p>Por ello, probamos utilizando <code>....//</code>, intentando <code>bypassear</code> alguna restricción, y comprobamos que logramos explotar el <code>Path Traversal</code>.</p>
-<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="963" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20260616013051.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="963" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20260616013051.png">
 <p>Con esta técnica podemos identificar la existencia del directorio <code>/home/nobody</code>, el cual contiene el directorio <code>.ssh</code>, encargado de almacenar las llaves de <code>SSH</code>.</p>
-<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="967" height="314" loading="lazy" decoding="async" src="/images/Pasted image 20260616013229.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="967" height="314" loading="lazy" decoding="async" src="/images/Pasted image 20260616013229.png">
 <p>Dentro del directorio <code>/home/nobody/.ssh/</code> se encuentra un archivo llamado <code>.monitor</code>.</p>
-<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="974" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013317.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="974" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013317.png">
 <h1 id="explotando-lfi">
   Explotando LFI
   <a class="heading-link" href="#explotando-lfi">
@@ -285,17 +285,17 @@
   </a>
 </h1>
 <p>Si analizamos ahora el <code>endpoint</code> llamado <code>fileRead.php</code>, observamos una petición similar a la anterior; sin embargo, esta devuelve el contenido de un archivo, como si estuviese ejecutando un comando similar a <code>cat</code>.</p>
-<img alt="Captura de Waldo Machine: Explotando LFI" width="1235" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20260616013421.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="1235" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20260616013421.png">
 <p>Por lo tanto, de forma análoga a la explotación del <code>Path Traversal</code>, intentaremos realizar un <code>Local File Inclusion</code> sobre el archivo encontrado anteriormente mediante el siguiente payload:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#79c0ff">file</span><span style="color:#ff7b72;font-weight:bold">=</span>./.list/....//....//....//....//home//nobody//.ssh//.monitor
 </span></span></code></pre></div><p>Obteniendo una clave <code>RSA</code>, cuyo formato no está sanitizado, debido a que presenta secuencias <code>\n</code> y otros caracteres adicionales.</p>
-<img alt="Captura de Waldo Machine: Explotando LFI" width="1219" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20260616013615.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="1219" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20260616013615.png">
 <p>Por lo tanto, la guardamos y eliminamos los saltos de línea, quedando como se muestra a continuación:</p>
-<img alt="Captura de Waldo Machine: Explotando LFI" width="533" height="476" loading="lazy" decoding="async" src="/images/Pasted image 20260616013728.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="533" height="476" loading="lazy" decoding="async" src="/images/Pasted image 20260616013728.png">
 <p>Como el usuario propietario del <code>id_rsa</code> era <code>nobody</code>, intentaremos autenticarnos mediante <code>SSH</code> utilizando la clave obtenida con el siguiente comando:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh nobody@10.129.229.141 -i id_rsa
 </span></span></code></pre></div><p>Logrando acceder exitosamente y encontrando la flag <code>user.txt</code>.</p>
-<img alt="Captura de Waldo Machine: Explotando LFI" width="623" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20260616013929.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="623" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20260616013929.png">
 <h1 id="movimiento-lateral">
   Movimiento lateral
   <a class="heading-link" href="#movimiento-lateral">
@@ -312,15 +312,15 @@
 </span></span></code></pre></div><p>Ahora podemos utilizar correctamente el siguiente comando:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>netstat -an
 </span></span></code></pre></div><p>Encontrando los puertos activos en la máquina víctima. Entre ellos, destaca el puerto 8888.</p>
-<img alt="Captura de Waldo Machine: Movimiento lateral" width="678" height="235" loading="lazy" decoding="async" src="/images/Pasted image 20260616014657.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="678" height="235" loading="lazy" decoding="async" src="/images/Pasted image 20260616014657.png">
 <p>Como posible servicio ejecutándose en dicho puerto, y considerando que mantiene una conexión establecida con nuestra IP, podemos inferir que podría tratarse de <code>SSH</code>. Por ello, revisamos los archivos de configuración de este servicio:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /etc/ssh/sshd_config
 </span></span></code></pre></div><p>Confirmando que <code>SSH</code> está corriendo sobre el puerto 8888.</p>
-<img alt="Captura de Waldo Machine: Movimiento lateral" width="594" height="288" loading="lazy" decoding="async" src="/images/Pasted image 20260616015237.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="594" height="288" loading="lazy" decoding="async" src="/images/Pasted image 20260616015237.png">
 <p>Sin embargo, durante el escaneo inicial observamos que el puerto 22 también ejecuta <code>SSH</code> y se encuentra accesible. Por ello, podemos intentar conectarnos utilizando el <code>id_rsa</code> denominado <code>.monitor</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh monitor@localhost -i /home/nobody/.ssh/.monitor -p <span style="color:#a5d6ff">22</span>
 </span></span></code></pre></div><p>Comprobando que obtenemos acceso, aunque restringidos a una <code>rbash</code> (<code>restricted bash</code>).</p>
-<img alt="Captura de Waldo Machine: Movimiento lateral" width="580" height="737" loading="lazy" decoding="async" src="/images/Pasted image 20260617014204 1.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="580" height="737" loading="lazy" decoding="async" src="/images/Pasted image 20260617014204 1.png">
 <h1 id="escalada-de-privilegios">
   Escalada de privilegios
   <a class="heading-link" href="#escalada-de-privilegios">
@@ -331,26 +331,26 @@
 <p>Para escapar de esta <code>restricted bash</code>, y dado que la conexión inicial se realiza mediante <code>SSH</code>, podemos especificar un comando antes de establecer la sesión:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh monitor@localhost -i /home/nobody/.ssh/.monitor -p <span style="color:#a5d6ff">22</span> bash
 </span></span></code></pre></div><p>De esta forma obtenemos acceso a una consola interactiva sin restricciones.</p>
-<img alt="Captura de Waldo Machine: Escalada de privilegios" width="528" height="98" loading="lazy" decoding="async" src="/images/Pasted image 20260617014318.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="528" height="98" loading="lazy" decoding="async" src="/images/Pasted image 20260617014318.png">
 <p>Si intentamos buscar <code>capabilities</code> utilizando el comando <code>getcap</code>, aparecerá un error. Esto ocurre debido a que el <code>PATH</code> es nuevamente muy limitado, por lo que volveremos a ampliarlo:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export <span style="color:#79c0ff">PATH</span><span style="color:#ff7b72;font-weight:bold">=</span>/home/monitor/bin:/home/monitor/app-dev:/home/monitor/app-dev/v0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.dotnet/tools:/root/.local/bin:/root/.local/bin
 </span></span></code></pre></div><p>Ahora podemos ejecutar el siguiente comando para buscar <code>capabilities</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>getcap -r / 2&gt;/dev/null
 </span></span></code></pre></div><p>Encontrando la <code>capability</code> <code>cap_dac_read_search+ei</code>.</p>
-<img alt="Captura de Waldo Machine: Escalada de privilegios" width="552" height="82" loading="lazy" decoding="async" src="/images/Pasted image 20260617014710.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="552" height="82" loading="lazy" decoding="async" src="/images/Pasted image 20260617014710.png">
 <p>Esta <code>capability</code> permite leer archivos aunque el usuario no posea permisos de lectura sobre ellos. Dado que el binario <code>tac</code> posee este privilegio, y considerando que funciona de manera similar a <code>cat</code>, aunque invirtiendo el orden de las líneas, podemos utilizarlo para leer archivos sensibles del sistema.</p>
 <p>Por lo tanto, podríamos leer directamente la <code>root.txt</code> con el siguiente comando:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tac /root/root.txt
 </span></span></code></pre></div><p>Y obtenemos la flag.</p>
-<img alt="Captura de Waldo Machine: Escalada de privilegios" width="353" height="69" loading="lazy" decoding="async" src="/images/Pasted image 20260617015033.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="353" height="69" loading="lazy" decoding="async" src="/images/Pasted image 20260617015033.png">
 <p>De forma similar, también podemos leer el <code>id_rsa</code> de <code>root</code> o el archivo <code>/etc/shadow</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tac /root/.ssh/id_rsa -s ,
-</span></span></code></pre></div><img alt="Captura de Waldo Machine: Escalada de privilegios" width="595" height="533" loading="lazy" decoding="async" src="/images/Pasted image 20260617015437.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Waldo Machine: Escalada de privilegios" width="595" height="533" loading="lazy" decoding="async" src="/images/Pasted image 20260617015437.png">
 <p>El problema radica en que no existen permisos para iniciar sesión como <code>root</code> mediante <code>SSH</code>. Si revisamos la configuración:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /etc/ssh/sshd_config | grep -i <span style="color:#a5d6ff">&#34;root&#34;</span>
 </span></span></code></pre></div><p>Observamos que la directiva <code>PermitRootLogin</code> está deshabilitada:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PermitRootLogin no
-</span></span></code></pre></div><img alt="Captura de Waldo Machine: Escalada de privilegios" width="612" height="117" loading="lazy" decoding="async" src="/images/Pasted image 20260617015611.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Waldo Machine: Escalada de privilegios" width="612" height="117" loading="lazy" decoding="async" src="/images/Pasted image 20260617015611.png">
 <h1 id="conclusión">
   Conclusión
   <a class="heading-link" href="#conclusi%c3%b3n">

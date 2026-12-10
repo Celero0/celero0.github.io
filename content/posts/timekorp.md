@@ -28,13 +28,13 @@ Empezamos el desafío con la IP que nos proporciona `HackTheBox`, la cual es `15
 
 Al entrar a la IP nos encontramos con la siguiente página web
 
-<img alt="Captura de TimeKorp Web Challenge: Solución" width="1724" height="792" decoding="async" src="/images/Pasted image 20260402142319.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Solución" width="1724" height="792" decoding="async" src="/images/Pasted image 20260402142319.png">
 
 Al entrar lo primero que llama la atención son los parámetros de la URL `/?format=%H:%M:%S`
 
 Probamos insertar texto en la URL para ver el resultado, y vemos que se refleja lo que escribimos
 
-<img alt="Captura de TimeKorp Web Challenge: Solución" width="1004" height="614" loading="lazy" decoding="async" src="/images/Pasted image 20260402142449.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Solución" width="1004" height="614" loading="lazy" decoding="async" src="/images/Pasted image 20260402142449.png">
 
 ## Command Injection
 
@@ -46,11 +46,11 @@ date '+ Its %H:%M:%S'
 
 Dando como resultado lo que vemos en la web, como se aprecia en el siguiente ejemplo
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="249" height="82" loading="lazy" decoding="async" src="/images/Pasted image 20260402143109.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="249" height="82" loading="lazy" decoding="async" src="/images/Pasted image 20260402143109.png">
 
 Ahora si borramos todos los parámetros tendríamos lo siguiente
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="1056" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20260402143240.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="1056" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20260402143240.png">
 
 Por tanto sabemos que nuestro input se encuentra acá
 
@@ -66,7 +66,7 @@ date '+ Its ';id #'
 
 Quedando de la siguiente manera
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="323" height="76" loading="lazy" decoding="async" src="/images/Pasted image 20260402143439.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="323" height="76" loading="lazy" decoding="async" src="/images/Pasted image 20260402143439.png">
 
 Por  lo tanto el parámetro de URL que mandaremos será el siguiente
 
@@ -76,13 +76,13 @@ Por  lo tanto el parámetro de URL que mandaremos será el siguiente
 
 Al mandarlo vemos que no nos muestra nada
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="888" height="596" loading="lazy" decoding="async" src="/images/Pasted image 20260402143536.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="888" height="596" loading="lazy" decoding="async" src="/images/Pasted image 20260402143536.png">
 
 Esto se debe a que no hemos realizado un `URL-Encode`
 
 Por tanto realizamos la transformación con el `Decoder` de `Burpsuite`
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="261" height="230" loading="lazy" decoding="async" src="/images/Pasted image 20260402143650.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="261" height="230" loading="lazy" decoding="async" src="/images/Pasted image 20260402143650.png">
 
 Quedando finalmente nuestro parámetro de URL así
 
@@ -92,7 +92,7 @@ Quedando finalmente nuestro parámetro de URL así
 
 Vemos que ahora la web si interpreta nuestro comando `id`
 
-<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="1164" height="639" loading="lazy" decoding="async" src="/images/Pasted image 20260402143746.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Command Injection" width="1164" height="639" loading="lazy" decoding="async" src="/images/Pasted image 20260402143746.png">
 
 **NOTA:** Otros payloads que también funcionarían serían los siguientes, con su respectivo `URL-Encoded`
 
@@ -117,7 +117,7 @@ Integrado a nuestro payload y `URL-Encoded` quedarías así
 
 Encontrando la ruta `/flag`
 
-<img alt="Captura de TimeKorp Web Challenge: Obteniendo la flag" width="1036" height="611" loading="lazy" decoding="async" src="/images/Pasted image 20260402144110.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Obteniendo la flag" width="1036" height="611" loading="lazy" decoding="async" src="/images/Pasted image 20260402144110.png">
 
 Ahora solo necesitaríamos leer con `cat`, de la siguiente forma
 
@@ -133,4 +133,4 @@ Integrado a nuestro payload y `URL-Encoded` quedarías así
 
 Así encontramos la `flag` y terminamos el `challenge`
 
-<img alt="Captura de TimeKorp Web Challenge: Obteniendo la flag" width="1210" height="639" loading="lazy" decoding="async" src="/images/Pasted image 20260402144222.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de TimeKorp Web Challenge: Obteniendo la flag" width="1210" height="639" loading="lazy" decoding="async" src="/images/Pasted image 20260402144222.png">

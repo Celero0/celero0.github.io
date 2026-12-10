@@ -187,13 +187,13 @@ exit
 
 Con los archivos ya en nuestra máquina atacante, podemos leer `Upgrade_Notice.pdf`, el cual contiene un anuncio interno de FLUFFY sobre la aplicación obligatoria de parches de seguridad para vulnerabilidades divulgadas durante 2025.
 
-<img alt="Captura de Fluffy Machine: Enumeración SMB" width="812" height="609" decoding="async" src="/images/Pasted image 20261010001656.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Enumeración SMB" width="812" height="609" decoding="async" src="/images/Pasted image 20261010001656.png">
 
 El documento está dirigido al departamento de TI e indica que los administradores deben identificar los sistemas afectados, reservar una ventana de mantenimiento en el sistema de gestión de cambios y aplicar las actualizaciones correspondientes.
 
 Entre las vulnerabilidades mencionadas se encuentran:
 
-<img alt="Captura de Fluffy Machine: Enumeración SMB" width="780" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20261010001707.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Enumeración SMB" width="780" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20261010001707.png">
 
 Si investigamos las dos vulnerabilidades clasificadas como críticas, la más relevante sería la `CVE-2025-24071`. Esta vulnerabilidad permite que, dependiendo del contexto y de cómo se procese un archivo especialmente diseñado, Windows intente autenticarse contra un recurso remoto. De esta forma, un atacante podría capturar el `desafío-respuesta NTLMv2` del usuario que interactúa con el archivo.
 
@@ -391,7 +391,7 @@ sudo docker-compose up -d
 
 Posteriormente accedemos desde nuestro navegador a `localhost:8080` y se nos abrirá la interfaz de `Bloodhound`
 
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1110" height="851" loading="lazy" decoding="async" src="/images/Pasted image 20260306232542.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1110" height="851" loading="lazy" decoding="async" src="/images/Pasted image 20260306232542.png">
 
 En el apartado de correo pondremos `admin`, y para obtener la contraseña habrá que leer los logs de nuestro contenedor con el siguiente comando
 
@@ -399,15 +399,15 @@ En el apartado de correo pondremos `admin`, y para obtener la contraseña habrá
 docker-compose logs
 ```
 
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1003" height="327" loading="lazy" decoding="async" src="/images/Pasted image 20260306232632.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1003" height="327" loading="lazy" decoding="async" src="/images/Pasted image 20260306232632.png">
 
 En este apartado deberemos subir el `.zip` que obtuvimos anteriormente
 
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="726" height="767" loading="lazy" decoding="async" src="/images/Pasted image 20260306232728.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="726" height="767" loading="lazy" decoding="async" src="/images/Pasted image 20260306232728.png">
 
 y luego vamos a `Administration`, y esperamos hasta que aparezca `Complete`
 
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1376" height="488" loading="lazy" decoding="async" src="/images/Pasted image 20260306232824.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1376" height="488" loading="lazy" decoding="async" src="/images/Pasted image 20260306232824.png">
 
 # Análisis de AD con BloodHound
 
@@ -417,7 +417,7 @@ Durante la enumeración, observamos que `p.agila` es miembro del grupo `Service 
 
 Este permiso puede permitir modificar distintas propiedades del grupo, incluida su membresía (podemos agregar o quitar usuarios del grupo).
 
-<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1501" height="541" loading="lazy" decoding="async" src="/images/Pasted image 20261010005454.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1501" height="541" loading="lazy" decoding="async" src="/images/Pasted image 20261010005454.png">
 
 Por lo cual procederemos a agregar al usuario `p.agila` al grupo `Service Accounts`, con el siguiente comando:
 
@@ -442,7 +442,7 @@ Y vemos que efectivamente `p.agila` es miembro del grupo `Service Accounts`.
 
 Revisando por los permisos y propiedades asociados al grupo `Service Accounts`, nos encontramos que este grupo posee permisos `GenericWrite` sobre las posibles cuentas de servicio `CA_SVC`, `LDAP_SVC`, y `WINRM_SVC`.
 
-<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1003" height="618" loading="lazy" decoding="async" src="/images/Pasted image 20261010010827.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1003" height="618" loading="lazy" decoding="async" src="/images/Pasted image 20261010010827.png">
 
 ## Shadow Credentials con Certipy
 

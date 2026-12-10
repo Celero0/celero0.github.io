@@ -67,7 +67,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -224,11 +224,11 @@
 </h1>
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.11.208 -oG allPorts
-</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Enumeración Nmap" width="363" height="74" decoding="async" src="/images/Pasted image 20250402145959.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Enumeración Nmap" width="363" height="74" decoding="async" src="/images/Pasted image 20250402145959.png">
 <p>Como información relevante aparece un redirect hacia <code>http://searcher.htb</code></p>
-<img alt="Captura de Busqueda Machine: Enumeración Nmap" width="762" height="102" loading="lazy" decoding="async" src="/images/Pasted image 20250402150147.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Enumeración Nmap" width="762" height="102" loading="lazy" decoding="async" src="/images/Pasted image 20250402150147.png">
 <p>Lo agregamos al <code>/etc/hosts</code></p>
-<img alt="Captura de Busqueda Machine: Enumeración Nmap" width="299" height="36" loading="lazy" decoding="async" src="/images/Pasted image 20250402150329.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Enumeración Nmap" width="299" height="36" loading="lazy" decoding="async" src="/images/Pasted image 20250402150329.png">
 <h1 id="enumeración-puerto-http-80">
   Enumeración puerto HTTP 80
   <a class="heading-link" href="#enumeraci%c3%b3n-puerto-http-80">
@@ -237,11 +237,11 @@
   </a>
 </h1>
 <p>En <code>http://searcher.htb</code> encontramos datos relevantes de las versiones de las tecnologías que corren por la web</p>
-<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="706" height="247" loading="lazy" decoding="async" src="/images/Pasted image 20250402150600.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="706" height="247" loading="lazy" decoding="async" src="/images/Pasted image 20250402150600.png">
 <p>La web deja insertar texto para realizar una busqueda web</p>
-<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="892" height="233" loading="lazy" decoding="async" src="/images/Pasted image 20250402150645.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="892" height="233" loading="lazy" decoding="async" src="/images/Pasted image 20250402150645.png">
 <p>Dando como respuesta</p>
-<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="519" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20250402150715.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Enumeración puerto HTTP 80" width="519" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20250402150715.png">
 <h1 id="buscando-posibles-cve-de-la-versión">
   Buscando posibles CVE de la versión
   <a class="heading-link" href="#buscando-posibles-cve-de-la-versi%c3%b3n">
@@ -249,13 +249,13 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1081" height="586" loading="lazy" decoding="async" src="/images/Pasted image 20250402150837.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1081" height="586" loading="lazy" decoding="async" src="/images/Pasted image 20250402150837.png">
 <p>En la tercera opción encontramos un script interesante en sh, y una breve explicación de su uso:</p>
-<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1054" height="440" loading="lazy" decoding="async" src="/images/Pasted image 20250402150932.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1054" height="440" loading="lazy" decoding="async" src="/images/Pasted image 20250402150932.png">
 <p>Lo descargamos y lo utilizamos como dice</p>
-<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1065" height="438" loading="lazy" decoding="async" src="/images/Pasted image 20250402151000.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="1065" height="438" loading="lazy" decoding="async" src="/images/Pasted image 20250402151000.png">
 <p>Obteniendo una reverse shell:</p>
-<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="813" height="406" loading="lazy" decoding="async" src="/images/Pasted image 20250402151256.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Buscando posibles CVE de la versión" width="813" height="406" loading="lazy" decoding="async" src="/images/Pasted image 20250402151256.png">
 <h1 id="tratamiento-tty">
   Tratamiento tty
   <a class="heading-link" href="#tratamiento-tty">
@@ -280,65 +280,65 @@
   </a>
 </h1>
 <p>Comenzamos viendo los puertos activos de la máquina víctima</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1658" height="528" loading="lazy" decoding="async" src="/images/Pasted image 20250402152132.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1658" height="528" loading="lazy" decoding="async" src="/images/Pasted image 20250402152132.png">
 <p>Teniendo como resultado varios puertos con el siguiente comando buscaremos más información</p>
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl 127.0.0.1:3000
 </span></span></code></pre></div><p>Obtenemos respuesta de una página web que está corriendo <em>Gitea</em> , viendo el código html obtenemos el subdominio <code>http://gitea.searcher.htb</code></p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="866" height="166" loading="lazy" decoding="async" src="/images/Pasted image 20250402152610.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="866" height="166" loading="lazy" decoding="async" src="/images/Pasted image 20250402152610.png">
 <p>Lo agregamos a <code>/etc/hosts</code> y enumeramos el nuevo subdominio por http</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="574" height="34" loading="lazy" decoding="async" src="/images/Pasted image 20250402152825.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1444" height="644" loading="lazy" decoding="async" src="/images/Pasted image 20250402152852.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="574" height="34" loading="lazy" decoding="async" src="/images/Pasted image 20250402152825.png">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1444" height="644" loading="lazy" decoding="async" src="/images/Pasted image 20250402152852.png">
 <p>En el apartado de usuarios, nos encontramos con dos: administrador y cody</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1279" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20250402152937.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1279" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20250402152937.png">
 <p>En la máquina víctima tenemos la carpeta .git con información sobre la página gitea</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="420" height="91" loading="lazy" decoding="async" src="/images/Pasted image 20250402153057.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="420" height="91" loading="lazy" decoding="async" src="/images/Pasted image 20250402153057.png">
 <p>Por tanto realizamos una busqueda de palabras claves con el siguiente comando</p>
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r -i <span style="color:#a5d6ff">&#34;password&#34;</span> 2&gt;/dev/null
 </span></span><span style="display:flex;"><span>grep -r -i <span style="color:#a5d6ff">&#34;cody&#34;</span> 2&gt;/dev/null
 </span></span><span style="display:flex;"><span>grep -r -i <span style="color:#a5d6ff">&#34;administrator&#34;</span> 2&gt;/dev/null
-</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1887" height="285" loading="lazy" decoding="async" src="/images/Pasted image 20250402153224.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1887" height="285" loading="lazy" decoding="async" src="/images/Pasted image 20250402153224.png">
 <p>Tenemos dos posibles contraseñas que guardaremos</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cody:jh1usoih2bkjaspwe92
 </span></span><span style="display:flex;"><span>administrator:5ede9ed9f2ee636b5eb559fdedfd006d2eae86f4
 </span></span></code></pre></div><p>Creamos un archivo pass y guardamos el contenido</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="680" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250402153608.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="680" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250402153608.png">
 <p>Buscamos usuarios locales en la máquina víctima</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="558" height="84" loading="lazy" decoding="async" src="/images/Pasted image 20250402153913.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="558" height="84" loading="lazy" decoding="async" src="/images/Pasted image 20250402153913.png">
 <p>Tenemos solo al usuario <code>svc</code> y a <code>root</code> por tanto nos intentamos conectar por ssh a ambos usuarios con las posibles contraseñas que encontramos anteriormente</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="522" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250402154044.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="522" height="39" loading="lazy" decoding="async" src="/images/Pasted image 20250402154044.png">
 <p>Entramos exitosamente por ssh</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="451" height="159" loading="lazy" decoding="async" src="/images/Pasted image 20250402154124.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="451" height="159" loading="lazy" decoding="async" src="/images/Pasted image 20250402154124.png">
 <p>Aprovechamos que tenemos la contraseña para buscar privilegios sudo</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1536" height="179" loading="lazy" decoding="async" src="/images/Pasted image 20250402154214.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1536" height="179" loading="lazy" decoding="async" src="/images/Pasted image 20250402154214.png">
 <p>Como tenemos <code>cody:jh1usoih2bkjaspwe92</code>, introducimos las credenciales en gitea</p>
 <p>nos logeamos en la página web pero no encontramos nada relevante</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1277" height="598" loading="lazy" decoding="async" src="/images/Pasted image 20250402154937.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1277" height="598" loading="lazy" decoding="async" src="/images/Pasted image 20250402154937.png">
 <p>Volvemos a la máquina víctima probando la aplicación que podemos utilizar sudo</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="932" height="177" loading="lazy" decoding="async" src="/images/Pasted image 20250402155040.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1851" height="199" loading="lazy" decoding="async" src="/images/Pasted image 20250402155121.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="932" height="177" loading="lazy" decoding="async" src="/images/Pasted image 20250402155040.png">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1851" height="199" loading="lazy" decoding="async" src="/images/Pasted image 20250402155121.png">
 <p>#Docker</p>
 <p>Buscamos en google por docker inspect opciones</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="954" height="253" loading="lazy" decoding="async" src="/images/Pasted image 20250402160040.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="954" height="253" loading="lazy" decoding="async" src="/images/Pasted image 20250402160040.png">
 <p>y en formato tenemos lo siguiente <code>'{{json .Config}}'</code></p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="942" height="227" loading="lazy" decoding="async" src="/images/Pasted image 20250402160103.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1897" height="272" loading="lazy" decoding="async" src="/images/Pasted image 20250402160241.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="942" height="227" loading="lazy" decoding="async" src="/images/Pasted image 20250402160103.png">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1897" height="272" loading="lazy" decoding="async" src="/images/Pasted image 20250402160241.png">
 <p>encontramos una posible contraseña <code>yuiu1hoiu4i5ho1uh</code></p>
 <p>Probamos utilizar en gitea con el usuario administrator</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1204" height="674" loading="lazy" decoding="async" src="/images/Pasted image 20250402160413.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1204" height="674" loading="lazy" decoding="async" src="/images/Pasted image 20250402160413.png">
 <p>Buscando en los scripts privados del usuario administrator encontramos el script <em>system-checkup.py</em> en la página <code>http://gitea.searcher.htb/administrator/scripts</code></p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1255" height="483" loading="lazy" decoding="async" src="/images/Pasted image 20250402160820.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="735" height="751" loading="lazy" decoding="async" src="/images/Pasted image 20250402161058.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1255" height="483" loading="lazy" decoding="async" src="/images/Pasted image 20250402160820.png">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="735" height="751" loading="lazy" decoding="async" src="/images/Pasted image 20250402161058.png">
 <p>Encontramos un posible punto de entrada, la única action que tiene un script que lo busca en el directorio actual es <code>./full-checkup.sh</code></p>
 <p>por tanto crearemos un script con ese nombre y le pondremos el siguiente script</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
 </span></span></span><span style="display:flex;"><span>chmod u+s /bin/bash
-</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Escalada de privilegios" width="528" height="96" loading="lazy" decoding="async" src="/images/Pasted image 20250402161455.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Busqueda Machine: Escalada de privilegios" width="528" height="96" loading="lazy" decoding="async" src="/images/Pasted image 20250402161455.png">
 <p>corremos el script</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1041" height="101" loading="lazy" decoding="async" src="/images/Pasted image 20250402161911.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="1041" height="101" loading="lazy" decoding="async" src="/images/Pasted image 20250402161911.png">
 <p>y ahora intentamos utilizar bash con la bandera -p para tener una consola con privilegios root</p>
-<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="725" height="168" loading="lazy" decoding="async" src="/images/Pasted image 20250402161941.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Busqueda Machine: Escalada de privilegios" width="725" height="168" loading="lazy" decoding="async" src="/images/Pasted image 20250402161941.png">
 <p>obtenemos privilegios root y Pwneamos la máquina</p>
 
       </div>

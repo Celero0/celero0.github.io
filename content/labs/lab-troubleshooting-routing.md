@@ -31,7 +31,7 @@ Los errores descritos en el desarrollo pertenecen al escenario de diagnóstico: 
 
 # Topología
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Topología" width="1822" height="695" decoding="async" src="/images/Pasted image 20251027153524.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Topología" width="1822" height="695" decoding="async" src="/images/Pasted image 20251027153524.png">
 
 # Requerimientos
 
@@ -65,16 +65,16 @@ ex
 
 ### Interfaz mal notificada
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="700" height="429" loading="lazy" decoding="async" src="/images/Pasted image 20251027153605.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="700" height="429" loading="lazy" decoding="async" src="/images/Pasted image 20251027153605.png">
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="785" height="523" loading="lazy" decoding="async" src="/images/Pasted image 20251027153617.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="785" height="523" loading="lazy" decoding="async" src="/images/Pasted image 20251027153617.png">
 
 - No usaremos e0/1, se utiliza s1/0.
 - No usaremos e0/2, se utiliza s1/1.
 
 ### R5 interfaz mal
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="341" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20251027154302.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="341" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20251027154302.png">
 
 ```bash
 en
@@ -90,7 +90,7 @@ no shut
 ex
 ```
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="891" height="23" loading="lazy" decoding="async" src="/images/Pasted image 20251027155037.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="891" height="23" loading="lazy" decoding="async" src="/images/Pasted image 20251027155037.png">
 
 ```bash
 conf t
@@ -106,7 +106,7 @@ ex
 
 ### R6 interfaz mal
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R6 interfaz mal" width="440" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20251027154603.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R6 interfaz mal" width="440" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20251027154603.png">
 
 ```bash
 en
@@ -125,7 +125,7 @@ ex
 
 Vamos a empezar solucionando EIGRP named de esta parte de la red
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="858" height="684" loading="lazy" decoding="async" src="/images/Pasted image 20251027155341.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="858" height="684" loading="lazy" decoding="async" src="/images/Pasted image 20251027155341.png">
 
 haremos primeramente un show run para buscar error
 
@@ -135,7 +135,7 @@ Encontramos 2 errores en  R1:
 
 2- Las redes están mal declaradas.
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="560" height="348" loading="lazy" decoding="async" src="/images/Pasted image 20251027155417.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="560" height="348" loading="lazy" decoding="async" src="/images/Pasted image 20251027155417.png">
 
 SOLUCIÓN: Están mal declaradas las interfaces pasivas, se declaran todas.
 
@@ -177,7 +177,7 @@ En R3 encontramos dos errores:
 
 2- Red 192.168.13.0/24 mal declarada
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R1" width="546" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20251027184825.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R1" width="546" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20251027184825.png">
 
 **R3**
 
@@ -201,13 +201,13 @@ ex
 
 Se revisa primero el AS 100 y su conexión hacia el ISP.
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="1372" height="752" loading="lazy" decoding="async" src="/images/Pasted image 20251027185136.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="1372" height="752" loading="lazy" decoding="async" src="/images/Pasted image 20251027185136.png">
 
 En R1 encontramos un error:
 
 1- La red 192.168.13.3 le cambian el AS de BGP
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="461" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20251027191358.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="461" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20251027191358.png">
 
 **R1**
 
@@ -255,11 +255,11 @@ Hacer: show run | sec rou
 
 Ver que router ISP tiene la ruta por defecto
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="398" height="146" loading="lazy" decoding="async" src="/images/Pasted image 20251027193603.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="398" height="146" loading="lazy" decoding="async" src="/images/Pasted image 20251027193603.png">
 
 Pero R2 no tiene ruta
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="559" height="358" loading="lazy" decoding="async" src="/images/Pasted image 20251027193628.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="559" height="358" loading="lazy" decoding="async" src="/images/Pasted image 20251027193628.png">
 
 Por tanto agregaremos la ruta en R2
 
@@ -304,7 +304,7 @@ ex
 
 en R4 no está declarada la ruta de eBGP
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 6. BGP en la sede remota" width="424" height="165" loading="lazy" decoding="async" src="/images/Pasted image 20251027205052.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 6. BGP en la sede remota" width="424" height="165" loading="lazy" decoding="async" src="/images/Pasted image 20251027205052.png">
 
 **R4**
 
@@ -355,7 +355,7 @@ exit
 
 El área 1 conserva sus rutas internas, pero recibe solo una ruta por defecto para destinos externos al área. R5 es el ABR y R6 el router interno.
 
-<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 8. Área OSPF totalmente stub" width="885" height="494" loading="lazy" decoding="async" src="/images/Pasted image 20251027212259.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 8. Área OSPF totalmente stub" width="885" height="494" loading="lazy" decoding="async" src="/images/Pasted image 20251027212259.png">
 
 Para esto tenemos que poner el área más aislado como stub
 

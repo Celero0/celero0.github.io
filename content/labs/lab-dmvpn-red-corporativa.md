@@ -36,7 +36,7 @@ Los parámetros IKEv1 y autenticación MD5 de EIGRP se utilizan para practicar e
 
 # Topología
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: Topología" width="1709" height="786" decoding="async" src="/images/Pasted image 20251124004507.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: Topología" width="1709" height="786" decoding="async" src="/images/Pasted image 20251124004507.png">
 
 # Requerimientos
 
@@ -56,7 +56,7 @@ Los parámetros IKEv1 y autenticación MD5 de EIGRP se utilizan para practicar e
 
 ## 1. Multilink PPP
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png">
 
 **R1**
 
@@ -114,7 +114,7 @@ ex
 
 Para verificar que está todo correcto usamos el comando `show ppp all`, este comando nos debe mostrar las interfaces involucradas en el multilink, como también el multilink, junto a la ip del peer.
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png">
 
 ## 2. Creación de servidor DHCP
 
@@ -455,7 +455,7 @@ ex
 
 ## 16. Configuración de rutas estaticas
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png">
 
 **CE2**
 
@@ -488,7 +488,7 @@ ip route 0.0.0.0 0.0.0.0 209.50.0.1
 
 ## 17. Creación de tunel mGRE
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png">
 
 La IP del tunnel aparece arriba en rojo: 172.16.100.0/29
 
@@ -611,7 +611,7 @@ ex
 
 Para comprobar que todo se creó con éxito podemos utilizar el comando `show dmvpn`, y mostrará los peer del tunel
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png">
 
 ## 21. Configuración EIGRP en Tunel
 
@@ -666,7 +666,7 @@ ex
 
 Sumarizamos las rutas de SUCURSAL ENCOR 1 y 2, y la ruta MPLS VPN L2
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png">
 
 **HUB**
 
@@ -798,7 +798,7 @@ ex
 
 Para verificar el IPSEC utilizar `show crypto isakmp sa`
 
-<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png">
 
 ## 24. Creación de llave EIGRP
 

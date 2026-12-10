@@ -69,7 +69,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -269,9 +269,9 @@ http://instant.htb/ [200 OK] Apache[2.4.58], Bootstrap[4.0.0], Country[RESERVED]
   </a>
 </h1>
 <p>Al ingresar a la página web, tenemos lo siguiente:</p>
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1885" height="641" decoding="async" src="/images/Pasted image 20261017195716.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1885" height="641" decoding="async" src="/images/Pasted image 20261017195716.png">
 <p>Existe un endpoint llamado <code>downloads</code> que permite descargar un archivo <code>.apk</code>; procedemos a descargarlo para analizarlo.</p>
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="326" height="278" loading="lazy" decoding="async" src="/images/Pasted image 20261017195912.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="326" height="278" loading="lazy" decoding="async" src="/images/Pasted image 20261017195912.png">
 <p>Al ejecutar <code>file</code>, obtenemos lo siguiente:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>file instant.apk 
 </span></span><span style="display:flex;"><span>instant.apk: Android package <span style="color:#ff7b72;font-weight:bold">(</span>APK<span style="color:#ff7b72;font-weight:bold">)</span>, with gradle app-metadata.properties, with APK Signing Block
@@ -286,7 +286,7 @@ http://instant.htb/ [200 OK] Apache[2.4.58], Bootstrap[4.0.0], Country[RESERVED]
 </span></span></code></pre></div><p>Al revisar el archivo <code>filter</code> y filtrarlo con <code>grep</code> por <code>instant.htb</code>, encontramos el subdominio <code>mywalletv1.instant.htb</code>. Además, identificamos un <code>JWT</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;Authorization&#34;</span>, <span style="color:#a5d6ff">&#34;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFkbWluIiwid2FsSWQiOiJmMGVjYTZlNS03ODNhLTQ3MWQtOWQ4Zi0wMTYyY2JjOTAwZGIiLCJleHAiOjMzMjU5MzAzNjU2fQ.v0qyyAqDSgyoNFHU7MgRQcDA0Bw99_8AEXKGtWZ6rYA&#34;</span>
 </span></span></code></pre></div><p>que corresponde al endpoint <code>http://mywalletv1.instant.htb/api/v1/view/profile</code>.</p>
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1902" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20261017202227.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1902" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20261017202227.png">
 <p>Ampliando la búsqueda con <code>rg</code> para incluir también <code>instant.htb</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rg -n -i <span style="color:#a5d6ff">&#39;https?://|wss?://|api[_-]?key|client[_-]?secret|firebase|graphql|retrofit|okhttp|instant.htb&#39;</span> instant_src &gt;&gt; filter2
 </span></span></code></pre></div><p>y nuevamente filtrando con <code>grep</code> por <code>instant.htb</code>:</p>
@@ -300,9 +300,9 @@ http://instant.htb/ [200 OK] Apache[2.4.58], Bootstrap[4.0.0], Country[RESERVED]
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /etc/hosts | tail -n <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>10.129.231.155 instant.htb mywalletv1.instant.htb swagger-ui.instant.htb
 </span></span></code></pre></div><p>El subdominio <code>swagger-ui.instant.htb</code> aloja la interfaz web de Swagger, que permite visualizar la documentación de la API y explorar sus endpoints disponibles.</p>
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="1726" height="866" loading="lazy" decoding="async" src="/images/Pasted image 20261017212256.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1726" height="866" loading="lazy" decoding="async" src="/images/Pasted image 20261017212256.png">
 <p>En <code>Authorize</code> podemos ingresar la cookie identificada en el código del APK.</p>
-<img alt="Captura de Instant Machine: Enumeración HTTP" width="665" height="340" loading="lazy" decoding="async" src="/images/Pasted image 20261017212335.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="665" height="340" loading="lazy" decoding="async" src="/images/Pasted image 20261017212335.png">
 <h1 id="explotando-lfi">
   Explotando LFI
   <a class="heading-link" href="#explotando-lfi">
@@ -311,12 +311,12 @@ http://instant.htb/ [200 OK] Apache[2.4.58], Bootstrap[4.0.0], Country[RESERVED]
   </a>
 </h1>
 <p>Encontramos un endpoint que permite leer <code>logs</code> del sistema, el cual solicita una ruta como parámetro:</p>
-<img alt="Captura de Instant Machine: Explotando LFI" width="1449" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20261017212512.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1449" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20261017212512.png">
 <p>Al enviar como ruta <code>/../../../etc/passwd</code>, confirmamos que tenemos acceso de lectura.</p>
-<img alt="Captura de Instant Machine: Explotando LFI" width="960" height="805" loading="lazy" decoding="async" src="/images/Pasted image 20261017212622.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="960" height="805" loading="lazy" decoding="async" src="/images/Pasted image 20261017212622.png">
 <p>Identificamos la existencia del usuario <code>shirohige</code>, por lo que intentamos leer su <code>id_rsa</code> mediante la ruta <code>/../../../home/shirohige/.ssh/id_rsa</code>.</p>
 <p>Obtenemos el <code>id_rsa</code>, aunque con formato incorrecto debido a caracteres adicionales:</p>
-<img alt="Captura de Instant Machine: Explotando LFI" width="1252" height="665" loading="lazy" decoding="async" src="/images/Pasted image 20261017212750.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1252" height="665" loading="lazy" decoding="async" src="/images/Pasted image 20261017212750.png">
 <h1 id="acceso-inicial">
   Acceso inicial
   <a class="heading-link" href="#acceso-inicial">

@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -253,7 +253,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Prefix-Lists y Route-Maps: Topología" width="1857" height="607" decoding="async" src="/images/Pasted image 20250520145456.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Prefix-Lists y Route-Maps: Topología" width="1857" height="607" decoding="async" src="/images/Pasted image 20250520145456.png">
 <ul>
 <li><strong>R1</strong>: router de acceso OSPF en el área 2. Conecta una LAN (<code>172.16.10.0/24</code>) y los enlaces hacia R2 y R3.</li>
 <li><strong>R2</strong>: router interno del área 2, con tres loopbacks (<code>20.20.20.1/24</code>, <code>20.20.21.1/26</code>, <code>20.20.22.1/28</code>).</li>
@@ -644,7 +644,7 @@
   </a>
 </h3>
 <p>Se crea una <code>prefix-list</code> que niega <code>20.20.20.0/24</code> y permite todo lo demás. La última línea es imprescindible: sin ella, el <code>deny</code> implícito bloquearía todas las rutas.</p>
-<img alt="Captura de Prefix-Lists y Route-Maps: 8.1 R1 no debe ver la loopback 2 (IPv4)" width="665" height="616" loading="lazy" decoding="async" src="/images/Pasted image 20250520221626.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Prefix-Lists y Route-Maps: 8.1 R1 no debe ver la loopback 2 (IPv4)" width="665" height="616" loading="lazy" decoding="async" src="/images/Pasted image 20250520221626.png">
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list FILTRO-1 deny 20.20.20.0/24
 </span></span><span style="display:flex;"><span>ip prefix-list FILTRO-1 permit 0.0.0.0/0 le <span style="color:#a5d6ff">32</span>
 </span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>

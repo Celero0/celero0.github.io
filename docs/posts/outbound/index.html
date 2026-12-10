@@ -70,7 +70,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -228,7 +228,7 @@
   </a>
 </h1>
 <p>HacktheBox nos da las siguientes credenciales: <code>tyler / LhKL1o9Nm3X2</code></p>
-<img alt="Captura de Outbound Machine: Credenciales de inicio" width="868" height="156" decoding="async" src="/images/Pasted image 20250826221217.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Credenciales de inicio" width="868" height="156" decoding="async" src="/images/Pasted image 20250826221217.png">
 <h1 id="enumeración-nmap">
   Enumeración Nmap
   <a class="heading-link" href="#enumeraci%c3%b3n-nmap">
@@ -238,12 +238,12 @@
 </h1>
 <p><strong>Comando:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nmap -p- --open -sS -vvv --min-rate <span style="color:#a5d6ff">5000</span> -n -Pn 10.10.11.35 -oG allPorts
-</span></span></code></pre></div><img alt="Captura de Outbound Machine: Enumeración Nmap" width="429" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250826220753.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Outbound Machine: Enumeración Nmap" width="429" height="87" loading="lazy" decoding="async" src="/images/Pasted image 20250826220753.png">
 <p>Al realizar verificación de versiones de los puertos nos encontramos con el dominio
 <code>mail.outbound.htb</code></p>
-<img alt="Captura de Outbound Machine: Enumeración Nmap" width="814" height="95" loading="lazy" decoding="async" src="/images/Pasted image 20250826220852.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración Nmap" width="814" height="95" loading="lazy" decoding="async" src="/images/Pasted image 20250826220852.png">
 <p>El cual lo agregamos a nuestro /etc/hosts</p>
-<img alt="Captura de Outbound Machine: Enumeración Nmap" width="564" height="35" loading="lazy" decoding="async" src="/images/Pasted image 20250826220913.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración Nmap" width="564" height="35" loading="lazy" decoding="async" src="/images/Pasted image 20250826220913.png">
 <h1 id="enumeración-puerto-http-80">
   Enumeración puerto HTTP 80
   <a class="heading-link" href="#enumeraci%c3%b3n-puerto-http-80">
@@ -252,17 +252,17 @@
   </a>
 </h1>
 <p>Entrando a la página web nos encontramos un login de #RoundcubeWebmail</p>
-<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="424" height="349" loading="lazy" decoding="async" src="/images/Pasted image 20250826221103.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="424" height="349" loading="lazy" decoding="async" src="/images/Pasted image 20250826221103.png">
 <p>Nos logueamos con las <strong>Credenciales de inicio</strong> y entramos a la página de webmail</p>
-<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1906" height="915" loading="lazy" decoding="async" src="/images/Pasted image 20250826223722.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1906" height="915" loading="lazy" decoding="async" src="/images/Pasted image 20250826223722.png">
 <p>Buscando un poco encontramos la versión de Roundcube Webmail 1.6.10</p>
-<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="597" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20250826223801.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="597" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20250826223801.png">
 <p>La cual contiene  CVE-2025-49113 de RCE Authenticated</p>
 <p>Para explotarlo utilizaremos metasploit</p>
-<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1895" height="407" loading="lazy" decoding="async" src="/images/Pasted image 20250826233100.png" style="width:100%; height:auto; display:block; margin:auto;">
-<p>Colocamos los siguiente parametros al exploit<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="354" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20250826233730.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1895" height="407" loading="lazy" decoding="async" src="/images/Pasted image 20250826233100.png">
+<p>Colocamos los siguiente parametros al exploit<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="354" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20250826233730.png"></p>
 <p>y corremos el exploit ganando acceso a la máquina</p>
-<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1224" height="388" loading="lazy" decoding="async" src="/images/Pasted image 20250826233825.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Enumeración puerto HTTP 80" width="1224" height="388" loading="lazy" decoding="async" src="/images/Pasted image 20250826233825.png">
 <h1 id="consiguiendo-consola">
   Consiguiendo consola
   <a class="heading-link" href="#consiguiendo-consola">
@@ -271,7 +271,7 @@
   </a>
 </h1>
 <p>Para conseguir una consola fuera de metasploit primero usamos el comando shell, y luego ejecutamos una reverse shell en bash</p>
-<img alt="Captura de Outbound Machine: Consiguiendo consola" width="954" height="310" loading="lazy" decoding="async" src="/images/Pasted image 20250826234052.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Consiguiendo consola" width="954" height="310" loading="lazy" decoding="async" src="/images/Pasted image 20250826234052.png">
 <h1 id="tratamiento-tty">
   Tratamiento tty
   <a class="heading-link" href="#tratamiento-tty">
@@ -295,14 +295,14 @@
   </a>
 </h1>
 <p>Dentro de los archivos de configuración de roundcube, el archivo <code>/html/roundcube/config/config.inc.php</code> contiene dos contraseñas, la contraseña de la base de datos: <code>RCDBPass2025</code> y la llave de desencriptado <code>rcmail-!24ByteDESkey*Str</code></p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="977" height="141" loading="lazy" decoding="async" src="/images/Pasted image 20250826235041.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="977" height="141" loading="lazy" decoding="async" src="/images/Pasted image 20250826235041.png">
 <p>Nos conectamos a la base de datos #mysql de forma local</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mysql -u roundcube -h localhost -p
-</span></span></code></pre></div><img alt="Captura de Outbound Machine: Movimiento lateral" width="951" height="260" loading="lazy" decoding="async" src="/images/Pasted image 20250826235415.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Outbound Machine: Movimiento lateral" width="951" height="260" loading="lazy" decoding="async" src="/images/Pasted image 20250826235415.png">
 <p>de la base de datos extraemos los datos que están en la tabla session, columna vars</p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="1871" height="360" loading="lazy" decoding="async" src="/images/Pasted image 20250826235645.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="1871" height="360" loading="lazy" decoding="async" src="/images/Pasted image 20250826235645.png">
 <p>Al decodificarla en base64 tenemos la siguiente contraseña cifrada del usuario jacob</p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="799" height="309" loading="lazy" decoding="async" src="/images/Pasted image 20250827001614.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="799" height="309" loading="lazy" decoding="async" src="/images/Pasted image 20250827001614.png">
 <p>La cual podemos descifrar con la llave de desencriptado <code>rcmail-!24ByteDESkey*Str</code>
 Para eso busqué como hacerlo encontrando un script en un foro que no funcionaba, pero pasandolo a chatgpt para que lo corrija</p>
 <p>Teniendo el siguiente script #Roundcubedecryptscript</p>
@@ -334,15 +334,15 @@ Para eso busqué como hacerlo encontrando un script en un foro que no funcionaba
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">echo</span> <span style="color:#a5d6ff">&#34;Texto descifrado: &#34;</span> <span style="color:#ff7b72;font-weight:bold">.</span> <span style="color:#79c0ff">$decrypted</span>;
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">?&gt;</span><span style="color:#f85149">
 </span></span></span></code></pre></div><p>Al correrlo nos da la siguiente password</p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="469" height="70" loading="lazy" decoding="async" src="/images/Pasted image 20250827003157.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="469" height="70" loading="lazy" decoding="async" src="/images/Pasted image 20250827003157.png">
 <p>Utilizamos la contraseña para cambiarnos al usuario jacob</p>
 <p>Dentro del usuario jacob vamos a su home, donde encontramos una carpeta de mail y vemos un correo en su INBOX el cual contiene una contraseña <code>gY4Wr3a1evp4</code></p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="922" height="450" loading="lazy" decoding="async" src="/images/Pasted image 20250827003558.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="922" height="450" loading="lazy" decoding="async" src="/images/Pasted image 20250827003558.png">
 <p>esa la utilizaremos para conectarnos por ssh a jacob, debido a que actualmente nos encontramos en un contenedor</p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="438" height="55" loading="lazy" decoding="async" src="/images/Pasted image 20250827003647.png" style="width:100%; height:auto; display:block; margin:auto;">
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="842" height="661" loading="lazy" decoding="async" src="/images/Pasted image 20250827003737.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="438" height="55" loading="lazy" decoding="async" src="/images/Pasted image 20250827003647.png">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="842" height="661" loading="lazy" decoding="async" src="/images/Pasted image 20250827003737.png">
 <p>Obtenemos la flag de usuario no privilegiado</p>
-<img alt="Captura de Outbound Machine: Movimiento lateral" width="522" height="53" loading="lazy" decoding="async" src="/images/Pasted image 20250827004421.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Movimiento lateral" width="522" height="53" loading="lazy" decoding="async" src="/images/Pasted image 20250827004421.png">
 <h1 id="escalada-de-privilegios">
   Escalada de privilegios
   <a class="heading-link" href="#escalada-de-privilegios">
@@ -352,11 +352,11 @@ Para eso busqué como hacerlo encontrando un script en un foro que no funcionaba
 </h1>
 <p>#below</p>
 <p>Al ver los privilegios sudoers tenemos la capacidad de utilizar below con privilegios sudo</p>
-<img alt="Captura de Outbound Machine: Escalada de privilegios" width="1533" height="141" loading="lazy" decoding="async" src="/images/Pasted image 20250827003812.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Escalada de privilegios" width="1533" height="141" loading="lazy" decoding="async" src="/images/Pasted image 20250827003812.png">
 <p>Buscando por &ldquo;below privilege escalation&rdquo; en google, nos da un CVE-2025-27591</p>
-<img alt="Captura de Outbound Machine: Escalada de privilegios" width="1077" height="346" loading="lazy" decoding="async" src="/images/Pasted image 20250827003920.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Escalada de privilegios" width="1077" height="346" loading="lazy" decoding="async" src="/images/Pasted image 20250827003920.png">
 <p>Bajando un poco nos encontramos con un script de bash en github</p>
-<img alt="Captura de Outbound Machine: Escalada de privilegios" width="793" height="333" loading="lazy" decoding="async" src="/images/Pasted image 20250827004000.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Escalada de privilegios" width="793" height="333" loading="lazy" decoding="async" src="/images/Pasted image 20250827004000.png">
 <p>El cual explota la vulnerabilidad, pero tiene errores en su script, por tanto lo modificaré quedando finalmente así:</p>
 <p>#belowprivilegescalationscript</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
@@ -367,9 +367,9 @@ Para eso busqué como hacerlo encontrando un script en un foro que no funcionaba
 </span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#39;rkx::0:0:root:/root:/bin/bash&#39;</span> &gt;&gt; /var/log/below/error_root.log
 </span></span><span style="display:flex;"><span>su rkx
 </span></span></code></pre></div><p>Al ejecutar nuestro script obtenemos acceso al usuario root</p>
-<img alt="Captura de Outbound Machine: Escalada de privilegios" width="829" height="99" loading="lazy" decoding="async" src="/images/Pasted image 20250827004527.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Escalada de privilegios" width="829" height="99" loading="lazy" decoding="async" src="/images/Pasted image 20250827004527.png">
 <p>y posteriormente leyendo el archivo <code>/root/root.txt</code> obtenemos la flag de root, pwneando la máquina</p>
-<img alt="Captura de Outbound Machine: Escalada de privilegios" width="554" height="48" loading="lazy" decoding="async" src="/images/Pasted image 20250827004545.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Outbound Machine: Escalada de privilegios" width="554" height="48" loading="lazy" decoding="async" src="/images/Pasted image 20250827004545.png">
 
       </div>
 

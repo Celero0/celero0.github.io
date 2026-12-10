@@ -861,13 +861,14 @@ h1, h2, h3, h4,
 // ============================================================
 
 // ---------- Capturas: tamaño real, sin estirar ----------
-// !important: los .md traen style="width:100%" inline.
+// Cada <img> trae width/height: el navegador reserva su espacio antes de
+// cargarla (no hay saltos y el índice lateral sabe dónde está cada sección).
 .post-content img {
-  width: auto !important;
+  display: block;
   max-width: 100%;
-  height: auto !important;
+  height: auto;
   // Alineadas a la izquierda, como el texto.
-  margin: 2.4rem 0 !important;
+  margin: 2.4rem 0;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
 }

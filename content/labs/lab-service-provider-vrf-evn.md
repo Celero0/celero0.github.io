@@ -31,7 +31,7 @@ EVN requiere una imagen IOS compatible con `vnet trunk` y `vnet tag`; no todas l
 
 # Topología
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: Topología" width="1685" height="365" decoding="async" src="/images/Pasted image 20251120163833.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: Topología" width="1685" height="365" decoding="async" src="/images/Pasted image 20251120163833.png">
 
 # Requerimientos
 
@@ -197,7 +197,7 @@ ex
 
 Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png">
 
 **PE1**
 
@@ -218,7 +218,7 @@ ex
 
 Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png">
 
 **PE2**
 
@@ -241,7 +241,7 @@ ex
 
 Acá haremos lo mismo que en los routers `PE1` y `PE2`, pero con el Router INTERNET
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png">
 
 Creación VRF
 
@@ -301,7 +301,7 @@ ex
 
 - Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png">
 
 **PE1**
 
@@ -331,7 +331,7 @@ ex
 
 - Implementar protocolos de enrutamiento IGP, procurando asociar a la VRF respectiva, enrutando de la manera más exacta posible. No olvide configurar interfaces pasivas según corresponda.
 
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png">
 
 **PE1**
 

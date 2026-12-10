@@ -29,7 +29,7 @@ La alta disponibilidad se logra en varias capas:
 
 # Topología
 
-<img alt="Captura de Implementación de una Red con Alta Disponibilidad: Topología" width="977" height="947" decoding="async" src="/images/Pasted image 20250618144947.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de una Red con Alta Disponibilidad: Topología" width="977" height="947" decoding="async" src="/images/Pasted image 20250618144947.png">
 
 - **R1**: router de borde del AS 65000. Conecta con MLS2 (`192.168.12.0/24`), MLS3 (`192.168.13.0/24`) y el ISP (`209.50.0.0/30`).
 - **MLS2 y MLS3**: switches multilayer que hacen el routing inter-VLAN y el gateway redundante (HSRP).

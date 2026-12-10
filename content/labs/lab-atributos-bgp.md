@@ -33,7 +33,7 @@ A lo largo del laboratorio se practica:
 
 # Topología
 
-<img alt="Captura de Implementación de Atributos de BGP: Topología" width="1807" height="709" decoding="async" src="/images/Pasted image 20250712203554.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de Atributos de BGP: Topología" width="1807" height="709" decoding="async" src="/images/Pasted image 20250712203554.png">
 
 - **Sucursal A (AS 65001)**: R1, R2 y R3 en OSPF área 0. R1 tiene la LAN `192.168.10.0/24`; R3 es el router de borde hacia los dos ISP.
 - **Sucursal B (AS 65002)**: R6, R7 y R8 en OSPF área 0. R8 tiene la LAN `172.16.80.0/24`; R6 es el router de borde.

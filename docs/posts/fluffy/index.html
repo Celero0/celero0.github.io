@@ -67,7 +67,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -373,10 +373,10 @@ Contraseña: <code>J0elTHEM4n1990!</code>.</p>
 </span></span><span style="display:flex;"><span>...
 </span></span><span style="display:flex;"><span>exit
 </span></span></code></pre></div><p>Con los archivos ya en nuestra máquina atacante, podemos leer <code>Upgrade_Notice.pdf</code>, el cual contiene un anuncio interno de FLUFFY sobre la aplicación obligatoria de parches de seguridad para vulnerabilidades divulgadas durante 2025.</p>
-<img alt="Captura de Fluffy Machine: Enumeración SMB" width="812" height="609" decoding="async" src="/images/Pasted image 20261010001656.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Enumeración SMB" width="812" height="609" decoding="async" src="/images/Pasted image 20261010001656.png">
 <p>El documento está dirigido al departamento de TI e indica que los administradores deben identificar los sistemas afectados, reservar una ventana de mantenimiento en el sistema de gestión de cambios y aplicar las actualizaciones correspondientes.</p>
 <p>Entre las vulnerabilidades mencionadas se encuentran:</p>
-<img alt="Captura de Fluffy Machine: Enumeración SMB" width="780" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20261010001707.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Enumeración SMB" width="780" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20261010001707.png">
 <p>Si investigamos las dos vulnerabilidades clasificadas como críticas, la más relevante sería la <code>CVE-2025-24071</code>. Esta vulnerabilidad permite que, dependiendo del contexto y de cómo se procese un archivo especialmente diseñado, Windows intente autenticarse contra un recurso remoto. De esta forma, un atacante podría capturar el <code>desafío-respuesta NTLMv2</code> del usuario que interactúa con el archivo.</p>
 <p><strong>NOTA:</strong> El número del CVE fue cambiado por Microsoft, el CVE que corresponde ahora a esa vulnerabilidad es <code>CVE-2025-24054</code>.</p>
 <p>Si buscamos por algún <code>POC</code> de la vulnerabilidad, encontramos el siguiente script en Python.</p>
@@ -530,14 +530,14 @@ Contraseña: <code>J0elTHEM4n1990!</code>.</p>
 </span></span></code></pre></div><p>Una vez descargada deberemos iniciar el contenedor con el siguiente comando</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo docker-compose up -d
 </span></span></code></pre></div><p>Posteriormente accedemos desde nuestro navegador a <code>localhost:8080</code> y se nos abrirá la interfaz de <code>Bloodhound</code></p>
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1110" height="851" loading="lazy" decoding="async" src="/images/Pasted image 20260306232542.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1110" height="851" loading="lazy" decoding="async" src="/images/Pasted image 20260306232542.png">
 <p>En el apartado de correo pondremos <code>admin</code>, y para obtener la contraseña habrá que leer los logs de nuestro contenedor con el siguiente comando</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker-compose logs
-</span></span></code></pre></div><img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1003" height="327" loading="lazy" decoding="async" src="/images/Pasted image 20260306232632.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1003" height="327" loading="lazy" decoding="async" src="/images/Pasted image 20260306232632.png">
 <p>En este apartado deberemos subir el <code>.zip</code> que obtuvimos anteriormente</p>
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="726" height="767" loading="lazy" decoding="async" src="/images/Pasted image 20260306232728.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="726" height="767" loading="lazy" decoding="async" src="/images/Pasted image 20260306232728.png">
 <p>y luego vamos a <code>Administration</code>, y esperamos hasta que aparezca <code>Complete</code></p>
-<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1376" height="488" loading="lazy" decoding="async" src="/images/Pasted image 20260306232824.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Preparar docker con Bloodhound" width="1376" height="488" loading="lazy" decoding="async" src="/images/Pasted image 20260306232824.png">
 <h1 id="análisis-de-ad-con-bloodhound">
   Análisis de AD con BloodHound
   <a class="heading-link" href="#an%c3%a1lisis-de-ad-con-bloodhound">
@@ -548,7 +548,7 @@ Contraseña: <code>J0elTHEM4n1990!</code>.</p>
 <p>Como disponemos de las credenciales del usuario <code>p.agila</code>, procedemos a analizar sus propiedades y los permisos asociados a su cuenta dentro del dominio.</p>
 <p>Durante la enumeración, observamos que <code>p.agila</code> es miembro del grupo <code>Service Account Managers</code>. Asimismo, identificamos que este grupo posee permisos <code>GenericAll</code> sobre el grupo <code>Service Accounts</code>, lo que le otorga control total sobre el objeto de dicho grupo en Active Directory.</p>
 <p>Este permiso puede permitir modificar distintas propiedades del grupo, incluida su membresía (podemos agregar o quitar usuarios del grupo).</p>
-<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1501" height="541" loading="lazy" decoding="async" src="/images/Pasted image 20261010005454.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1501" height="541" loading="lazy" decoding="async" src="/images/Pasted image 20261010005454.png">
 <p>Por lo cual procederemos a agregar al usuario <code>p.agila</code> al grupo <code>Service Accounts</code>, con el siguiente comando:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>net rpc group addmem <span style="color:#a5d6ff">&#34;Service Accounts&#34;</span> <span style="color:#a5d6ff">&#34;p.agila&#34;</span> -U <span style="color:#a5d6ff">&#34;fluffy.htb&#34;</span>/<span style="color:#a5d6ff">&#34;p.agila&#34;</span>%<span style="color:#a5d6ff">&#34;prometheusx-303&#34;</span> -S <span style="color:#a5d6ff">&#34;fluffy.htb&#34;</span>
 </span></span></code></pre></div><p>Para comprobar que nuestro usuario ha sido agregado exitosamente al grupo, podemos utilizar el siguiente comando:</p>
@@ -559,7 +559,7 @@ Contraseña: <code>J0elTHEM4n1990!</code>.</p>
 </span></span><span style="display:flex;"><span>FLUFFY<span style="color:#79c0ff">\w</span>inrm_svc
 </span></span></code></pre></div><p>Y vemos que efectivamente <code>p.agila</code> es miembro del grupo <code>Service Accounts</code>.</p>
 <p>Revisando por los permisos y propiedades asociados al grupo <code>Service Accounts</code>, nos encontramos que este grupo posee permisos <code>GenericWrite</code> sobre las posibles cuentas de servicio <code>CA_SVC</code>, <code>LDAP_SVC</code>, y <code>WINRM_SVC</code>.</p>
-<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1003" height="618" loading="lazy" decoding="async" src="/images/Pasted image 20261010010827.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Fluffy Machine: Análisis de AD con BloodHound" width="1003" height="618" loading="lazy" decoding="async" src="/images/Pasted image 20261010010827.png">
 <h2 id="shadow-credentials-con-certipy">
   Shadow Credentials con Certipy
   <a class="heading-link" href="#shadow-credentials-con-certipy">

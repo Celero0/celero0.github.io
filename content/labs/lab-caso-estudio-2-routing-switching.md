@@ -32,7 +32,7 @@ Los enlaces externos y la loopback de BR parten direccionados según la topolog�
 
 # Topología
 
-<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: Topología" width="897" height="613" decoding="async" src="/images/Pasted image 20250526192747.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: Topología" width="897" height="613" decoding="async" src="/images/Pasted image 20250526192747.png">
 
 # Requerimientos
 
@@ -69,7 +69,7 @@ Los enlaces externos y la loopback de BR parten direccionados según la topolog�
 
 ## 1. Configuración de VLANs
 
-<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: 1. Configuración de VLANs" width="289" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20250526193215.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: 1. Configuración de VLANs" width="289" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20250526193215.png">
 
 **ALS1**
 

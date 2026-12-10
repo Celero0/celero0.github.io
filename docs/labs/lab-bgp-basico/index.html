@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -253,7 +253,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Implementación de BGP Básico: Topología" width="1889" height="647" decoding="async" src="/images/Pasted image 20250524201939.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: Topología" width="1889" height="647" decoding="async" src="/images/Pasted image 20250524201939.png">
 <ul>
 <li><strong>Sucursal A</strong>: R1, R2 y R3. EIGRP AS 10 y BGP AS 65000.</li>
 <li><strong>Sucursal B</strong>: R5, R6 y R7. EIGRP AS 20 y BGP AS 65100.</li>
@@ -476,7 +476,7 @@
   </a>
 </h2>
 <p>Las loopbacks <code>L3</code> (<code>30.30.30.0/24</code>) y <code>L77</code> (<code>70.70.71.0/24</code>) no deben propagarse a los demás routers. Se logra con una <code>prefix-list</code> que niega esa red y permite todo lo demás, aplicada como <code>distribute-list</code> de salida en las interfaces de EIGRP.</p>
-<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="634" height="551" loading="lazy" decoding="async" src="/images/Pasted image 20250524235315.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="634" height="551" loading="lazy" decoding="async" src="/images/Pasted image 20250524235315.png">
 <p><strong>R3</strong> — no anunciar <code>30.30.30.0/24</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list FILTRO-1 deny 30.30.30.0/24
 </span></span><span style="display:flex;"><span>ip prefix-list FILTRO-1 permit 0.0.0.0/0 le <span style="color:#a5d6ff">32</span>
@@ -484,7 +484,7 @@
 </span></span><span style="display:flex;"><span>distribute-list prefix FILTRO-1 out s1/1
 </span></span><span style="display:flex;"><span>distribute-list prefix FILTRO-1 out s1/2
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="639" height="400" loading="lazy" decoding="async" src="/images/Pasted image 20250524235532.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Implementación de BGP Básico: 7. Filtrado con prefix-list" width="639" height="400" loading="lazy" decoding="async" src="/images/Pasted image 20250524235532.png">
 <p><strong>R7</strong> — no anunciar <code>70.70.71.0/24</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip prefix-list FILTRO-2 deny 70.70.71.0/24
 </span></span><span style="display:flex;"><span>ip prefix-list FILTRO-2 permit 0.0.0.0/0 le <span style="color:#a5d6ff">32</span>
@@ -500,7 +500,7 @@
   </a>
 </h2>
 <p>Dentro de la sucursal, los routers forman vecindades iBGP usando las loopbacks como origen de las sesiones (<code>update-source loopback</code>). En BGP no se anuncian los enlaces punto a punto: solo las loopbacks y las redes internas que deben ser alcanzables.</p>
-<img alt="Captura de Implementación de BGP Básico: 8. iBGP AS 65000 (Sucursal A)" width="1076" height="744" loading="lazy" decoding="async" src="/images/Pasted image 20250525003004.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 8. iBGP AS 65000 (Sucursal A)" width="1076" height="744" loading="lazy" decoding="async" src="/images/Pasted image 20250525003004.png">
 <p><strong>R1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65000</span>
 </span></span><span style="display:flex;"><span>bgp router-id 1.1.1.1
@@ -575,7 +575,7 @@
   </a>
 </h2>
 <p>El ISP tiene una sesión eBGP con el router borde de cada sucursal. R2 usa el AS 65000 y R5 el AS 65100; el ISP es el AS 200 en ambos casos.</p>
-<img alt="Captura de Implementación de BGP Básico: 10. eBGP con el ISP" width="999" height="375" loading="lazy" decoding="async" src="/images/Pasted image 20250525010007.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 10. eBGP con el ISP" width="999" height="375" loading="lazy" decoding="async" src="/images/Pasted image 20250525010007.png">
 <p><strong>ISP</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">200</span>
 </span></span><span style="display:flex;"><span>bgp router-id 20.20.20.20
@@ -599,7 +599,7 @@
   </a>
 </h2>
 <p>Cuando R1 recibe por iBGP las redes externas que aprendió R2, el next-hop sigue siendo la IP del ISP (<code>209.50.0.1</code>), que R1 no conoce. La solución es que R2 reescriba el next-hop con su propia loopback antes de anunciar la ruta a sus vecinos iBGP.</p>
-<img alt="Captura de Implementación de BGP Básico: 11. next-hop-self" width="1028" height="462" loading="lazy" decoding="async" src="/images/Pasted image 20250525013013.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de BGP Básico: 11. next-hop-self" width="1028" height="462" loading="lazy" decoding="async" src="/images/Pasted image 20250525013013.png">
 <p><strong>R2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router bgp <span style="color:#a5d6ff">65000</span>
 </span></span><span style="display:flex;"><span>neighbor 10.10.10.1 next-hop-self

@@ -29,7 +29,7 @@ En este laboratorio se construye una red corporativa segmentada en VLANs sobre c
 
 # Topología
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: Topología" width="572" height="826" decoding="async" src="/images/Pasted image 20250409193253.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: Topología" width="572" height="826" decoding="async" src="/images/Pasted image 20250409193253.png">
 
 - **SW1, SW2 y SW3**: switches de acceso.
 - **SW4**: switch de capa 3; concentra las SVIs, el servidor DHCP y el gateway de las VLANs.
@@ -248,9 +248,9 @@ ex
 
 MST agrupa las VLANs en instancias y permite un árbol distinto por instancia, en lugar de uno solo para todas las VLANs. La configuración debe ser idéntica en todos los switches que pertenezcan a la misma región: mismo `name`, misma `revision` y el mismo mapeo de VLANs a instancias.
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="1084" height="847" loading="lazy" decoding="async" src="/images/Pasted image 20250409200954.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="1084" height="847" loading="lazy" decoding="async" src="/images/Pasted image 20250409200954.png">
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="667" height="134" loading="lazy" decoding="async" src="/images/Pasted image 20250409201026.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="667" height="134" loading="lazy" decoding="async" src="/images/Pasted image 20250409201026.png">
 
 **SW1**
 
@@ -308,7 +308,7 @@ ex
 
 SW4 es el switch de capa 3 y actúa como gateway de cada VLAN mediante interfaces virtuales (SVI). Cada SVI recibe la primera dirección IPv4 e IPv6 de su subred.
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 6. SVIs y direccionamiento de las VLANs" width="676" height="266" loading="lazy" decoding="async" src="/images/Pasted image 20250409200723.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 6. SVIs y direccionamiento de las VLANs" width="676" height="266" loading="lazy" decoding="async" src="/images/Pasted image 20250409200723.png">
 
 **SW4**
 
@@ -344,7 +344,7 @@ ex
 
 Para administrar SW1, SW2 y SW3 se les asigna una SVI en la VLAN 12 y un `default-gateway` que apunta a la SVI de SW4. Sin el gateway, el switch solo podría comunicarse con su propia subred.
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 7. Configuración administrativa de los switches" width="343" height="282" loading="lazy" decoding="async" src="/images/Pasted image 20250409200710.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 7. Configuración administrativa de los switches" width="343" height="282" loading="lazy" decoding="async" src="/images/Pasted image 20250409200710.png">
 
 **SW1**
 
@@ -416,7 +416,7 @@ ip routing
 ipv6 unicast-routing
 ```
 
-<img alt="Captura de Enrutamiento Intervlan con OSPF: 9. Habilitar el routing de capa 3" width="562" height="512" loading="lazy" decoding="async" src="/images/Pasted image 20250409224950.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Enrutamiento Intervlan con OSPF: 9. Habilitar el routing de capa 3" width="562" height="512" loading="lazy" decoding="async" src="/images/Pasted image 20250409224950.png">
 
 **SW4 — enlace hacia R1**
 

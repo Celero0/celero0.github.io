@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.b542c2069173a6437c963df33773ba9d7c9ad7e72d8efb53c86d0b8b4e219b56.css" integrity="sha256-tULCBpFzpkN8lj3zN3O6nXya1&#43;ctjvtTyG0Li04hm1Y=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.610ec726cc2e9adabeec9b8f7367bd9f73d81ad586b027174f1e71af6c3a5322.css" integrity="sha256-YQ7HJswumtq&#43;7JuPc2e9n3PYGtWGsCcXTx5xr2w6UyI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -247,7 +247,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h1>
-<img alt="Captura de Implementación de STP en Redes de Datos: Topología" width="884" height="922" decoding="async" src="/images/Pasted image 20250401212626.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: Topología" width="884" height="922" decoding="async" src="/images/Pasted image 20250401212626.png">
 <ul>
 <li><strong>BORDE</strong>: router de borde con dos enlaces hacia el ISP (<code>200.0.0.0/30</code> y <code>201.0.0.0/30</code>).</li>
 <li><strong>ISP</strong>: router externo con loopback <code>8.8.8.8/32</code>; representa Internet.</li>
@@ -350,7 +350,7 @@
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>vlan 110,120,130,140,200
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 1. Corrección de dúplex y creación de VLANs" width="829" height="92" loading="lazy" decoding="async" src="/images/Pasted image 20250401213157.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 1. Corrección de dúplex y creación de VLANs" width="829" height="92" loading="lazy" decoding="async" src="/images/Pasted image 20250401213157.png">
 <h2 id="2-puertos-de-acceso-y-seguridad-de-capa-2">
   2. Puertos de acceso y seguridad de capa 2
   <a class="heading-link" href="#2-puertos-de-acceso-y-seguridad-de-capa-2">
@@ -457,7 +457,7 @@
   </a>
 </h2>
 <p>Para administrar los switches por SSH o Telnet se les asigna una SVI en la VLAN 200. El <code>default-gateway</code> apunta a la subinterfaz de RA en esa VLAN (<code>10.10.200.1</code>); sin él, el switch solo podría comunicarse dentro de su propia subred.</p>
-<img alt="Captura de Implementación de STP en Redes de Datos: 4. Administración remota de los switches" width="682" height="257" loading="lazy" decoding="async" src="/images/Pasted image 20250401225621.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 4. Administración remota de los switches" width="682" height="257" loading="lazy" decoding="async" src="/images/Pasted image 20250401225621.png">
 <p><strong>SWA</strong> — <code>10.10.200.5</code></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int vlan <span style="color:#a5d6ff">200</span>
 </span></span><span style="display:flex;"><span>ip add 10.10.200.5 255.255.255.0
@@ -539,10 +539,10 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show spanning-tree vlan <span style="color:#ff7b72;font-weight:bold">[</span>número de vlan<span style="color:#ff7b72;font-weight:bold">]</span>
 </span></span></code></pre></div><p>Y para mapear los vecinos y entender la topología física:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show cdp neighbors
-</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="1105" height="530" loading="lazy" decoding="async" src="/images/Pasted image 20250401233756.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="1105" height="530" loading="lazy" decoding="async" src="/images/Pasted image 20250401233756.png">
 <p><strong>SWA</strong> — root de VLAN 110 y 130</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree vlan 110,130 root primary
-</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="979" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20250401234835.png" style="width:100%; height:auto; display:block; margin:auto;">
+</span></span></code></pre></div><img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="979" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20250401234835.png">
 <p><strong>SWC</strong> — root de VLAN 120 y 140</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>spanning-tree vlan 120,140 root primary
 </span></span></code></pre></div><h2 id="7-ospfv2-y-ospfv3">
@@ -553,7 +553,7 @@
   </a>
 </h2>
 <p>RA y BORDE forman vecindad OSPF en el área 0. RA anuncia las subredes de las VLANs y el enlace hacia BORDE; como las subinterfaces no tienen vecinos OSPF, se marcan como <code>passive-interface</code>.</p>
-<img alt="Captura de Implementación de STP en Redes de Datos: 7. OSPFv2 y OSPFv3" width="431" height="695" loading="lazy" decoding="async" src="/images/Pasted image 20250401235236.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 7. OSPFv2 y OSPFv3" width="431" height="695" loading="lazy" decoding="async" src="/images/Pasted image 20250401235236.png">
 <p><strong>RA — IPv4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>router-id 1.1.1.1
@@ -647,7 +647,7 @@
   </a>
 </h2>
 <p>Para que RA y el resto del dominio OSPF sepan cómo salir a Internet, BORDE inyecta su ruta por defecto con <code>default-information originate</code>. El comando debe aplicarse solo en el router que tiene a la vez OSPF y la ruta estática por defecto.</p>
-<img alt="Captura de Implementación de STP en Redes de Datos: 9. Redistribución de la ruta por defecto en OSPF" width="732" height="306" loading="lazy" decoding="async" src="/images/Pasted image 20250402003745.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 9. Redistribución de la ruta por defecto en OSPF" width="732" height="306" loading="lazy" decoding="async" src="/images/Pasted image 20250402003745.png">
 <p><strong>BORDE — IPv4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>default-information originate

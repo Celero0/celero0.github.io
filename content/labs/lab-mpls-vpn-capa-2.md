@@ -31,7 +31,7 @@ El VC ID debe coincidir en ambos extremos del mismo servicio. Cada PE apunta a l
 
 # Topología
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: Topología" width="1736" height="581" decoding="async" src="/images/Pasted image 20251123191310.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: Topología" width="1736" height="581" decoding="async" src="/images/Pasted image 20251123191310.png">
 
 # Requerimientos
 
@@ -107,7 +107,7 @@ Para realizar la configuración de MPLS capa 2, debemos configurar los routers b
 
 En este caso, los routers a configurar son: `PE1` y el `PE4`.
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png">
 
 Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B, con los comandos:
 
@@ -155,13 +155,13 @@ show cdp neighbors
 
 El resultado muestra que `CE6` puede ver a `CE8`
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png">
 
 ## 3. Configuración interfaz Cliente MPLS capa 2
 
 Ahora configuraremos las interfaces de los clientes
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png">
 
 **CE6**
 
@@ -189,7 +189,7 @@ ex
 
 Ahora configuraremos el protocolo de enrutamiento, en este caso es RIPv2
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png">
 
 **CE6**
 
@@ -203,7 +203,7 @@ network 172.16.0.0
 ex
 ```
 
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png">
 
 **CE8**
 

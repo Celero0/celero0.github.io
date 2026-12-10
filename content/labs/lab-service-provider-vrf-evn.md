@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #ServiceProvider #VRF #VRFLite #EVN #OSPF #EIGRP
 
@@ -40,7 +39,7 @@ EVN requiere una imagen IOS compatible con `vnet trunk` y `vnet tag`; no todas l
 - A nivel de interfaz de acceso configurar seguridad de puerto dinámica, además de que los equipos eventualmente solo podrán solicitar un máximo de 2 IP, además de tener implementado mecanismos de estabilización de STP.
 - A nivel de troncales, este no deberá tener negociación automática.
 - En los routers PE crear dos VRF, con nombres a elección.
-- Asociar las interfaces a las VRF solicitadas. 
+- Asociar las interfaces a las VRF solicitadas.
 - Asignar direccionamiento IP.
 - Implementar EVN, asignando número de TAG a las VRF creadas.
 - Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.
@@ -52,7 +51,9 @@ EVN requiere una imagen IOS compatible con `vnet trunk` y `vnet tag`; no todas l
 ## 1. Creación de VLANs
 
 - Crear microsegmentación de dominios de broadcast, según lo propuesto en la topología.
-### SW-1
+
+**SW-1**
+
 ```bash
 en
 conf t
@@ -61,7 +62,8 @@ ex
 vtp mode transparent
 ```
 
-### SW-2
+**SW-2**
+
 ```bash
 en
 conf t
@@ -74,7 +76,8 @@ vtp mode transparent
 
 - A nivel de interfaz de acceso configurar seguridad de puerto dinámica, además de que los puertos de acceso aprenderán un máximo de 2 MAC, además de tener implementado mecanismos de estabilización de STP.
 
-### SW-1
+**SW-1**
+
 ```bash
 int e0/0
 sw mo acc
@@ -100,7 +103,8 @@ no shut
 ex
 ```
 
-### SW-2
+**SW-2**
+
 ```bash
 int e0/2
 sw mo acc
@@ -129,7 +133,9 @@ ex
 ## 3. Configuración de enlaces troncales
 
 - A nivel de troncales, este no deberá tener negociación automática.
-### SW-1
+
+**SW-1**
+
 ```bash
 int e0/2
 sw mo tr
@@ -140,7 +146,8 @@ no shut
 ex
 ```
 
-### SW-2
+**SW-2**
+
 ```bash
 int e0/0
 sw mo tr
@@ -156,7 +163,9 @@ ex
 - En los routers PE crear dos VRF, con nombres a elección.
 
 Primeramente creamos la VRF en el router, y habilitamos el ipv4
-### PE1
+
+**PE1**
+
 ```bash
 vrf definition CLIENTE-A
 address-family ipv4
@@ -168,7 +177,8 @@ exit-address-family
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 vrf definition CLIENTE-A
 address-family ipv4
@@ -181,13 +191,16 @@ ex
 ```
 
 ## 5. Asignación VRF a interfaz
+
 - Asignar direccionamiento IP.
 - Asociar las interfaces a las VRF solicitadas.
 
 Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.
 
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE1
+
+**PE1**
+
 ```bash
 int e0/2.10
 encapsulation dot1Q 10
@@ -204,8 +217,11 @@ ex
 ```
 
 Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.
+
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE2
+
+**PE2**
+
 ```bash
 int e0/0.10
 encapsulation dot1Q 10
@@ -228,7 +244,9 @@ Acá haremos lo mismo que en los routers `PE1` y `PE2`, pero con el Router INTER
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Creación VRF
-### INTERNET
+
+**INTERNET**
+
 ```bash
 en
 conf t
@@ -246,7 +264,8 @@ ex
 
 - Implementar EVN, asignando número de TAG a las VRF creadas.
 
-### PE1
+**PE1**
+
 ```bash
 vrf definition CLIENTE-A
 vnet tag 100
@@ -256,7 +275,8 @@ vnet tag 200
 ex
 ```
 
-### INTERNET
+**INTERNET**
+
 ```bash
 vrf definition CLIENTE-A
 vnet tag 100
@@ -266,7 +286,8 @@ vnet tag 200
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 vrf definition CLIENTE-A
 vnet tag 100
@@ -279,22 +300,27 @@ ex
 ## 8. Asociar EVN troncal
 
 - Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.
+
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE1
+
+**PE1**
+
 ```bash
 int e0/0
 vnet trunk
 ex
 ```
 
-### INTERNET
+**INTERNET**
+
 ```bash
 int ran e0/0-1
 vnet trunk
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 int e0/1
 vnet trunk
@@ -306,7 +332,9 @@ ex
 - Implementar protocolos de enrutamiento IGP, procurando asociar a la VRF respectiva, enrutando de la manera más exacta posible. No olvide configurar interfaces pasivas según corresponda.
 
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE1
+
+**PE1**
+
 ```bash
 router ospf 1 vrf CLIENTE-B
 router-id 1.1.1.1
@@ -316,7 +344,8 @@ passive-interface e0/2.20
 ex
 ```
 
-### INTERNET
+**INTERNET**
+
 ```bash
 router ospf 1 vrf CLIENTE-B
 router-id 2.2.2.2
@@ -325,7 +354,8 @@ network 20.20.20.0 0.0.0.255 area 0
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 router ospf 1 vrf CLIENTE-B
 router-id 3.3.3.3
@@ -339,7 +369,8 @@ ex
 
 Cada router utiliza una address-family asociada a CLIENTE-A. Los enlaces LAN son pasivos y los enlaces EVN mantienen la vecindad.
 
-### PE1
+**PE1**
+
 ```bash
 router eigrp TSHOOT
 address-family ipv4 unicast vrf CLIENTE-A autonomous-system 1
@@ -352,7 +383,8 @@ exit-address-family
 exit
 ```
 
-### INTERNET
+**INTERNET**
+
 ```bash
 router eigrp TSHOOT
 address-family ipv4 unicast vrf CLIENTE-A autonomous-system 1
@@ -362,7 +394,8 @@ exit-address-family
 exit
 ```
 
-### PE2
+**PE2**
+
 ```bash
 router eigrp TSHOOT
 address-family ipv4 unicast vrf CLIENTE-A autonomous-system 1
@@ -379,7 +412,8 @@ exit
 
 Las interfaces físicas de tránsito se activan y llevan la dirección base del enlace. EVN utiliza los tags 100 y 200 para distinguir las redes virtuales.
 
-### PE1
+**PE1**
+
 ```bash
 int e0/2
 no shutdown
@@ -391,7 +425,8 @@ no shutdown
 ex
 ```
 
-### INTERNET
+**INTERNET**
+
 ```bash
 int e0/0
 ip address 20.20.20.2 255.255.255.0
@@ -405,7 +440,8 @@ no shutdown
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 int e0/0
 no shutdown
@@ -417,9 +453,9 @@ no shutdown
 ex
 ```
 
-# Verificación
+## Verificación
 
-## Switching y separación de tablas
+### Switching y separación de tablas
 
 ```bash
 show vlan brief
@@ -433,7 +469,7 @@ show ip route vrf CLIENTE-B
 
 Los prefijos pueden repetirse entre las VRF. La tabla global no debe actuar como puente entre ambos clientes.
 
-## Vecindades
+### Vecindades
 
 ```bash
 show ip ospf 1 neighbor
@@ -442,7 +478,7 @@ show running-config | section vrf definition
 show running-config interface Ethernet0/0
 ```
 
-## Conectividad por VRF
+### Conectividad por VRF
 
 Desde PE1:
 

@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #STP #MST #IPv6 #OSPF #VLAN #DHCP #EtherChannel
 ---
@@ -250,6 +249,7 @@ ex
 MST agrupa las VLANs en instancias y permite un árbol distinto por instancia, en lugar de uno solo para todas las VLANs. La configuración debe ser idéntica en todos los switches que pertenezcan a la misma región: mismo `name`, misma `revision` y el mismo mapeo de VLANs a instancias.
 
 <img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="1084" height="847" loading="lazy" decoding="async" src="/images/Pasted image 20250409200954.png" style="width:100%; height:auto; display:block; margin:auto;">
+
 <img alt="Captura de Enrutamiento Intervlan con OSPF: 5. MST (Multiple Spanning Tree)" width="667" height="134" loading="lazy" decoding="async" src="/images/Pasted image 20250409201026.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **SW1**
@@ -438,7 +438,7 @@ La red se divide en dos áreas:
 
 SW4 anuncia sus subredes y marca las SVIs como `passive-interface`, porque en esas interfaces no hay vecinos OSPF que descubrir. R1 actúa como ABR entre el área 1 y el área 0. R2 cierra el dominio y conecta con el ISP.
 
-### SW4
+**SW4**
 
 **IPv4**
 
@@ -490,7 +490,7 @@ ipv6 ospf 1 area 1
 ex
 ```
 
-### R1
+**R1**
 
 **IPv4**
 
@@ -520,7 +520,7 @@ ipv6 ospf 1 area 0
 ex
 ```
 
-### R2
+**R2**
 
 **IPv4**
 

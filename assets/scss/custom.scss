@@ -1097,28 +1097,48 @@ h1, h2, h3, h4,
 
 .toc-inline nav { margin: 0.8rem 1.6rem 1.2rem; padding: 0; }
 
-@media (min-width: 1200px) {
-  .container.post.has-toc { max-width: 120rem; }
+// ≥ 1300 px: grilla de 3 columnas. El artículo va en la columna central,
+// con el mismo ancho (86 rem) y centrado que la barra y el resto de páginas;
+// el índice ocupa la columna derecha. Debajo de 1300 px queda el desplegable.
+@media (min-width: 1300px) {
+  .container.post.has-toc { max-width: none; }
 
   .has-toc .post-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 24rem;
-    gap: 5rem;
+    grid-template-columns: 1fr minmax(0, 86rem) 1fr;
   }
+
+  .has-toc .post-layout > article { grid-column: 2; grid-row: 1; }
 
   .has-toc .toc-inline { display: none; }
 
   .has-toc .toc-side {
     display: block;
+    grid-column: 3;
+    grid-row: 1;
+    width: unquote("min(32rem, 100% - 3.6rem)");
+    margin-left: 2.4rem;
     position: sticky;
     top: 2.4rem;
     align-self: start;
-    // El título del post ocupa el inicio de la primera columna:
+    // El título del post ocupa el inicio de la columna central:
     // el índice arranca a la altura del contenido.
     margin-top: 12rem;
     max-height: calc(100vh - 4.8rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+  }
+
+  // Índice lateral más grande que el desplegable
+  .post-layout .toc-side {
+    .toc-side-title { font-size: 1.5rem; margin-bottom: 1.2rem; }
+
+    a {
+      font-size: 1.55rem;
+      line-height: 1.45;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
   }
 }

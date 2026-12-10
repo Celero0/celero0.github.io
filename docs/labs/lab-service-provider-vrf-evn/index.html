@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.f029c27f4caeb28eea23dff0430d8124737152f0454afc9005163af3fa9be29f.css" integrity="sha256-8CnCf0yuso7qI9/wQw2BJHNxUvBFSvyQBRY68/qb4p8=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -200,81 +200,24 @@
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a>
+        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a></li>
+        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a></li>
+        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a></li>
+        <li><a href="#4-creación-de-vrf-lite">4. Creación de VRF-LITE</a></li>
+        <li><a href="#5-asignación-vrf-a-interfaz">5. Asignación VRF a interfaz</a></li>
+        <li><a href="#6-creación-y-asignación-de-vrf-en-r-internet">6. Creación y asignación de VRF en R-INTERNET</a></li>
+        <li><a href="#7-creación-evn">7. Creación EVN</a></li>
+        <li><a href="#8-asociar-evn-troncal">8. Asociar EVN troncal</a></li>
+        <li><a href="#9-creación-de-ospf-en-vrf">9. Creación de OSPF en VRF</a></li>
+        <li><a href="#10-eigrp-named-en-cliente-a">10. EIGRP named en CLIENTE-A</a></li>
+        <li><a href="#11-direccionamiento-del-tránsito-evn">11. Direccionamiento del tránsito EVN</a></li>
+        <li><a href="#verificación">Verificación</a>
           <ul>
-            <li><a href="#sw-1">SW-1</a></li>
-            <li><a href="#sw-2">SW-2</a></li>
+            <li><a href="#switching-y-separación-de-tablas">Switching y separación de tablas</a></li>
+            <li><a href="#vecindades">Vecindades</a></li>
+            <li><a href="#conectividad-por-vrf">Conectividad por VRF</a></li>
           </ul>
         </li>
-        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a>
-          <ul>
-            <li><a href="#sw-1-1">SW-1</a></li>
-            <li><a href="#sw-2-1">SW-2</a></li>
-          </ul>
-        </li>
-        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a>
-          <ul>
-            <li><a href="#sw-1-2">SW-1</a></li>
-            <li><a href="#sw-2-2">SW-2</a></li>
-          </ul>
-        </li>
-        <li><a href="#4-creación-de-vrf-lite">4. Creación de VRF-LITE</a>
-          <ul>
-            <li><a href="#pe1">PE1</a></li>
-            <li><a href="#pe2">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#5-asignación-vrf-a-interfaz">5. Asignación VRF a interfaz</a>
-          <ul>
-            <li><a href="#pe2-1">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#6-creación-y-asignación-de-vrf-en-r-internet">6. Creación y asignación de VRF en R-INTERNET</a>
-          <ul>
-            <li><a href="#internet">INTERNET</a></li>
-          </ul>
-        </li>
-        <li><a href="#7-creación-evn">7. Creación EVN</a>
-          <ul>
-            <li><a href="#pe1-1">PE1</a></li>
-            <li><a href="#internet-1">INTERNET</a></li>
-            <li><a href="#pe2-2">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#8-asociar-evn-troncal">8. Asociar EVN troncal</a>
-          <ul>
-            <li><a href="#pe1-2">PE1</a></li>
-            <li><a href="#internet-2">INTERNET</a></li>
-            <li><a href="#pe2-3">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#9-creación-de-ospf-en-vrf">9. Creación de OSPF en VRF</a>
-          <ul>
-            <li><a href="#internet-3">INTERNET</a></li>
-            <li><a href="#pe2-4">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#10-eigrp-named-en-cliente-a">10. EIGRP named en CLIENTE-A</a>
-          <ul>
-            <li><a href="#pe1-3">PE1</a></li>
-            <li><a href="#internet-4">INTERNET</a></li>
-            <li><a href="#pe2-5">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#11-direccionamiento-del-tránsito-evn">11. Direccionamiento del tránsito EVN</a>
-          <ul>
-            <li><a href="#pe1-4">PE1</a></li>
-            <li><a href="#internet-5">INTERNET</a></li>
-            <li><a href="#pe2-6">PE2</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#verificación">Verificación</a>
-      <ul>
-        <li><a href="#switching-y-separación-de-tablas">Switching y separación de tablas</a></li>
-        <li><a href="#vecindades">Vecindades</a></li>
-        <li><a href="#conectividad-por-vrf">Conectividad por VRF</a></li>
       </ul>
     </li>
     <li><a href="#conclusión">Conclusión</a></li>
@@ -322,7 +265,7 @@
 <li>A nivel de interfaz de acceso configurar seguridad de puerto dinámica, además de que los equipos eventualmente solo podrán solicitar un máximo de 2 IP, además de tener implementado mecanismos de estabilización de STP.</li>
 <li>A nivel de troncales, este no deberá tener negociación automática.</li>
 <li>En los routers PE crear dos VRF, con nombres a elección.</li>
-<li>Asociar las interfaces a las VRF solicitadas. </li>
+<li>Asociar las interfaces a las VRF solicitadas.</li>
 <li>Asignar direccionamiento IP.</li>
 <li>Implementar EVN, asignando número de TAG a las VRF creadas.</li>
 <li>Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.</li>
@@ -346,25 +289,13 @@
 <ul>
 <li>Crear microsegmentación de dominios de broadcast, según lo propuesto en la topología.</li>
 </ul>
-<h3 id="sw-1">
-  SW-1
-  <a class="heading-link" href="#sw-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>SW-1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>vlan 10,20
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>vtp mode transparent
-</span></span></code></pre></div><h3 id="sw-2">
-  SW-2
-  <a class="heading-link" href="#sw-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>SW-2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>vlan 10,20
@@ -380,13 +311,7 @@
 <ul>
 <li>A nivel de interfaz de acceso configurar seguridad de puerto dinámica, además de que los puertos de acceso aprenderán un máximo de 2 MAC, además de tener implementado mecanismos de estabilización de STP.</li>
 </ul>
-<h3 id="sw-1-1">
-  SW-1
-  <a class="heading-link" href="#sw-1-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>SW-1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>sw mo acc
 </span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">10</span>
@@ -409,13 +334,7 @@
 </span></span><span style="display:flex;"><span>spanning-tree portfast
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="sw-2-1">
-  SW-2
-  <a class="heading-link" href="#sw-2-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>SW-2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>sw mo acc
 </span></span><span style="display:flex;"><span>sw acc vlan <span style="color:#a5d6ff">10</span>
@@ -448,13 +367,7 @@
 <ul>
 <li>A nivel de troncales, este no deberá tener negociación automática.</li>
 </ul>
-<h3 id="sw-1-2">
-  SW-1
-  <a class="heading-link" href="#sw-1-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>SW-1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw tr encapsulation dot1q
@@ -462,13 +375,7 @@
 </span></span><span style="display:flex;"><span>sw nonegotiate
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="sw-2-2">
-  SW-2
-  <a class="heading-link" href="#sw-2-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>SW-2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>sw mo tr
 </span></span><span style="display:flex;"><span>sw tr encapsulation dot1q
@@ -487,13 +394,7 @@
 <li>En los routers PE crear dos VRF, con nombres a elección.</li>
 </ul>
 <p>Primeramente creamos la VRF en el router, y habilitamos el ipv4</p>
-<h3 id="pe1">
-  PE1
-  <a class="heading-link" href="#pe1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vrf definition CLIENTE-A
 </span></span><span style="display:flex;"><span>address-family ipv4
 </span></span><span style="display:flex;"><span>exit-address-family
@@ -502,13 +403,7 @@
 </span></span><span style="display:flex;"><span>address-family ipv4
 </span></span><span style="display:flex;"><span>exit-address-family
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe2">
-  PE2
-  <a class="heading-link" href="#pe2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vrf definition CLIENTE-A
 </span></span><span style="display:flex;"><span>address-family ipv4
 </span></span><span style="display:flex;"><span>exit-address-family
@@ -530,30 +425,22 @@
 </ul>
 <p>Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.</p>
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 5. Asignación VRF a interfaz" width="956" height="556" loading="lazy" decoding="async" src="/images/Pasted image 20251120212141.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE1
-```bash
-int e0/2.10
-encapsulation dot1Q 10
-vrf forwarding CLIENTE-A
-ip add 192.168.10.1 255.255.255.0
-no shut
-ex
-int e0/2.20
-encapsulation dot1Q 20
-vrf forwarding CLIENTE-B
-ip add 192.168.10.1 255.255.255.0
-no shut
-ex
-```
-<p>Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
-<h3 id="pe2-1">
-  PE2
-  <a class="heading-link" href="#pe2-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2.10
+</span></span><span style="display:flex;"><span>encapsulation dot1Q <span style="color:#a5d6ff">10</span>
+</span></span><span style="display:flex;"><span>vrf forwarding CLIENTE-A
+</span></span><span style="display:flex;"><span>ip add 192.168.10.1 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span><span style="display:flex;"><span>int e0/2.20
+</span></span><span style="display:flex;"><span>encapsulation dot1Q <span style="color:#a5d6ff">20</span>
+</span></span><span style="display:flex;"><span>vrf forwarding CLIENTE-B
+</span></span><span style="display:flex;"><span>ip add 192.168.10.1 255.255.255.0
+</span></span><span style="display:flex;"><span>no shut
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p>Asignamos VRF-LITE en las interfaces, en este caso será en subinterfaces.</p>
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: PE1" width="883" height="517" loading="lazy" decoding="async" src="/images/Pasted image 20251120212236.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0.10
 </span></span><span style="display:flex;"><span>encapsulation dot1Q <span style="color:#a5d6ff">10</span>
 </span></span><span style="display:flex;"><span>vrf forwarding CLIENTE-A
@@ -576,13 +463,7 @@ ex
 <p>Acá haremos lo mismo que en los routers <code>PE1</code> y <code>PE2</code>, pero con el Router INTERNET</p>
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 6. Creación y asignación de VRF en R-INTERNET" width="1014" height="546" loading="lazy" decoding="async" src="/images/Pasted image 20251120212700.png" style="width:100%; height:auto; display:block; margin:auto;">
 <p>Creación VRF</p>
-<h3 id="internet">
-  INTERNET
-  <a class="heading-link" href="#internet">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>vrf definition CLIENTE-A
@@ -603,39 +484,21 @@ ex
 <ul>
 <li>Implementar EVN, asignando número de TAG a las VRF creadas.</li>
 </ul>
-<h3 id="pe1-1">
-  PE1
-  <a class="heading-link" href="#pe1-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vrf definition CLIENTE-A
 </span></span><span style="display:flex;"><span>vnet tag <span style="color:#a5d6ff">100</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>vrf definition CLIENTE-B
 </span></span><span style="display:flex;"><span>vnet tag <span style="color:#a5d6ff">200</span>
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="internet-1">
-  INTERNET
-  <a class="heading-link" href="#internet-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vrf definition CLIENTE-A
 </span></span><span style="display:flex;"><span>vnet tag <span style="color:#a5d6ff">100</span>
 </span></span><span style="display:flex;"><span>ex
 </span></span><span style="display:flex;"><span>vrf definition CLIENTE-B
 </span></span><span style="display:flex;"><span>vnet tag <span style="color:#a5d6ff">200</span>
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe2-2">
-  PE2
-  <a class="heading-link" href="#pe2-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vrf definition CLIENTE-A
 </span></span><span style="display:flex;"><span>vnet tag <span style="color:#a5d6ff">100</span>
 </span></span><span style="display:flex;"><span>ex
@@ -650,36 +513,18 @@ ex
   </a>
 </h2>
 <ul>
-<li>Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.
-<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;"></li>
+<li>Enlaces que conectan entre PE e Internet deberán tener configuración de EVN trunk.</li>
 </ul>
-<h3 id="pe1-2">
-  PE1
-  <a class="heading-link" href="#pe1-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 8. Asociar EVN troncal" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="internet-2">
-  INTERNET
-  <a class="heading-link" href="#internet-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int ran e0/0-1
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe2-3">
-  PE2
-  <a class="heading-link" href="#pe2-3">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/1
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>ex
@@ -694,34 +539,20 @@ ex
 <li>Implementar protocolos de enrutamiento IGP, procurando asociar a la VRF respectiva, enrutando de la manera más exacta posible. No olvide configurar interfaces pasivas según corresponda.</li>
 </ul>
 <img alt="Captura de Servicios de Service Provider: VRF-Lite y EVN: 9. Creación de OSPF en VRF" width="989" height="470" loading="lazy" decoding="async" src="/images/Pasted image 20251120214330.png" style="width:100%; height:auto; display:block; margin:auto;">
-### PE1
-```bash
-router ospf 1 vrf CLIENTE-B
-router-id 1.1.1.1
-network 192.168.10.0 0.0.0.255 area 0
-network 20.20.20.0 0.0.0.255 area 0
-passive-interface e0/2.20
-ex
-```
-<h3 id="internet-3">
-  INTERNET
-  <a class="heading-link" href="#internet-3">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span> vrf CLIENTE-B
+</span></span><span style="display:flex;"><span>router-id 1.1.1.1
+</span></span><span style="display:flex;"><span>network 192.168.10.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>network 20.20.20.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>passive-interface e0/2.20
+</span></span><span style="display:flex;"><span>ex
+</span></span></code></pre></div><p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span> vrf CLIENTE-B
 </span></span><span style="display:flex;"><span>router-id 2.2.2.2
 </span></span><span style="display:flex;"><span>network 30.30.30.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>network 20.20.20.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe2-4">
-  PE2
-  <a class="heading-link" href="#pe2-4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span> vrf CLIENTE-B
 </span></span><span style="display:flex;"><span>router-id 3.3.3.3
 </span></span><span style="display:flex;"><span>network 192.168.11.0 0.0.0.255 area <span style="color:#a5d6ff">0</span>
@@ -736,13 +567,7 @@ ex
   </a>
 </h2>
 <p>Cada router utiliza una address-family asociada a CLIENTE-A. Los enlaces LAN son pasivos y los enlaces EVN mantienen la vecindad.</p>
-<h3 id="pe1-3">
-  PE1
-  <a class="heading-link" href="#pe1-3">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp TSHOOT
 </span></span><span style="display:flex;"><span>address-family ipv4 unicast vrf CLIENTE-A autonomous-system <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>network 192.168.10.0 0.0.0.255
@@ -752,26 +577,14 @@ ex
 </span></span><span style="display:flex;"><span>exit-af-interface
 </span></span><span style="display:flex;"><span>exit-address-family
 </span></span><span style="display:flex;"><span>exit
-</span></span></code></pre></div><h3 id="internet-4">
-  INTERNET
-  <a class="heading-link" href="#internet-4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp TSHOOT
 </span></span><span style="display:flex;"><span>address-family ipv4 unicast vrf CLIENTE-A autonomous-system <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>network 20.20.20.0 0.0.0.255
 </span></span><span style="display:flex;"><span>network 30.30.30.0 0.0.0.255
 </span></span><span style="display:flex;"><span>exit-address-family
 </span></span><span style="display:flex;"><span>exit
-</span></span></code></pre></div><h3 id="pe2-5">
-  PE2
-  <a class="heading-link" href="#pe2-5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>router eigrp TSHOOT
 </span></span><span style="display:flex;"><span>address-family ipv4 unicast vrf CLIENTE-A autonomous-system <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>network 192.168.11.0 0.0.0.255
@@ -789,13 +602,7 @@ ex
   </a>
 </h2>
 <p>Las interfaces físicas de tránsito se activan y llevan la dirección base del enlace. EVN utiliza los tags 100 y 200 para distinguir las redes virtuales.</p>
-<h3 id="pe1-4">
-  PE1
-  <a class="heading-link" href="#pe1-4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>ex
@@ -804,13 +611,7 @@ ex
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="internet-5">
-  INTERNET
-  <a class="heading-link" href="#internet-5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>INTERNET</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>ip address 20.20.20.2 255.255.255.0
 </span></span><span style="display:flex;"><span>vnet trunk
@@ -821,13 +622,7 @@ ex
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe2-6">
-  PE2
-  <a class="heading-link" href="#pe2-6">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>int e0/0
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>ex
@@ -836,20 +631,20 @@ ex
 </span></span><span style="display:flex;"><span>vnet trunk
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h1 id="verificación">
+</span></span></code></pre></div><h2 id="verificación">
   Verificación
   <a class="heading-link" href="#verificaci%c3%b3n">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h1>
-<h2 id="switching-y-separación-de-tablas">
+</h2>
+<h3 id="switching-y-separación-de-tablas">
   Switching y separación de tablas
   <a class="heading-link" href="#switching-y-separaci%c3%b3n-de-tablas">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show vlan brief
 </span></span><span style="display:flex;"><span>show interfaces trunk
 </span></span><span style="display:flex;"><span>show port-security
@@ -858,24 +653,24 @@ ex
 </span></span><span style="display:flex;"><span>show ip route vrf CLIENTE-A
 </span></span><span style="display:flex;"><span>show ip route vrf CLIENTE-B
 </span></span></code></pre></div><p>Los prefijos pueden repetirse entre las VRF. La tabla global no debe actuar como puente entre ambos clientes.</p>
-<h2 id="vecindades">
+<h3 id="vecindades">
   Vecindades
   <a class="heading-link" href="#vecindades">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip ospf <span style="color:#a5d6ff">1</span> neighbor
 </span></span><span style="display:flex;"><span>show eigrp address-family ipv4 vrf CLIENTE-A neighbors
 </span></span><span style="display:flex;"><span>show running-config | section vrf definition
 </span></span><span style="display:flex;"><span>show running-config interface Ethernet0/0
-</span></span></code></pre></div><h2 id="conectividad-por-vrf">
+</span></span></code></pre></div><h3 id="conectividad-por-vrf">
   Conectividad por VRF
   <a class="heading-link" href="#conectividad-por-vrf">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h2>
+</h3>
 <p>Desde PE1:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ping vrf CLIENTE-A 192.168.11.1 source 192.168.10.1
 </span></span><span style="display:flex;"><span>ping vrf CLIENTE-B 192.168.11.1 source 192.168.10.1
@@ -915,81 +710,24 @@ ex
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a>
+        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a></li>
+        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a></li>
+        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a></li>
+        <li><a href="#4-creación-de-vrf-lite">4. Creación de VRF-LITE</a></li>
+        <li><a href="#5-asignación-vrf-a-interfaz">5. Asignación VRF a interfaz</a></li>
+        <li><a href="#6-creación-y-asignación-de-vrf-en-r-internet">6. Creación y asignación de VRF en R-INTERNET</a></li>
+        <li><a href="#7-creación-evn">7. Creación EVN</a></li>
+        <li><a href="#8-asociar-evn-troncal">8. Asociar EVN troncal</a></li>
+        <li><a href="#9-creación-de-ospf-en-vrf">9. Creación de OSPF en VRF</a></li>
+        <li><a href="#10-eigrp-named-en-cliente-a">10. EIGRP named en CLIENTE-A</a></li>
+        <li><a href="#11-direccionamiento-del-tránsito-evn">11. Direccionamiento del tránsito EVN</a></li>
+        <li><a href="#verificación">Verificación</a>
           <ul>
-            <li><a href="#sw-1">SW-1</a></li>
-            <li><a href="#sw-2">SW-2</a></li>
+            <li><a href="#switching-y-separación-de-tablas">Switching y separación de tablas</a></li>
+            <li><a href="#vecindades">Vecindades</a></li>
+            <li><a href="#conectividad-por-vrf">Conectividad por VRF</a></li>
           </ul>
         </li>
-        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a>
-          <ul>
-            <li><a href="#sw-1-1">SW-1</a></li>
-            <li><a href="#sw-2-1">SW-2</a></li>
-          </ul>
-        </li>
-        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a>
-          <ul>
-            <li><a href="#sw-1-2">SW-1</a></li>
-            <li><a href="#sw-2-2">SW-2</a></li>
-          </ul>
-        </li>
-        <li><a href="#4-creación-de-vrf-lite">4. Creación de VRF-LITE</a>
-          <ul>
-            <li><a href="#pe1">PE1</a></li>
-            <li><a href="#pe2">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#5-asignación-vrf-a-interfaz">5. Asignación VRF a interfaz</a>
-          <ul>
-            <li><a href="#pe2-1">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#6-creación-y-asignación-de-vrf-en-r-internet">6. Creación y asignación de VRF en R-INTERNET</a>
-          <ul>
-            <li><a href="#internet">INTERNET</a></li>
-          </ul>
-        </li>
-        <li><a href="#7-creación-evn">7. Creación EVN</a>
-          <ul>
-            <li><a href="#pe1-1">PE1</a></li>
-            <li><a href="#internet-1">INTERNET</a></li>
-            <li><a href="#pe2-2">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#8-asociar-evn-troncal">8. Asociar EVN troncal</a>
-          <ul>
-            <li><a href="#pe1-2">PE1</a></li>
-            <li><a href="#internet-2">INTERNET</a></li>
-            <li><a href="#pe2-3">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#9-creación-de-ospf-en-vrf">9. Creación de OSPF en VRF</a>
-          <ul>
-            <li><a href="#internet-3">INTERNET</a></li>
-            <li><a href="#pe2-4">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#10-eigrp-named-en-cliente-a">10. EIGRP named en CLIENTE-A</a>
-          <ul>
-            <li><a href="#pe1-3">PE1</a></li>
-            <li><a href="#internet-4">INTERNET</a></li>
-            <li><a href="#pe2-5">PE2</a></li>
-          </ul>
-        </li>
-        <li><a href="#11-direccionamiento-del-tránsito-evn">11. Direccionamiento del tránsito EVN</a>
-          <ul>
-            <li><a href="#pe1-4">PE1</a></li>
-            <li><a href="#internet-5">INTERNET</a></li>
-            <li><a href="#pe2-6">PE2</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#verificación">Verificación</a>
-      <ul>
-        <li><a href="#switching-y-separación-de-tablas">Switching y separación de tablas</a></li>
-        <li><a href="#vecindades">Vecindades</a></li>
-        <li><a href="#conectividad-por-vrf">Conectividad por VRF</a></li>
       </ul>
     </li>
     <li><a href="#conclusión">Conclusión</a></li>

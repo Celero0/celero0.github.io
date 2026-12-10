@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #MPLS #L2VPN #Pseudowire #LDP #EIGRP #RIPv2
 
@@ -48,7 +47,8 @@ El VC ID debe coincidir en ambos extremos del mismo servicio. Cada PE apunta a l
 
 Habilitamos el MPLS
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -60,7 +60,8 @@ mpls ldp autoconfig
 ex
 ```
 
-### P2
+**P2**
+
 ```bash
 en
 conf t
@@ -72,7 +73,8 @@ mpls ldp autoconfig
 ex
 ```
 
-### P3
+**P3**
+
 ```bash
 en
 conf t
@@ -84,7 +86,8 @@ mpls ldp autoconfig
 ex
 ```
 
-### PE4
+**PE4**
+
 ```bash
 en
 conf t
@@ -106,12 +109,18 @@ En este caso, los routers a configurar son: `PE1` y el `PE4`.
 
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B
+Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B, con los comandos:
 
-el comando `no ip address
+```bash
+no ip address
 xconnect 4.4.4.4 222 encapsulation mpls
-no shutdown`, *4.4.4.4* es la ip de la loopback, y su router-id. En cuanto al *222*, es un valor de identificador, el valor debe ser el mismo para el mismo cliente en diferentes sucursales.
-### PE1
+no shutdown
+```
+
+*4.4.4.4* es la ip de la loopback, y su router-id. En cuanto al *222*, es un valor de identificador, el valor debe ser el mismo para el mismo cliente en diferentes sucursales.
+
+**PE1**
+
 ```bash
 en
 conf t
@@ -124,7 +133,8 @@ end
 
 Ahora realizamos el mismo paso para `PE4` con la interfaces del cliente-B
 
-### PE4
+**PE4**
+
 ```bash
 en
 conf t
@@ -137,19 +147,24 @@ end
 
 El pseudowire ofrece transporte Ethernet. Después de asignar direcciones a los CE, se puede validar conectividad con ping entre sus IP y comprobar el servicio con `show mpls l2transport vc` en los PE.
 
-### CE6
+**CE6**
+
 ```bash
 show cdp neighbors
 ```
+
 El resultado muestra que `CE6` puede ver a `CE8`
+
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 3. Configuración interfaz Cliente MPLS capa 2
 
 Ahora configuraremos las interfaces de los clientes
+
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-### CE6
+**CE6**
+
 ```bash
 en
 conf t
@@ -159,7 +174,8 @@ no shut
 ex
 ```
 
-### CE8
+**CE8**
+
 ```bash
 en
 conf t
@@ -172,8 +188,11 @@ ex
 ## 4. Configuración protocolo IGP en MPLS capa 2
 
 Ahora configuraremos el protocolo de enrutamiento, en este caso es RIPv2
+
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png" style="width:100%; height:auto; display:block; margin:auto;">
-### CE6
+
+**CE6**
+
 ```bash
 en
 conf t
@@ -186,7 +205,8 @@ ex
 
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-### CE8
+**CE8**
+
 ```bash
 en
 conf t
@@ -203,7 +223,8 @@ En cada CE, `show ip route` permite comprobar las redes aprendidas de la sucursa
 
 Habilitamos el mpls capa 2 en las interfaces del cliente, pero en los router PE
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -214,7 +235,8 @@ no shutdown
 end
 ```
 
-### PE4
+**PE4**
+
 ```bash
 en
 conf t
@@ -227,7 +249,8 @@ end
 
 Configuramos las interfaces de los clientes, declarando la ruta VPN por el protocolo IGP, en este caso EIGRP
 
-### CE5
+**CE5**
+
 ```bash
 en
 conf t
@@ -242,7 +265,8 @@ network 192.168.57.0 0.0.0.255
 ex
 ```
 
-### CE7
+**CE7**
+
 ```bash
 en
 conf t
@@ -257,9 +281,9 @@ network 192.168.57.0 0.0.0.255
 ex
 ```
 
-# Verificación
+## Verificación
 
-## Backbone y pseudowires
+### Backbone y pseudowires
 
 ```bash
 show ip ospf neighbor
@@ -271,7 +295,7 @@ show mpls l2transport vc detail
 
 Los VC 222 y 888 deben estar `UP` en ambos PE. La loopback del PE remoto debe ser alcanzable y tener transporte MPLS.
 
-## Routing de clientes
+### Routing de clientes
 
 En CE6 y CE8:
 

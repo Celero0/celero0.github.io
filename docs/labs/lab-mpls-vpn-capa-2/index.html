@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.f029c27f4caeb28eea23dff0430d8124737152f0454afc9005163af3fa9be29f.css" integrity="sha256-8CnCf0yuso7qI9/wQw2BJHNxUvBFSvyQBRY68/qb4p8=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -200,47 +200,17 @@
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-mpls-y-ldp-en-el-backbone">1. MPLS y LDP en el backbone</a>
+        <li><a href="#1-mpls-y-ldp-en-el-backbone">1. MPLS y LDP en el backbone</a></li>
+        <li><a href="#2-configuración-mpls-capa-2">2. Configuración MPLS capa 2</a></li>
+        <li><a href="#3-configuración-interfaz-cliente-mpls-capa-2">3. Configuración interfaz Cliente MPLS capa 2</a></li>
+        <li><a href="#4-configuración-protocolo-igp-en-mpls-capa-2">4. Configuración protocolo IGP en MPLS capa 2</a></li>
+        <li><a href="#5-configuración-mpls-capa-2-total">5. Configuración MPLS capa 2 total</a></li>
+        <li><a href="#verificación">Verificación</a>
           <ul>
-            <li><a href="#pe1">PE1</a></li>
-            <li><a href="#p2">P2</a></li>
-            <li><a href="#p3">P3</a></li>
-            <li><a href="#pe4">PE4</a></li>
+            <li><a href="#backbone-y-pseudowires">Backbone y pseudowires</a></li>
+            <li><a href="#routing-de-clientes">Routing de clientes</a></li>
           </ul>
         </li>
-        <li><a href="#2-configuración-mpls-capa-2">2. Configuración MPLS capa 2</a>
-          <ul>
-            <li><a href="#pe1-1">PE1</a></li>
-            <li><a href="#pe4-1">PE4</a></li>
-            <li><a href="#ce6">CE6</a></li>
-          </ul>
-        </li>
-        <li><a href="#3-configuración-interfaz-cliente-mpls-capa-2">3. Configuración interfaz Cliente MPLS capa 2</a>
-          <ul>
-            <li><a href="#ce6-1">CE6</a></li>
-            <li><a href="#ce8">CE8</a></li>
-          </ul>
-        </li>
-        <li><a href="#4-configuración-protocolo-igp-en-mpls-capa-2">4. Configuración protocolo IGP en MPLS capa 2</a>
-          <ul>
-            <li><a href="#ce6-2">CE6</a></li>
-            <li><a href="#ce8-1">CE8</a></li>
-          </ul>
-        </li>
-        <li><a href="#5-configuración-mpls-capa-2-total">5. Configuración MPLS capa 2 total</a>
-          <ul>
-            <li><a href="#pe1-2">PE1</a></li>
-            <li><a href="#pe4-2">PE4</a></li>
-            <li><a href="#ce5">CE5</a></li>
-            <li><a href="#ce7">CE7</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#verificación">Verificación</a>
-      <ul>
-        <li><a href="#backbone-y-pseudowires">Backbone y pseudowires</a></li>
-        <li><a href="#routing-de-clientes">Routing de clientes</a></li>
       </ul>
     </li>
     <li><a href="#conclusión">Conclusión</a></li>
@@ -326,13 +296,7 @@
   </a>
 </h2>
 <p>Habilitamos el MPLS</p>
-<h3 id="pe1">
-  PE1
-  <a class="heading-link" href="#pe1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
@@ -341,13 +305,7 @@
 </span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="p2">
-  P2
-  <a class="heading-link" href="#p2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>P2</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
@@ -356,13 +314,7 @@
 </span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="p3">
-  P3
-  <a class="heading-link" href="#p3">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>P3</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
@@ -371,13 +323,7 @@
 </span></span><span style="display:flex;"><span>router ospf <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>mpls ldp autoconfig
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="pe4">
-  PE4
-  <a class="heading-link" href="#pe4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>ip cef
@@ -397,15 +343,12 @@
 <p>Para realizar la configuración de MPLS capa 2, debemos configurar los routers bordes del backbone, es decir, los PE.</p>
 <p>En este caso, los routers a configurar son: <code>PE1</code> y el <code>PE4</code>.</p>
 <img alt="Captura de Configuración de MPLS VPN de Capa 2: 2. Configuración MPLS capa 2" width="1034" height="237" loading="lazy" decoding="async" src="/images/Pasted image 20251123193157.png" style="width:100%; height:auto; display:block; margin:auto;">
-<p>Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B</p>
-<p>el comando <code>no ip address xconnect 4.4.4.4 222 encapsulation mpls no shutdown</code>, <em>4.4.4.4</em> es la ip de la loopback, y su router-id. En cuanto al <em>222</em>, es un valor de identificador, el valor debe ser el mismo para el mismo cliente en diferentes sucursales.</p>
-<h3 id="pe1-1">
-  PE1
-  <a class="heading-link" href="#pe1-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p>Se configura las interfaces que están conectadas al cliente, en este caso configuraremos al cliente-B, con los comandos:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>no ip address
+</span></span><span style="display:flex;"><span>xconnect 4.4.4.4 <span style="color:#a5d6ff">222</span> encapsulation mpls
+</span></span><span style="display:flex;"><span>no shutdown
+</span></span></code></pre></div><p><em>4.4.4.4</em> es la ip de la loopback, y su router-id. En cuanto al <em>222</em>, es un valor de identificador, el valor debe ser el mismo para el mismo cliente en diferentes sucursales.</p>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/2
@@ -414,13 +357,7 @@
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>end
 </span></span></code></pre></div><p>Ahora realizamos el mismo paso para <code>PE4</code> con la interfaces del cliente-B</p>
-<h3 id="pe4-1">
-  PE4
-  <a class="heading-link" href="#pe4-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/2
@@ -429,16 +366,10 @@
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>end
 </span></span></code></pre></div><p>El pseudowire ofrece transporte Ethernet. Después de asignar direcciones a los CE, se puede validar conectividad con ping entre sus IP y comprobar el servicio con <code>show mpls l2transport vc</code> en los PE.</p>
-<h3 id="ce6">
-  CE6
-  <a class="heading-link" href="#ce6">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show cdp neighbors
-</span></span></code></pre></div><p>El resultado muestra que <code>CE6</code> puede ver a <code>CE8</code>
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
+</span></span></code></pre></div><p>El resultado muestra que <code>CE6</code> puede ver a <code>CE8</code></p>
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="620" height="151" loading="lazy" decoding="async" src="/images/Pasted image 20251123194227.png" style="width:100%; height:auto; display:block; margin:auto;">
 <h2 id="3-configuración-interfaz-cliente-mpls-capa-2">
   3. Configuración interfaz Cliente MPLS capa 2
   <a class="heading-link" href="#3-configuraci%c3%b3n-interfaz-cliente-mpls-capa-2">
@@ -446,28 +377,16 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>Ahora configuraremos las interfaces de los clientes
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
-<h3 id="ce6-1">
-  CE6
-  <a class="heading-link" href="#ce6-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p>Ahora configuraremos las interfaces de los clientes</p>
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 3. Configuración interfaz Cliente MPLS capa 2" width="1692" height="318" loading="lazy" decoding="async" src="/images/Pasted image 20251123194401.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/2
 </span></span><span style="display:flex;"><span>ip add 172.16.68.6 255.255.255.0
 </span></span><span style="display:flex;"><span>no shut
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="ce8">
-  CE8
-  <a class="heading-link" href="#ce8">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>CE8</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/2
@@ -481,15 +400,9 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>Ahora configuraremos el protocolo de enrutamiento, en este caso es RIPv2
-<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png" style="width:100%; height:auto; display:block; margin:auto;"></p>
-<h3 id="ce6-2">
-  CE6
-  <a class="heading-link" href="#ce6-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p>Ahora configuraremos el protocolo de enrutamiento, en este caso es RIPv2</p>
+<img alt="Captura de Configuración de MPLS VPN de Capa 2: 4. Configuración protocolo IGP en MPLS capa 2" width="402" height="300" loading="lazy" decoding="async" src="/images/Pasted image 20251123194601.png" style="width:100%; height:auto; display:block; margin:auto;">
+<p><strong>CE6</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router rip
@@ -498,13 +411,7 @@
 </span></span><span style="display:flex;"><span>network 172.16.0.0
 </span></span><span style="display:flex;"><span>ex
 </span></span></code></pre></div><img alt="Captura de Configuración de MPLS VPN de Capa 2: CE6" width="512" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251123194652.png" style="width:100%; height:auto; display:block; margin:auto;">
-<h3 id="ce8-1">
-  CE8
-  <a class="heading-link" href="#ce8-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>CE8</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>router rip
@@ -521,13 +428,7 @@
   </a>
 </h2>
 <p>Habilitamos el mpls capa 2 en las interfaces del cliente, pero en los router PE</p>
-<h3 id="pe1-2">
-  PE1
-  <a class="heading-link" href="#pe1-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>PE1</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/1
@@ -535,13 +436,7 @@
 </span></span><span style="display:flex;"><span>xconnect 4.4.4.4 <span style="color:#a5d6ff">888</span> encapsulation mpls
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>end
-</span></span></code></pre></div><h3 id="pe4-2">
-  PE4
-  <a class="heading-link" href="#pe4-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>PE4</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/1
@@ -550,13 +445,7 @@
 </span></span><span style="display:flex;"><span>no shutdown
 </span></span><span style="display:flex;"><span>end
 </span></span></code></pre></div><p>Configuramos las interfaces de los clientes, declarando la ruta VPN por el protocolo IGP, en este caso EIGRP</p>
-<h3 id="ce5">
-  CE5
-  <a class="heading-link" href="#ce5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+<p><strong>CE5</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/1
@@ -568,13 +457,7 @@
 </span></span><span style="display:flex;"><span>network 192.168.50.1 0.0.0.0
 </span></span><span style="display:flex;"><span>network 192.168.57.0 0.0.0.255
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h3 id="ce7">
-  CE7
-  <a class="heading-link" href="#ce7">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h3>
+</span></span></code></pre></div><p><strong>CE7</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>en
 </span></span><span style="display:flex;"><span>conf t
 </span></span><span style="display:flex;"><span>int e0/1
@@ -586,33 +469,33 @@
 </span></span><span style="display:flex;"><span>network 192.168.70.1 0.0.0.0
 </span></span><span style="display:flex;"><span>network 192.168.57.0 0.0.0.255
 </span></span><span style="display:flex;"><span>ex
-</span></span></code></pre></div><h1 id="verificación">
+</span></span></code></pre></div><h2 id="verificación">
   Verificación
   <a class="heading-link" href="#verificaci%c3%b3n">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h1>
-<h2 id="backbone-y-pseudowires">
+</h2>
+<h3 id="backbone-y-pseudowires">
   Backbone y pseudowires
   <a class="heading-link" href="#backbone-y-pseudowires">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip ospf neighbor
 </span></span><span style="display:flex;"><span>show mpls ldp neighbor
 </span></span><span style="display:flex;"><span>show mpls forwarding-table
 </span></span><span style="display:flex;"><span>show mpls l2transport vc
 </span></span><span style="display:flex;"><span>show mpls l2transport vc detail
 </span></span></code></pre></div><p>Los VC 222 y 888 deben estar <code>UP</code> en ambos PE. La loopback del PE remoto debe ser alcanzable y tener transporte MPLS.</p>
-<h2 id="routing-de-clientes">
+<h3 id="routing-de-clientes">
   Routing de clientes
   <a class="heading-link" href="#routing-de-clientes">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
-</h2>
+</h3>
 <p>En CE6 y CE8:</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>show ip protocols
 </span></span><span style="display:flex;"><span>show ip route rip
@@ -657,47 +540,17 @@
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-mpls-y-ldp-en-el-backbone">1. MPLS y LDP en el backbone</a>
+        <li><a href="#1-mpls-y-ldp-en-el-backbone">1. MPLS y LDP en el backbone</a></li>
+        <li><a href="#2-configuración-mpls-capa-2">2. Configuración MPLS capa 2</a></li>
+        <li><a href="#3-configuración-interfaz-cliente-mpls-capa-2">3. Configuración interfaz Cliente MPLS capa 2</a></li>
+        <li><a href="#4-configuración-protocolo-igp-en-mpls-capa-2">4. Configuración protocolo IGP en MPLS capa 2</a></li>
+        <li><a href="#5-configuración-mpls-capa-2-total">5. Configuración MPLS capa 2 total</a></li>
+        <li><a href="#verificación">Verificación</a>
           <ul>
-            <li><a href="#pe1">PE1</a></li>
-            <li><a href="#p2">P2</a></li>
-            <li><a href="#p3">P3</a></li>
-            <li><a href="#pe4">PE4</a></li>
+            <li><a href="#backbone-y-pseudowires">Backbone y pseudowires</a></li>
+            <li><a href="#routing-de-clientes">Routing de clientes</a></li>
           </ul>
         </li>
-        <li><a href="#2-configuración-mpls-capa-2">2. Configuración MPLS capa 2</a>
-          <ul>
-            <li><a href="#pe1-1">PE1</a></li>
-            <li><a href="#pe4-1">PE4</a></li>
-            <li><a href="#ce6">CE6</a></li>
-          </ul>
-        </li>
-        <li><a href="#3-configuración-interfaz-cliente-mpls-capa-2">3. Configuración interfaz Cliente MPLS capa 2</a>
-          <ul>
-            <li><a href="#ce6-1">CE6</a></li>
-            <li><a href="#ce8">CE8</a></li>
-          </ul>
-        </li>
-        <li><a href="#4-configuración-protocolo-igp-en-mpls-capa-2">4. Configuración protocolo IGP en MPLS capa 2</a>
-          <ul>
-            <li><a href="#ce6-2">CE6</a></li>
-            <li><a href="#ce8-1">CE8</a></li>
-          </ul>
-        </li>
-        <li><a href="#5-configuración-mpls-capa-2-total">5. Configuración MPLS capa 2 total</a>
-          <ul>
-            <li><a href="#pe1-2">PE1</a></li>
-            <li><a href="#pe4-2">PE4</a></li>
-            <li><a href="#ce5">CE5</a></li>
-            <li><a href="#ce7">CE7</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#verificación">Verificación</a>
-      <ul>
-        <li><a href="#backbone-y-pseudowires">Backbone y pseudowires</a></li>
-        <li><a href="#routing-de-clientes">Routing de clientes</a></li>
       </ul>
     </li>
     <li><a href="#conclusión">Conclusión</a></li>

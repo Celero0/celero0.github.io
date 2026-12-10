@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #Troubleshooting #EIGRP #OSPF #BGP #Redistribución
 
@@ -52,6 +51,7 @@ Primeramente Verificaremos IPs, interfaces encendidas, y además veremos que est
 ### Interfaz apagada
 
 R1 tiene la interfaz e0/0 y e0/1 apagada
+
 ```bash
 en
 conf t
@@ -69,10 +69,11 @@ ex
 
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: Interfaz mal notificada" width="785" height="523" loading="lazy" decoding="async" src="/images/Pasted image 20251027153617.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-No usaremos e0/1, se utiliza s1/0.
-No usaremos e0/2, se utiliza s1/1.
+- No usaremos e0/1, se utiliza s1/0.
+- No usaremos e0/2, se utiliza s1/1.
 
 ### R5 interfaz mal
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="341" height="54" loading="lazy" decoding="async" src="/images/Pasted image 20251027154302.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ```bash
@@ -88,7 +89,9 @@ ip add 192.168.45.5 255.255.255.0
 no shut
 ex
 ```
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R5 interfaz mal" width="891" height="23" loading="lazy" decoding="async" src="/images/Pasted image 20251027155037.png" style="width:100%; height:auto; display:block; margin:auto;">
+
 ```bash
 conf t
 int e0/2
@@ -102,7 +105,9 @@ ex
 ```
 
 ### R6 interfaz mal
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R6 interfaz mal" width="440" height="57" loading="lazy" decoding="async" src="/images/Pasted image 20251027154603.png" style="width:100%; height:auto; display:block; margin:auto;">
+
 ```bash
 en
 conf t
@@ -119,6 +124,7 @@ ex
 ## 2. EIGRP named en la sede principal
 
 Vamos a empezar solucionando EIGRP named de esta parte de la red
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="858" height="684" loading="lazy" decoding="async" src="/images/Pasted image 20251027155341.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 haremos primeramente un show run para buscar error
@@ -132,7 +138,8 @@ Encontramos 2 errores en  R1:
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 2. EIGRP named en la sede principal" width="560" height="348" loading="lazy" decoding="async" src="/images/Pasted image 20251027155417.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 SOLUCIÓN: Están mal declaradas las interfaces pasivas, se declaran todas.
-### R1
+
+**R1**
 
 ```bash
 conf t
@@ -151,7 +158,7 @@ ex
 
 SOLUCIÓN: Las redes están mal declaradas.
 
-### R1
+**R1**
 
 ```bash
 conf t
@@ -169,8 +176,10 @@ En R3 encontramos dos errores:
 1- Pasivas no declaradas.
 
 2- Red 192.168.13.0/24 mal declarada
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: R1" width="546" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20251027184825.png" style="width:100%; height:auto; display:block; margin:auto;">
-### R3
+
+**R3**
 
 ```bash
 conf t
@@ -200,7 +209,7 @@ En R1 encontramos un error:
 
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 3. iBGP en el AS 100" width="461" height="184" loading="lazy" decoding="async" src="/images/Pasted image 20251027191358.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-### R1
+**R1**
 
 ```bash
 conf t
@@ -214,7 +223,7 @@ En R3 encontramos un error:
 
 1- La red 192.168.23.2  tiene cambiado el AS, tiene 200 y es 100
 
-### R3
+**R3**
 
 ```bash
 conf t
@@ -224,11 +233,11 @@ neighbor 192.168.23.2 remote-as 100
 ex
 ```
 
-### Router ISP
+**Router ISP**
 
 En el ISP se definen las sesiones eBGP hacia ambos sistemas autónomos de clientes.
 
-### ISP
+**ISP**
 
 ```bash
 en
@@ -245,14 +254,16 @@ ex
 Hacer: show run | sec rou
 
 Ver que router ISP tiene la ruta por defecto
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="398" height="146" loading="lazy" decoding="async" src="/images/Pasted image 20251027193603.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Pero R2 no tiene ruta
+
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 4. Ruta por defecto en el borde" width="559" height="358" loading="lazy" decoding="async" src="/images/Pasted image 20251027193628.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto agregaremos la ruta en R2
 
-### R2
+**R2**
 
 ```bash
 en
@@ -266,7 +277,8 @@ Volvemos a realizar el Paso 2 en la otra red
 
 En R5 la red 192.168.45.0/24 están mal declarada, el área que está puesta es 1, y debería ser 0.
 
-### R5
+**R5**
+
 ```bash
 en
 conf t
@@ -277,7 +289,8 @@ network 192.168.45.5 0.0.0.0 area 0
 
 en R6 no están declaradas las interfaces pasivas
 
-### R6
+**R6**
+
 ```bash
 en
 conf t
@@ -293,7 +306,8 @@ en R4 no está declarada la ruta de eBGP
 
 <img alt="Captura de Troubleshooting de Routing: EIGRP, OSPF y BGP: 6. BGP en la sede remota" width="424" height="165" loading="lazy" decoding="async" src="/images/Pasted image 20251027205052.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-### R4
+**R4**
+
 ```bash
 en
 conf t
@@ -304,7 +318,8 @@ ex
 
 En R5 no tiene nada configurado de bgp
 
-### R5
+**R5**
+
 ```bash
 en
 conf t
@@ -317,7 +332,8 @@ ex
 
 ## 7. Resúmenes de EIGRP
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -345,7 +361,8 @@ Para esto tenemos que poner el área más aislado como stub
 
 En el Router Borde de áreas debemos utilzar los siguientes comandos
 
-### R5
+**R5**
+
 ```bash
 en
 conf t
@@ -356,7 +373,8 @@ ex
 
 y en el Router Aislado el siguient comando
 
-### R6
+**R6**
+
 ```bash
 en
 conf t
@@ -369,7 +387,8 @@ ex
 
 Las loopbacks deben existir en la tabla local antes de anunciarlas. En R1 y R3 se anuncian los prefijos de prueba; R2 reescribe el next-hop de las rutas externas hacia sus vecinos iBGP.
 
-### R1
+**R1**
+
 ```bash
 router bgp 100
 network 11.11.11.1 mask 255.255.255.255
@@ -378,7 +397,8 @@ neighbor 192.168.12.2 remote-as 100
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 router bgp 100
 network 33.33.33.3 mask 255.255.255.255
@@ -387,7 +407,8 @@ neighbor 192.168.13.1 remote-as 100
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 router bgp 100
 neighbor 192.168.12.1 remote-as 100
@@ -398,7 +419,8 @@ neighbor 192.168.23.3 next-hop-self
 ex
 ```
 
-### R4
+**R4**
+
 ```bash
 router bgp 300
 neighbor 192.168.45.5 remote-as 300
@@ -406,7 +428,8 @@ neighbor 192.168.45.5 next-hop-self
 ex
 ```
 
-### R6
+**R6**
+
 ```bash
 router bgp 300
 bgp router-id 6.6.6.6
@@ -417,7 +440,8 @@ ex
 
 La sede OSPF utiliza R5 como reflector para no depender de un camino iBGP R4–R6 a través de un área totalmente stub.
 
-### R5
+**R5**
+
 ```bash
 router bgp 300
 neighbor 192.168.45.4 route-reflector-client
@@ -429,7 +453,8 @@ ex
 
 R5 puede suprimir el anuncio interárea de una ruta específica con `area range not-advertise`, sin distribute-list, prefix-list ni route-map.
 
-### R5
+**R5**
+
 ```bash
 router ospf 1
 area 1 range 192.168.66.6 255.255.255.255 not-advertise
@@ -440,7 +465,8 @@ ex
 
 Los routers de borde exportan únicamente prefijos propios. No se redistribuye BGP de vuelta al IGP de forma indiscriminada: las sedes utilizan una ruta por defecto para salir.
 
-### R2
+**R2**
+
 ```bash
 ip prefix-list SEDE-EIGRP permit 11.11.0.0/19
 ip prefix-list SEDE-EIGRP permit 33.33.32.0/22
@@ -463,7 +489,8 @@ exit-address-family
 exit
 ```
 
-### R4
+**R4**
+
 ```bash
 ip prefix-list SEDE-OSPF permit 192.168.45.0/24
 ip prefix-list SEDE-OSPF permit 192.168.56.0/24
@@ -482,9 +509,9 @@ ex
 
 `variance 2` solo incorpora alternativas que cumplan la condición de factibilidad de EIGRP. Comprueba la distancia reportada antes de esperar balanceo por caminos de distinta métrica.
 
-# Verificación
+## Verificación
 
-## Interfaces y planos de control
+### Interfaces y planos de control
 
 ```bash
 show ip interface brief
@@ -496,7 +523,7 @@ show ip route
 show route-map
 ```
 
-## Objetivos de los tickets
+### Objetivos de los tickets
 
 - Las interfaces de tránsito están activas y usan las direcciones de la topología.
 - R1/R2/R3 forman vecindad EIGRP y sesiones iBGP.

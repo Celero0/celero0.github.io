@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #CCNP #EtherChannel #RapidPVST #OSPF #EIGRP #BGP #IPv6
 
@@ -37,30 +36,33 @@ Los enlaces externos y la loopback de BR parten direccionados según la topolog�
 
 # Requerimientos
 
-### A. Configuración de Switching Básico: 
-- Implementar microsegmentación de dominio de broadcast, según ID propuesto y nombre de referencia. 
-- Permitir el paso de VLANs creadas por interfaces correspondientes. 
+**A. Configuración de Switching Básico**
+
+- Implementar microsegmentación de dominio de broadcast, según ID propuesto y nombre de referencia.
+- Permitir el paso de VLANs creadas por interfaces correspondientes.
 - Desactivar DTP en todas las interfaces de los SW.
 - Asignar las interfaces correspondientes a las VLANs de datos.
-- Implementar algún tipo de seguridad que permita desactivar la puerta del SW en caso que exceda la cantidad máxima de MAC por defecto que tiene los SW. 
-- Implementar solución de agregado de enlace L2, en base a protocolos propuestos. Toda conexión que comience en MLS deberá negociar de forma automática. Solo debe pasar las VLAN de datos respectivas. 
+- Implementar algún tipo de seguridad que permita desactivar la puerta del SW en caso que exceda la cantidad máxima de MAC por defecto que tiene los SW.
+- Implementar solución de agregado de enlace L2, en base a protocolos propuestos. Toda conexión que comience en MLS deberá negociar de forma automática. Solo debe pasar las VLAN de datos respectivas.
 
-### B. Configuración de Switching Intermedio: 
-- Implementar RPVST+ en todos los SW. 
-- Por políticas de la empresa la VLAN10 y VLAN20, deben ser root a través de ALS1 y root secondary a través de ALS2. 
-- Por políticas de la empresa la VLAN30 y VLAN40, deben ser root a través de ALS2 y root secondary a través de ALS1. 
+**B. Configuración de Switching Intermedio**
+
+- Implementar RPVST+ en todos los SW.
+- Por políticas de la empresa la VLAN10 y VLAN20, deben ser root a través de ALS1 y root secondary a través de ALS2.
+- Por políticas de la empresa la VLAN30 y VLAN40, deben ser root a través de ALS2 y root secondary a través de ALS1.
 - Limitar a 2 mensajes DHCP por segundo en los puertos de acceso; al superar el límite, el puerto debe pasar a err-disable.
-- Reducir a la mitad los temporizadores de protocolo RPVST+. 
-- Implementar mecanismos de estabilización de STP en interfaces de equipos finales, según corresponda. 
+- Reducir a la mitad los temporizadores de protocolo RPVST+.
+- Implementar mecanismos de estabilización de STP en interfaces de equipos finales, según corresponda.
 
-### C. Configuración de Enrutamiento: 
-- Implementar protocolos de enrutamiento propuestos en IPv4/IPv6, configurando interfaces pasivas según corresponda. 
-- Utilizar a router RA para asignar IPv4 por DHCP a los equipos finales. Se ha solicitado excluir las primeras 5 direcciones IP. 
-- Implementar solución de MP-BGP para garantizar que sucursal principal alcance a red remota de equipo BR en IPv4/IPv6. Las loopbacks deben participar como prefijos para BGP. 
-- En router BR, manipular atributo MED, donde la loopback tenga una métrica 50 para IPv4 y de 100 para IPv6. Realizar manipulación mediante mapas de rutas. 
-- En router ISP, deberá manipular atributo AS-PATH donde hacia BR tenga dos saltos adicionales en el atributo solicitado para IPv6. 
-- La redistribución entre protocolo estado de enlace y vector distancia a nivel IPv4 será mediante mapas de rutas. Para el caso de IPv6 será de manera directa. 
-- La redistribución entre protocolos de enrutamiento IGP y EGP a nivel de IPv4/IPv6 será de manera directa. 
+**C. Configuración de Enrutamiento**
+
+- Implementar protocolos de enrutamiento propuestos en IPv4/IPv6, configurando interfaces pasivas según corresponda.
+- Utilizar a router RA para asignar IPv4 por DHCP a los equipos finales. Se ha solicitado excluir las primeras 5 direcciones IP.
+- Implementar solución de MP-BGP para garantizar que sucursal principal alcance a red remota de equipo BR en IPv4/IPv6. Las loopbacks deben participar como prefijos para BGP.
+- En router BR, manipular atributo MED, donde la loopback tenga una métrica 50 para IPv4 y de 100 para IPv6. Realizar manipulación mediante mapas de rutas.
+- En router ISP, deberá manipular atributo AS-PATH donde hacia BR tenga dos saltos adicionales en el atributo solicitado para IPv6.
+- La redistribución entre protocolo estado de enlace y vector distancia a nivel IPv4 será mediante mapas de rutas. Para el caso de IPv6 será de manera directa.
+- La redistribución entre protocolos de enrutamiento IGP y EGP a nivel de IPv4/IPv6 será de manera directa.
 - Comprobar conectividad completa en la topología.
 
 # Desarrollo
@@ -68,7 +70,9 @@ Los enlaces externos y la loopback de BR parten direccionados según la topolog�
 ## 1. Configuración de VLANs
 
 <img alt="Captura de Caso de Estudio 2: Routing y Switching Corporativo: 1. Configuración de VLANs" width="289" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20250526193215.png" style="width:100%; height:auto; display:block; margin:auto;">
-### ALS1
+
+**ALS1**
+
 ```bash
 en
 conf t
@@ -86,7 +90,8 @@ duplex half
 ex
 ```
 
-### ALS2
+**ALS2**
+
 ```bash
 en
 conf t
@@ -104,7 +109,8 @@ duplex half
 ex
 ```
 
-### MLS
+**MLS**
+
 ```bash
 en
 conf t
@@ -121,7 +127,7 @@ ex
 
 ## 2. Configuración etherchannel
 
-### ALS1
+**ALS1**
 
 ```bash
 int ran e1/0-1
@@ -132,7 +138,7 @@ channel-group 6 mode on
 ex
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 int ran e1/2-3
@@ -143,7 +149,7 @@ channel-group 6 mode on
 ex
 ```
 
-### MLS
+**MLS**
 
 ```bash
 int ran e1/2-3
@@ -156,7 +162,7 @@ ex
 
 ## 3. Configuración de troncales
 
-### ALS1
+**ALS1**
 
 ```bash
 int ran e1/0-1, e0/0-1
@@ -168,7 +174,7 @@ no shut
 ex
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 int ran e1/2-3, e0/0-1
@@ -180,7 +186,7 @@ no shut
 ex
 ```
 
-### MLS
+**MLS**
 
 ```bash
 int ran e1/2-3, e1/0-1
@@ -194,7 +200,7 @@ ex
 
 ## 4. Configuración de enlace acceso y seguridad
 
-### ALS1
+**ALS1**
 
 ```bash
 int e0/2
@@ -221,7 +227,7 @@ no shut
 ex
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 int e0/2
@@ -250,7 +256,7 @@ ex
 
 ## 5. Configuración RPVST+ y temporizadores
 
-### ALS1
+**ALS1**
 
 ```bash
 spanning-tree mode rapid-pvst
@@ -269,7 +275,7 @@ spanning-tree vlan 40 forward-time 8
 spanning-tree vlan 40 max-age 10
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 spanning-tree mode rapid-pvst
@@ -288,7 +294,7 @@ spanning-tree vlan 40 forward-time 8
 spanning-tree vlan 40 max-age 10
 ```
 
-### MLS
+**MLS**
 
 ```bash
 spanning-tree mode rapid-pvst
@@ -309,14 +315,14 @@ spanning-tree vlan 40 max-age 10
 
 ## 6. Configuración Root STP
 
-### ALS1
+**ALS1**
 
 ```bash
 spanning-tree vlan 10,20 root primary
 spanning-tree vlan 30,40 root secondary
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 spanning-tree vlan 10,20 root secondary
@@ -326,7 +332,8 @@ spanning-tree vlan 30,40 root primary
 ## 7. Filtrado de dhcp en Switch
 
 DHCP Snooping valida las respuestas del servidor y limita a 2 mensajes DHCP por segundo en los puertos de acceso. Los enlaces hacia el servidor se marcan como confiables.
-### ALS1
+
+**ALS1**
 
 ```bash
 ip dhcp snooping
@@ -339,7 +346,7 @@ ip dhcp snooping trust
 ex
 ```
 
-### ALS2
+**ALS2**
 
 ```bash
 ip dhcp snooping
@@ -354,7 +361,7 @@ ex
 
 ## 8. Realizar Ruteo con Switch Capa 3
 
-### MLS
+**MLS**
 
 ```bash
 ip routing
@@ -363,7 +370,7 @@ ipv6 unicast-routing
 
 ## 9. Configuración IP layer 3
 
-### MLS
+**MLS**
 
 ```bash
 int e0/2
@@ -375,7 +382,7 @@ no shut
 
 ## 10. Direccionamiento de RA y RB
 
-### RA
+**RA**
 
 ```bash
 en
@@ -396,7 +403,7 @@ no shut
 ex
 ```
 
-### RB
+**RB**
 
 ```bash
 en
@@ -411,7 +418,7 @@ ex
 
 ## 11. Configuración DHCP
 
-### RA
+**RA**
 
 ```bash
 ip dhcp excluded-address 172.16.10.1 172.16.10.5
@@ -438,7 +445,7 @@ ex
 
 ## 12. Configuración OSPF y SVI
 
-### MLS
+**MLS**
 
 ```bash
 router ospf 1
@@ -490,7 +497,8 @@ ex
 ```
 
 ## 13. IP HELPER EN LAYER 3
-### MLS
+
+**MLS**
 
 ```bash
 int vlan 10
@@ -507,7 +515,7 @@ ip helper-address 192.168.13.2
 ex
 ```
 
-### RA
+**RA**
 
 ```bash
 router ospf 1
@@ -524,7 +532,7 @@ ex
 
 ## 14. Configuración EIGRP
 
-### RA
+**RA**
 
 ```bash
 router eigrp 123
@@ -539,7 +547,7 @@ ipv6 eigrp 123
 ex
 ```
 
-### RB
+**RB**
 
 ```bash
 router eigrp 123
@@ -558,7 +566,8 @@ ex
 
 Implementar solución de MP-BGP para garantizar que sucursal principal alcance a red remota de equipo BR en IPv4/IPv6. Las loopbacks deben participar como prefijos para BGP.
 
-### BR
+**BR**
+
 ```bash
 ipv6 unicast-routing
 router bgp 65500
@@ -574,7 +583,8 @@ router bgp 65500
  exit-address-family
 ```
 
-### ISP
+**ISP**
+
 ```bash
 ipv6 unicast-routing
 router bgp 100
@@ -588,7 +598,8 @@ router bgp 100
  exit-address-family
 ```
 
-### RB
+**RB**
+
 ```bash
 ipv6 unicast-routing
 router bgp 200
@@ -603,8 +614,11 @@ exit-address-family
 ```
 
 ## 16. Routemap MED
+
 En router BR, manipular atributo MED, donde la loopback tenga una métrica 50 para IPv4 y de 100 para IPv6. Realizar manipulación mediante mapas de rutas.
-### BR
+
+**BR**
+
 ```bash
 ip prefix-list LOOPBACK-IPv4 permit 8.8.8.8/32
 route-map SET-MED-IPv4 permit 10
@@ -630,7 +644,7 @@ neighbor 3001:ACAD:ACAD:220::2 route-map SET-MED-IPv6 out
 exit
 ```
 
-### ISP
+**ISP**
 
 En router ISP, deberá manipular atributo AS-PATH donde hacia BR tenga dos saltos adicionales en el atributo solicitado para IPv6.
 
@@ -650,7 +664,8 @@ exit
 
 El MLS conecta con el servidor DHCP de RA. Confía únicamente en ese enlace de entrada y mantiene Snooping activo en las VLAN de datos.
 
-### MLS
+**MLS**
+
 ```bash
 ip dhcp snooping
 ip dhcp snooping vlan 10,20,30,40
@@ -663,7 +678,8 @@ ex
 
 RA selecciona las redes del campus mediante prefix-list y utiliza route-maps en IPv4. En IPv6 se incluyen las redes conectadas del protocolo de origen.
 
-### RA — IPv4
+**RA — IPv4**
+
 ```bash
 ip prefix-list REDISTRIBUIR-OSPF permit 192.168.13.0/30
 ip prefix-list REDISTRIBUIR-OSPF permit 172.16.10.0/24
@@ -688,7 +704,8 @@ redistribute eigrp 123 subnets route-map EIGRP-TO-OSPF
 ex
 ```
 
-### RA — IPv6
+**RA — IPv6**
+
 ```bash
 ipv6 router ospf 1
 redistribute eigrp 123 include-connected
@@ -702,7 +719,8 @@ ex
 
 RB exporta el dominio EIGRP y distribuye las rutas externas a la sede. ISP activa también la sesión IPv6 hacia RB.
 
-### RB
+**RB**
+
 ```bash
 router bgp 200
 address-family ipv4
@@ -720,7 +738,8 @@ redistribute bgp 200 metric 10000 100 255 1 1500
 ex
 ```
 
-### ISP
+**ISP**
+
 ```bash
 router bgp 100
 neighbor 219.50.0.1 remote-as 200
@@ -734,9 +753,9 @@ exit-address-family
 exit
 ```
 
-# Verificación
+## Verificación
 
-## Switching y DHCP
+### Switching y DHCP
 
 ```bash
 show vlan brief
@@ -758,7 +777,7 @@ show ip dhcp binding
 show ip dhcp pool
 ```
 
-## Vecindades y redistribución
+### Vecindades y redistribución
 
 ```bash
 show ip ospf neighbor
@@ -770,7 +789,7 @@ show ipv6 route
 show route-map
 ```
 
-## BGP y conectividad
+### BGP y conectividad
 
 ```bash
 show ip bgp summary

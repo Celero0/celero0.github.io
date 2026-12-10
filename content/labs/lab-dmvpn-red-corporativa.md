@@ -11,7 +11,6 @@ authors = []
 externalLink = ""
 series = []
 +++
-
 ---
 - Tags: #DMVPN #mGRE #NHRP #IPSec #EIGRP #MPLS #Multilink
 
@@ -49,7 +48,7 @@ Los parámetros IKEv1 y autenticación MD5 de EIGRP se utilizan para practicar e
 - En sucursal ENCOR 2, habilitar servicio DHCP para entregar IP a equipos
 - En sucursal ENCOR 2, habiltiar solución de Port-Channel, deshabilitando protocolo DTP.
 - En sucursal ENCOR 2, habilitar mecanismos de seguridad de capa 2, y aplicando mecanismos de estabilización de STP, según sea necesario.
-- En sucursal ENCOR 2, debe habilitar EIGRP AS 10. No olvide autenticar sesiones. 
+- En sucursal ENCOR 2, debe habilitar EIGRP AS 10. No olvide autenticar sesiones.
 - Implementar solución de DMVPN entre Sucursal ENCOR 2 y Sucursales ENARSI 1 y ENARSI 2. Utilizar DMVPN de Fase 3. Luego aplicar mecanismo IPsec, con parámetros a elección.
 - Debe existir conectividad completa en toda la topología.
 
@@ -58,7 +57,9 @@ Los parámetros IKEv1 y autenticación MD5 de EIGRP se utilizan para practicar e
 ## 1. Multilink PPP
 
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: 1. Multilink PPP" width="380" height="213" loading="lazy" decoding="async" src="/images/Pasted image 20251124004803.png" style="width:100%; height:auto; display:block; margin:auto;">
-### R1
+
+**R1**
+
 ```bash
 en
 conf t
@@ -84,7 +85,8 @@ no shut
 ex
 ```
 
-### CE1
+**CE1**
+
 ```bash
 en
 conf t
@@ -110,13 +112,14 @@ no shut
 ex
 ```
 
- Para verificar que está todo correcto usamos el comando
-`show ppp all`, este comando nos debe mostrar las interfaces involucradas en el multilink, como también el multilink, junto a la ip del peer.
+Para verificar que está todo correcto usamos el comando `show ppp all`, este comando nos debe mostrar las interfaces involucradas en el multilink, como también el multilink, junto a la ip del peer.
+
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: CE1" width="581" height="107" loading="lazy" decoding="async" src="/images/Pasted image 20251124005423.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 2. Creación de servidor DHCP
 
-### CE1
+**CE1**
+
 ```bash
 ip dhcp excluded-address 172.16.10.1 172.16.10.10
 ip dhcp pool ENCOR-1
@@ -128,7 +131,8 @@ ex
 
 ## 3. Configuración de EIGRP
 
-### R1
+**R1**
+
 ```bash
 en
 conf t
@@ -139,7 +143,8 @@ passive-interface e0/3
 ex
 ```
 
-### CE1
+**CE1**
+
 ```bash
 en
 conf t
@@ -151,7 +156,8 @@ ex
 
 ## 4. Configuración IP-HELPER
 
-### R1
+**R1**
+
 ```bash
 int e0/3
 ip helper-address 172.16.11.2
@@ -160,7 +166,8 @@ ex
 
 ## 5. Configuración de enlaces Acceso y seguridad
 
-### SWB
+**SWB**
+
 ```bash
 en
 conf t
@@ -180,7 +187,8 @@ ex
 
 ## 6. Creación de enlaces Troncales
 
-### SWB
+**SWB**
+
 ```bash
 int ran e0/1-2
 sw tr encap dot1q
@@ -191,7 +199,8 @@ no shut
 ex
 ```
 
-### SWA
+**SWA**
+
 ```bash
 en
 conf t
@@ -216,14 +225,16 @@ ex
 
 ## 7. Configuración etherchannel
 
-### SWB
+**SWB**
+
 ```bash
 int ran e0/1-2
 channel-group 3 mode passive
 ex
 ```
 
-### SWA
+**SWA**
+
 ```bash
 int ran e0/1-2
 channel-group 3 mode active
@@ -232,7 +243,8 @@ ex
 
 ## 8. Configuración Router On Stick
 
-### CE2
+**CE2**
+
 ```bash
 en
 conf t
@@ -247,7 +259,8 @@ ex
 
 ## 9. Creación de servidor DHCP
 
-### CE2
+**CE2**
+
 ```bash
 ip dhcp excluded-address 172.16.22.1 172.16.22.10
 ip dhcp pool ENCOR-2
@@ -259,7 +272,8 @@ ex
 
 ## 10. Configuración de EIGRP
 
-### CE2
+**CE2**
+
 ```bash
 router eigrp 10
 network 172.16.22.0 0.0.0.255
@@ -272,7 +286,8 @@ ex
 
 Las loopbacks identifican los routers del proveedor y se anuncian en OSPF para asegurar conectividad LDP extremo a extremo.
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -282,7 +297,8 @@ no shut
 ex
 ```
 
-### P2
+**P2**
+
 ```bash
 en
 conf t
@@ -292,7 +308,8 @@ no shut
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 en
 conf t
@@ -304,7 +321,8 @@ ex
 
 ## 12. Configuración OSPF
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -316,7 +334,8 @@ network 10.10.12.0 0.0.0.255 area 0
 ex
 ```
 
-### P2
+**P2**
+
 ```bash
 en
 conf t
@@ -329,7 +348,8 @@ network 10.10.22.0 0.0.0.255 area 0
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 en
 conf t
@@ -345,7 +365,8 @@ ex
 
 Habilitamos el MPLS, y *Configuramos el label*
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -358,7 +379,8 @@ mpls ldp autoconfig
 ex
 ```
 
-### P2
+**P2**
+
 ```bash
 en
 conf t
@@ -371,7 +393,8 @@ mpls ldp autoconfig
 ex
 ```
 
-### PE2
+**PE2**
+
 ```bash
 en
 conf t
@@ -386,7 +409,8 @@ ex
 
 ## 14. Configuración MPLS capa 2
 
-### PE1
+**PE1**
+
 ```bash
 en
 conf t
@@ -395,7 +419,8 @@ xconnect 3.3.3.3 222 encapsulation mpls
 end
 ```
 
-### PE2
+**PE2**
+
 ```bash
 en
 conf t
@@ -406,7 +431,8 @@ end
 
 ## 15. Direccionamiento de los CE del pseudowire
 
-### CE1
+**CE1**
+
 ```bash
 en
 conf t
@@ -416,7 +442,8 @@ no shut
 ex
 ```
 
-### CE2
+**CE2**
+
 ```bash
 en
 conf t
@@ -430,24 +457,29 @@ ex
 
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: 16. Configuración de rutas estaticas" width="695" height="756" loading="lazy" decoding="async" src="/images/Pasted image 20251124030853.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-### CE2
+**CE2**
+
 ```bash
 ip route 218.50.0.0 255.255.255.252 209.50.0.2
 ip route 219.50.0.0 255.255.255.252 209.50.0.2
 ```
 
-### R2
+**R2**
+
 ```bash
 ip route 219.50.0.0 255.255.255.252 218.50.0.2
 ip route 209.50.0.0 255.255.255.252 218.50.0.2
 ```
-### R3
+
+**R3**
+
 ```bash
 ip route 218.50.0.0 255.255.255.252 219.50.0.1
 ip route 209.50.0.0 255.255.255.252 219.50.0.1
 ```
 
-### ISP
+**ISP**
+
 ```bash
 ip route 0.0.0.0 0.0.0.0 218.50.0.1
 ip route 0.0.0.0 0.0.0.0 219.50.0.2
@@ -458,8 +490,10 @@ ip route 0.0.0.0 0.0.0.0 209.50.0.1
 
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: 17. Creación de tunel mGRE" width="720" height="810" loading="lazy" decoding="async" src="/images/Pasted image 20251124031958.png" style="width:100%; height:auto; display:block; margin:auto;">
 
- La IP del tunnel aparece arriba en rojo: 172.16.100.0/29
-### CE2
+La IP del tunnel aparece arriba en rojo: 172.16.100.0/29
+
+**CE2**
+
 ```bash
 en
 conf t
@@ -473,7 +507,8 @@ no shutdown
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -487,7 +522,8 @@ no shutdown
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 en
 conf t
@@ -503,7 +539,8 @@ ex
 
 ## 18. Implementar protocolo NHRP
 
-### CE2
+**CE2**
+
 ```bash
 int tunnel 0
 ip nhrp network-id 4
@@ -512,7 +549,8 @@ ip nhrp holdtime 60
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 int tunnel 0
 ip nhrp network-id 4
@@ -521,7 +559,8 @@ ip nhrp holdtime 60
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 int tunnel 0
 ip nhrp network-id 4
@@ -534,7 +573,8 @@ ex
 
 el Hub será el router `CE2`, para eso tenemos que poner el siguiente comando
 
-### CE2
+**CE2**
+
 ```bash
 int tunnel 0
 ip nhrp map multicast dynamic
@@ -543,12 +583,14 @@ ex
 
 ## 20. Configuración de SPOKE en NHRP
 
- Acá en el comando `ip nhrp map 172.16.100.1 209.50.0.1`, la primera IP es la IP de la interfaz tunnel del *HUB*, y la segunda IP es la interfaz real del *HUB*
+Acá en el comando `ip nhrp map 172.16.100.1 209.50.0.1`, la primera IP es la IP de la interfaz tunnel del *HUB*, y la segunda IP es la interfaz real del *HUB*
 
- El comando `ip nhrp nhs 172.16.100.1`, se especifica la IP del tunnel del *HUB*.
+El comando `ip nhrp nhs 172.16.100.1`, se especifica la IP del tunnel del *HUB*.
 
- El comando `ip nhrp map multicast 209.50.0.1`, se especifica la IP real del *HUB*.
-### R2
+El comando `ip nhrp map multicast 209.50.0.1`, se especifica la IP real del *HUB*.
+
+**R2**
+
 ```bash
 int tunnel 0
 ip nhrp map 172.16.100.1 209.50.0.1
@@ -557,7 +599,8 @@ ip nhrp map multicast 209.50.0.1
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 int tunnel 0
 ip nhrp map 172.16.100.1 209.50.0.1
@@ -566,7 +609,8 @@ ip nhrp map multicast 209.50.0.1
 ex
 ```
 
- Para comprobar que todo se creó con éxito podemos utilizar el comando `show dmvpn`, y mostrará los peer del tunel
+Para comprobar que todo se creó con éxito podemos utilizar el comando `show dmvpn`, y mostrará los peer del tunel
+
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="1008" height="262" loading="lazy" decoding="async" src="/images/Pasted image 20251124034557.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 21. Configuración EIGRP en Tunel
@@ -574,12 +618,15 @@ ex
 EIGRP anuncia el overlay. El hub desactiva split horizon para propagar entre spokes las rutas recibidas por Tunnel0. En fase 3 se conserva next-hop-self en el hub y NHRP redirect/shortcut habilita el camino directo.
 
 En el hub debemos poner
+
 ```bash
 int tunnel 0
 no ip split-horizon eigrp 10
 ex
 ```
-### CE2
+
+**CE2**
+
 ```bash
 en
 conf t
@@ -591,7 +638,8 @@ no ip split-horizon eigrp 10
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -602,7 +650,8 @@ passive-interface l0
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 en
 conf t
@@ -616,10 +665,13 @@ ex
 ## 22. Sumarización EIGRP tunnel
 
 Sumarizamos las rutas de SUCURSAL ENCOR 1 y 2, y la ruta MPLS VPN L2
+
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: 22. Sumarización EIGRP tunnel" width="571" height="557" loading="lazy" decoding="async" src="/images/Pasted image 20251124040255.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **HUB**
-### CE2
+
+**CE2**
+
 ```bash
 en
 conf t
@@ -631,7 +683,8 @@ ex
 
 **SPOKE**
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -640,7 +693,8 @@ ip nhrp shortcut
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 en
 conf t
@@ -653,7 +707,8 @@ ex
 
 Esta configuración se hace en el HUB y en los SPOKE
 
-### CE2
+**CE2**
+
 ```bash
 en
 conf t
@@ -666,7 +721,8 @@ lifetime 86400
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -679,7 +735,8 @@ lifetime 86400
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 en
 conf t
@@ -692,8 +749,10 @@ lifetime 86400
 ex
 ```
 
- en el comando `crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0` se pone "0.0.0.0" porque es multiple, no tiene solo una IP
-### CE2
+en el comando `crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0` se pone "0.0.0.0" porque es multiple, no tiene solo una IP
+
+**CE2**
+
 ```bash
 crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
 crypto ipsec transform-set T esp-aes 256 esp-sha-hmac
@@ -707,7 +766,8 @@ tunnel protection ipsec profile DMVPN
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
 crypto ipsec transform-set T esp-aes 256 esp-sha-hmac
@@ -721,7 +781,8 @@ tunnel protection ipsec profile DMVPN
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 crypto isakmp key LAB16 address 0.0.0.0 0.0.0.0
 crypto ipsec transform-set T esp-aes 256 esp-sha-hmac
@@ -735,14 +796,16 @@ tunnel protection ipsec profile DMVPN
 ex
 ```
 
- Para verificar el IPSEC utilizar `show crypto isakmp sa`
+Para verificar el IPSEC utilizar `show crypto isakmp sa`
+
 <img alt="Captura de Implementación de DMVPN en una Red Corporativa: R3" width="986" height="218" loading="lazy" decoding="async" src="/images/Pasted image 20251124042134.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 24. Creación de llave EIGRP
 
 Necesitamos agregar autenticación a todos los routers que corran el protocolo de EIGRP, por tanto primero crearemos la llave en los  routers
 
-### R1
+**R1**
+
 ```bash
 en
 conf t
@@ -753,7 +816,8 @@ ex
 ex
 ```
 
-### CE1
+**CE1**
+
 ```bash
 en
 conf t
@@ -764,7 +828,8 @@ ex
 ex
 ```
 
-### CE2
+**CE2**
+
 ```bash
 en
 conf t
@@ -775,7 +840,8 @@ ex
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 en
 conf t
@@ -786,7 +852,8 @@ ex
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 en
 conf t
@@ -801,7 +868,8 @@ ex
 
 Ahora en todas las interfaces que corren el protocolo EIGRP debemos utilizar el mismo comando, *no colocar en interfaz pasivas.*
 
-### R1
+**R1**
+
 ```bash
 int multilink 4
 ip authentication mode eigrp 10 md5
@@ -809,7 +877,8 @@ ip authentication key-chain eigrp 10 LLAVERO
 ex
 ```
 
-### CE1
+**CE1**
+
 ```bash
 int e0/2
 ip authentication mode eigrp 10 md5
@@ -821,7 +890,8 @@ ip authentication key-chain eigrp 10 LLAVERO
 ex
 ```
 
-### CE2
+**CE2**
+
 ```bash
 int e0/2
 ip authentication mode eigrp 10 md5
@@ -833,7 +903,8 @@ ip authentication key-chain eigrp 10 LLAVERO
 ex
 ```
 
-### R2
+**R2**
+
 ```bash
 int tunnel 0
 ip authentication mode eigrp 10 md5
@@ -841,7 +912,8 @@ ip authentication key-chain eigrp 10 LLAVERO
 ex
 ```
 
-### R3
+**R3**
+
 ```bash
 int tunnel 0
 ip authentication mode eigrp 10 md5
@@ -849,9 +921,9 @@ ip authentication key-chain eigrp 10 LLAVERO
 ex
 ```
 
-# Verificación
+## Verificación
 
-## Acceso y circuito MPLS
+### Acceso y circuito MPLS
 
 ```bash
 show ppp multilink
@@ -865,7 +937,7 @@ show mpls forwarding-table
 show mpls l2transport vc
 ```
 
-## Underlay y overlay
+### Underlay y overlay
 
 Antes de probar el overlay, confirma que cada spoke puede alcanzar la NBMA del hub y del otro spoke.
 
@@ -879,7 +951,7 @@ show ip route eigrp
 
 El hub debe registrar ambos spokes. Genera tráfico entre `172.16.23.0/24` y `172.16.33.0/24` y revisa la aparición del mapeo directo NHRP.
 
-## IPSec y autenticación
+### IPSec y autenticación
 
 ```bash
 show crypto isakmp sa

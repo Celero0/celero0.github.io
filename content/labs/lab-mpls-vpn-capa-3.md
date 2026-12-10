@@ -32,7 +32,7 @@ El objetivo es practicar el ciclo completo de un servicio MPLS L3VPN:
 
 # Topología
 
-<img src="/images/Pasted image 20251122201711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Topología" width="1751" height="481" decoding="async" src="/images/Pasted image 20251122201711.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 - **P1, P2, P3 y P4**: routers del core MPLS. Corren OSPF en el área 0 y no tienen VRFs de clientes.
 - **PE5 y PE6**: routers de borde del proveedor. Conectan a los clientes y forman iBGP entre sí (AS 65100).
@@ -70,7 +70,7 @@ MPLS reenvía paquetes usando etiquetas en lugar de la dirección IP de destino.
 
 Primero se habilita MPLS en PE5 y se activa en la interfaz que lo conecta con P1.
 
-<img src="/images/Pasted image 20251122204013.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="658" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20251122204013.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **PE5**
 
@@ -82,7 +82,7 @@ mpls ip
 mpls ldp router-id loopback0
 ```
 
-<img src="/images/Pasted image 20251122204133.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="425" height="472" loading="lazy" decoding="async" src="/images/Pasted image 20251122204133.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **PE5 — interfaz hacia el core**
 
@@ -109,7 +109,7 @@ ex
 
 Cuando ambos extremos tienen MPLS habilitado y LDP puede alcanzarse, se forma la vecindad y aparece un mensaje de adyacencia en la consola.
 
-<img src="/images/Pasted image 20251122204426.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: Configuración manual" width="1167" height="196" loading="lazy" decoding="async" src="/images/Pasted image 20251122204426.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ### Configuración automática con `mpls ldp autoconfig`
 
@@ -203,9 +203,9 @@ En el core hay varios caminos posibles entre PE5 y PE6. Si dos rutas tienen el m
 
 En PE6, `show ip route` muestra las rutas aprendidas por OSPF hacia el mismo destino:
 
-<img src="/images/Pasted image 20251122210722.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="801" height="66" loading="lazy" decoding="async" src="/images/Pasted image 20251122210722.png" style="width:100%; height:auto; display:block; margin:auto;">
 
-<img src="/images/Pasted image 20251122210823.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="1169" height="721" loading="lazy" decoding="async" src="/images/Pasted image 20251122210823.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Se agrega costo 888 al enlace `10.10.13.0/24` entre P1 y P3, en ambos extremos:
 
@@ -231,7 +231,7 @@ clear ip ospf process
 
 Después del cambio, PE6 debe ver una sola ruta hacia el destino:
 
-<img src="/images/Pasted image 20251122211145.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 2. Costos OSPF para elegir el path" width="790" height="40" loading="lazy" decoding="async" src="/images/Pasted image 20251122211145.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 3. Rango de etiquetas por router
 
@@ -243,7 +243,7 @@ Primero se consulta el rango actual con:
 show mpls forwarding-table
 ```
 
-<img src="/images/Pasted image 20251122211344.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 3. Rango de etiquetas por router" width="760" height="289" loading="lazy" decoding="async" src="/images/Pasted image 20251122211344.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Luego se ajusta el rango en cada router:
 
@@ -303,7 +303,7 @@ Una **VRF** es una tabla de enrutamiento independiente. Permite que dos clientes
 - **RD (Route Distinguisher)**: prefijo que hace única una ruta dentro de MP-BGP. Se asocia al AS del cliente y a la sucursal.
 - **Route-target (RT)**: controla qué rutas se exportan e importan entre VRFs. El `export` de una sucursal debe coincidir con el `import` de la otra.
 
-<img src="/images/Pasted image 20251122225711.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="654" height="579" loading="lazy" decoding="async" src="/images/Pasted image 20251122225711.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 > **Nota:** `ip vrf [nombre]` es la forma heredada, solo IPv4. `vrf definition [nombre]` es la forma moderna y permite IPv6. En este laboratorio se usa `ip vrf` porque el direccionamiento es IPv4.
 
@@ -355,7 +355,7 @@ route-target import 65400:1
 ex
 ```
 
-<img src="/images/Pasted image 20251122230041.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 4. VRF y route-targets" width="586" height="589" loading="lazy" decoding="async" src="/images/Pasted image 20251122230041.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 5. Asignación de VRF a las interfaces
 
@@ -405,7 +405,7 @@ ping vrf CLIENTE-A 192.168.15.1
 
 PE5 y PE6 forman una sesión iBGP dentro del AS 65100 usando sus loopbacks como origen. Esta sesión transporta las rutas VPNv4 de los clientes.
 
-<img src="/images/Pasted image 20251122231240.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 6. iBGP en el backbone" width="948" height="514" loading="lazy" decoding="async" src="/images/Pasted image 20251122231240.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **PE5**
 
@@ -461,13 +461,13 @@ ex
 
 Al revisar `show run`, debe aparecer `neighbor 5.5.5.5 send-community extended`:
 
-<img src="/images/Pasted image 20251122231828.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 7. Address-family VPNv4" width="342" height="79" loading="lazy" decoding="async" src="/images/Pasted image 20251122231828.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 8. BGP con los clientes (CE)
 
 Cada PE forma eBGP con los routers de cliente dentro de la VRF correspondiente. Para eso se usa `address-family ipv4 vrf [nombre]`, no la configuración global de BGP.
 
-<img src="/images/Pasted image 20251123001133.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="748" height="659" loading="lazy" decoding="async" src="/images/Pasted image 20251123001133.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **PE5**
 
@@ -545,7 +545,7 @@ network 172.16.20.20 mask 255.255.255.255
 ex
 ```
 
-<img src="/images/Pasted image 20251123002941.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 8. BGP con los clientes (CE)" width="698" height="621" loading="lazy" decoding="async" src="/images/Pasted image 20251123002941.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Para verificar en los PE:
 
@@ -561,7 +561,7 @@ BGP usa el atributo `AS_PATH` para prevenir bucles: si un router ve su propio AS
 
 La solución es permitir esa repetición con `allowas-in` en los CE:
 
-<img src="/images/Pasted image 20251123005043.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="568" height="292" loading="lazy" decoding="async" src="/images/Pasted image 20251123005043.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **CLIENTE_B1**
 
@@ -571,7 +571,7 @@ neighbor 172.16.15.5 allowas-in
 ex
 ```
 
-<img src="/images/Pasted image 20251123005119.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de MPLS VPN de Capa 3: 9. allowas-in: repetición de AS" width="535" height="254" loading="lazy" decoding="async" src="/images/Pasted image 20251123005119.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **CLIENTE_B2**
 

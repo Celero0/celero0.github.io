@@ -1,0 +1,39 @@
+{{- /* Índice desplegable (si hay ≥ 5 secciones) o enlaces anterior/siguiente.
+       Uso: partial "page-nav.html" (dict "page" . "part" "toc"|"prevnext" "label" "Writeup") */ -}}
+{{- $p := .page -}}
+{{- if eq .part "toc" -}}
+  {{- if ge (len (findRE `<h[12][ >]` $p.Content)) 5 -}}
+  <details class="toc">
+    <summary>Contenido</summary>
+    {{ $p.TableOfContents }}
+  </details>
+  {{- end -}}
+{{- else -}}
+  {{- /* Orden cronológico explícito: "anterior" = más antiguo, "siguiente" = más reciente. */ -}}
+  {{- $pages := (where site.RegularPages "Section" $p.Section).ByDate -}}
+  {{- $older := false -}}{{- $newer := false -}}
+  {{- range $i, $x := $pages -}}
+    {{- if eq $x.RelPermalink $p.RelPermalink -}}
+      {{- if gt $i 0 }}{{ $older = index $pages (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $pages) }}{{ $newer = index $pages (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if or $older $newer -}}
+  <nav class="prevnext" aria-label="Más {{ lower $.label }}s">
+    {{- with $older }}
+    <a class="prevnext-link prev" href="{{ .RelPermalink }}">
+      <span class="prevnext-label">{{ $.label }} anterior</span>
+      <span class="prevnext-name">{{ partial "target/name.html" . }}</span>
+      {{ with .Params.difficulty }}<span class="diff diff-{{ . | lower | urlize }}">{{ . }}</span>{{ end }}
+    </a>
+    {{- end }}
+    {{- with $newer }}
+    <a class="prevnext-link next" href="{{ .RelPermalink }}">
+      <span class="prevnext-label">{{ $.label }} siguiente</span>
+      <span class="prevnext-name">{{ partial "target/name.html" . }}</span>
+      {{ with .Params.difficulty }}<span class="diff diff-{{ . | lower | urlize }}">{{ . }}</span>{{ end }}
+    </a>
+    {{- end }}
+  </nav>
+  {{- end -}}
+{{- end -}}

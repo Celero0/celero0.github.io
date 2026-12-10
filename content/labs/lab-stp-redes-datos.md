@@ -33,7 +33,7 @@ El objetivo es practicar el ciclo completo de una red de datos:
 
 # Topología
 
-<img src="/images/Pasted image 20250401212626.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: Topología" width="884" height="922" decoding="async" src="/images/Pasted image 20250401212626.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 - **BORDE**: router de borde con dos enlaces hacia el ISP (`200.0.0.0/30` y `201.0.0.0/30`).
 - **ISP**: router externo con loopback `8.8.8.8/32`; representa Internet.
@@ -100,7 +100,7 @@ vlan 110,120,130,140,200
 ex
 ```
 
-<img src="/images/Pasted image 20250401213157.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 1. Corrección de dúplex y creación de VLANs" width="829" height="92" loading="lazy" decoding="async" src="/images/Pasted image 20250401213157.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 ## 2. Puertos de acceso y seguridad de capa 2
 
@@ -223,7 +223,7 @@ ex
 
 Para administrar los switches por SSH o Telnet se les asigna una SVI en la VLAN 200. El `default-gateway` apunta a la subinterfaz de RA en esa VLAN (`10.10.200.1`); sin él, el switch solo podría comunicarse dentro de su propia subred.
 
-<img src="/images/Pasted image 20250401225621.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 4. Administración remota de los switches" width="682" height="257" loading="lazy" decoding="async" src="/images/Pasted image 20250401225621.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **SWA** — `10.10.200.5`
 
@@ -326,7 +326,7 @@ Y para mapear los vecinos y entender la topología física:
 show cdp neighbors
 ```
 
-<img src="/images/Pasted image 20250401233756.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="1105" height="530" loading="lazy" decoding="async" src="/images/Pasted image 20250401233756.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **SWA** — root de VLAN 110 y 130
 
@@ -334,7 +334,7 @@ show cdp neighbors
 spanning-tree vlan 110,130 root primary
 ```
 
-<img src="/images/Pasted image 20250401234835.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 6. STP: elección del root bridge por VLAN" width="979" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20250401234835.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **SWC** — root de VLAN 120 y 140
 
@@ -346,7 +346,7 @@ spanning-tree vlan 120,140 root primary
 
 RA y BORDE forman vecindad OSPF en el área 0. RA anuncia las subredes de las VLANs y el enlace hacia BORDE; como las subinterfaces no tienen vecinos OSPF, se marcan como `passive-interface`.
 
-<img src="/images/Pasted image 20250401235236.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 7. OSPFv2 y OSPFv3" width="431" height="695" loading="lazy" decoding="async" src="/images/Pasted image 20250401235236.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **RA — IPv4**
 
@@ -457,7 +457,7 @@ ipv6 route ::/0 3001:ACAD:ACAD:201::1 10
 
 Para que RA y el resto del dominio OSPF sepan cómo salir a Internet, BORDE inyecta su ruta por defecto con `default-information originate`. El comando debe aplicarse solo en el router que tiene a la vez OSPF y la ruta estática por defecto.
 
-<img src="/images/Pasted image 20250402003745.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de STP en Redes de Datos: 9. Redistribución de la ruta por defecto en OSPF" width="732" height="306" loading="lazy" decoding="async" src="/images/Pasted image 20250402003745.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 **BORDE — IPv4**
 

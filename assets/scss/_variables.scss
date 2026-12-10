@@ -5,7 +5,10 @@
 // ============================================================
 
 // Fonts
-$font-family: -apple-system,
+// Atkinson Hyperlegible Next (cuerpo) y Martian Mono (títulos y código),
+// servidas desde static/fonts/site. El @font-face está en custom.scss.
+$font-family: "Atkinson Hyperlegible Next",
+-apple-system,
 BlinkMacSystemFont,
 "Segoe UI",
 Roboto,
@@ -21,20 +24,21 @@ STXihei,"华文细黑",
 SimSun,"宋体",
 Heiti,"黑体",
 sans-serif;
-$code-font-family: SFMono-Regular,
+$code-font-family: "Martian Mono",
+SFMono-Regular,
 Consolas,
 Liberation Mono,
 Menlo,
 monospace;
 
 // ------------------------------------------------------------
-// Light colors — lavanda muy tenue, limpio y legible
+// Light colors — lavanda grisáceo apagado (menos deslumbrante que el blanco)
 // ------------------------------------------------------------
-$bg-color: #faf8fd !default;
+$bg-color: #ece7f2 !default;
 $fg-color: #2a2333 !default;
-$alt-bg-color: #eae1f5 !default;
+$alt-bg-color: #ddd5e8 !default;
 $alt-fg-color: #1d1628 !default;
-$darker-alt-bg-color: #dcd1eb !default;
+$darker-alt-bg-color: #cbc0da !default;
 $link-color: #6d28d9 !default;
 
 // ------------------------------------------------------------

@@ -1,0 +1,4 @@
+{{- /* Nombre corto de la máquina: "Blue Machine - HackTheBox" -> "Blue" */ -}}
+{{- $t := replaceRE `(?i)\s*-\s*hackthebox\s*$` "" .Title -}}
+{{- $t = replaceRE `(?i)\s+(web\s+challenge|challenge|machine)\s*$` "" $t -}}
+{{- return $t -}}

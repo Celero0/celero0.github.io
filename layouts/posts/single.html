@@ -1,0 +1,70 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="{{ .Permalink | safeURL }}">
+              {{- if .Params.kind }}{{ partial "target/name.html" . }}{{ else }}{{ .Title }}{{ end -}}
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date | time.Format (.Site.Params.dateFormat | default "January 2, 2006" ) }}
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              {{ i18n "reading_time" .ReadingTime }}
+            </span>
+          </div>
+          {{ with .Params.difficulty }}
+          {{ $d := . | lower | urlize }}
+          <dl class="target-sheet">
+            <div><dt>Sistema</dt><dd>{{ $.Params.os }}</dd></div>
+            <div><dt>Dificultad</dt><dd><span class="diff diff-{{ $d }}">{{ . }}</span></dd></div>
+            <div><dt>Tipo</dt><dd>{{ if eq $.Params.kind "challenge" }}Challenge{{ else }}Máquina{{ end }}</dd></div>
+          </dl>
+          {{ end }}
+          {{ with .GetTerms "authors" }}{{ partial "taxonomy/authors.html" . }}{{ end }}
+          {{ with .GetTerms "categories" }}{{ partial "taxonomy/categories.html" . }}{{ end }}
+          {{ with .GetTerms "tags" }}
+          <ul class="post-tags" aria-label="Tags">
+            {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          </ul>
+          {{ end }}
+        </div>
+      </header>
+
+      <div class="post-content">
+        {{ if .Params.featuredImage }}
+          <img src="{{ .Params.featuredImage | relURL }}" alt="Featured image"/>
+        {{ end }}
+        {{ partial "page-nav.html" (dict "page" . "part" "toc") }}
+        {{ .Content }}
+      </div>
+
+
+      <footer>
+        {{ partial "page-nav.html" (dict "page" . "part" "prevnext" "label" "Writeup") }}
+        {{ partial "posts/series.html" . }}
+        {{ partial "posts/disqus.html" . }}
+        {{ partial "posts/commento.html" . }}
+        {{ partial "posts/utterances.html" . }}
+        {{ partial "posts/giscus.html" . }}
+        {{ partial "posts/mastodon.html" . }}
+        {{ partial "posts/telegram.html" . }}
+        {{ partial "posts/cusdis.html" . }}
+      </footer>
+    </article>
+
+    {{ partial "posts/math.html" . }}
+  </section>
+{{ end }}

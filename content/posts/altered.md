@@ -2,18 +2,18 @@
 draft = false
 date = 2026-10-30T04:43:33Z
 title = "Altered Machine - HackTheBox"
+kind = "machine"
+os = "Linux"
+difficulty = "Hard"
 description = "Writeup de Altered (HTB, Hard): bypass de rate limit vía X-Forwarded-For, PHP Type Juggling para romper el control de acceso, SQLi con lectura/escritura de archivos y escalada vía Dirty Pipe."
 slug = ""
 authors = []
-tags = []
+tags = ["SQLi", "TypeJuggling", "RateLimitBypass", "Laravel", "DirtyPipe", "PHP"]
 categories = []
 externalLink = ""
 series = ["HackTheBox Writeups"]
 +++
 
----
-- Tags: #Machine #Hard #Linux #SQLi #TypeJuggling #RateLimitBypass #Laravel #DirtyPipe #PHP 
----
 # Introducción
 
 **Altered** es una máquina Linux de HackTheBox de dificultad **Hard**. El vector de explotación parte de una aplicación web en Laravel (_UHC March Finals_), donde primero se abusa de la cabecera `X-Forwarded-For` para evadir el rate limiting y forzar por fuerza bruta el PIN de recuperación de contraseña del usuario `admin`. Ya autenticado, un endpoint de perfiles protegido por un parámetro `secret` resulta vulnerable a PHP Type Juggling: al enviarlo como booleano (`true`) dentro de una petición JSON, la comparación floja (`==`) de PHP lo acepta como válido sin importar el hash real, lo que además deja colar una inyección SQL (UNION-based) sobre el parámetro `id`. A través de esta inyección se leen archivos del sistema con `load_file()` y se escribe una webshell con `INTO OUTFILE`, logrando ejecución remota de comandos como `www-data`. La escalada de privilegios se logra explotando la vulnerabilidad de kernel Dirty Pipe (`CVE-2022-0847`) para obtener una shell como `root`.
@@ -72,19 +72,19 @@ En el resultado identificamos que la web usa `Laravel`, por lo cual podemos supo
 
 Al ingresar a la página web nos encontramos con un `/login`, que nos solicita `name` y `password`.
 
-<img src="/images/Pasted image 20261029211649.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="1483" height="663" decoding="async" src="/images/Pasted image 20261029211649.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Como no tenemos credenciales, podemos probar con `test:test`, a lo cual nos aparece un apartado de `Forgot Password?` y el mensaje `Invalid Username`.
 
-<img src="/images/Pasted image 20261029211903.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="705" height="600" loading="lazy" decoding="async" src="/images/Pasted image 20261029211903.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si probamos con las credenciales `admin:admin`, encontramos que el mensaje de error es diferente: `Invalid Password`. Por lo cual tenemos una vía para realizar `user enumeration`.
 
-<img src="/images/Pasted image 20261029211914.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="728" height="592" loading="lazy" decoding="async" src="/images/Pasted image 20261029211914.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si vamos al apartado de `/reset` y probamos reiniciar la contraseña de `admin`, nos aparece que el `pin` ha sido enviado al correo, y como ejemplo se muestra un código de 4 dígitos.
 
-<img src="/images/Pasted image 20261029212008.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Enumeración HTTP" width="738" height="574" loading="lazy" decoding="async" src="/images/Pasted image 20261029212008.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si interceptamos esta petición con `Burpsuite`, tenemos la siguiente petición:
 
@@ -282,7 +282,7 @@ El script envía las peticiones en paralelo (`ThreadPoolExecutor`), rotando la c
 
 Ahora, en `/api/resettoken` podemos cambiar la contraseña y luego iniciar sesión como `admin`.
 
-<img src="/images/Pasted image 20261029215217.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Altered Machine: Bypass de Rate Limit" width="1918" height="723" loading="lazy" decoding="async" src="/images/Pasted image 20261029215217.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Control de acceso en /api/getprofile
 

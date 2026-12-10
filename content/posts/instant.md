@@ -2,18 +2,18 @@
 draft = false
 date = 2026-10-18T02:02:48Z
 title = "Instant Machine - HackTheBox"
-description = "Esta es una máquina de nivel medio de la plataforma HackTheBox."
+kind = "machine"
+os = "Linux"
+difficulty = "Medium"
+description = "Writeup de Instant (HTB, Medium): análisis de una APK para descubrir subdominios y un token, LFI en la API para obtener una clave SSH y escalada descifrando una sesión de Solar-PuTTY."
 slug = ""
 authors = []
-tags = []
+tags = ["APK", "LFI", "Swagger", "SolarPutty"]
 categories = []
 externalLink = ""
 series = []
 +++
 
----
-- Tags: #Machine #Medium  #Linux #APK #LFI #Swagger #SolarPutty
----
 # Introducción
 
 Instant es una máquina Linux de HackTheBox de dificultad media. El vector de explotación parte del análisis de una aplicación Android (`.apk`) obtenida desde el servicio web, lo que permite descubrir subdominios, endpoints y un token JWT filtrado. A partir de ahí se llega a una API documentada con Swagger, en la que se explota una vulnerabilidad de Local File Inclusion (LFI) para filtrar la clave SSH privada de un usuario del sistema y obtener acceso inicial. La escalada de privilegios se logra mediante el análisis de una base de datos SQLite, el crackeo de hashes PBKDF2 y el desencriptado de un backup de sesiones de Solar-PuTTY que contiene las credenciales de `root`.
@@ -74,11 +74,11 @@ echo '10.129.231.155 instant.htb' | sudo tee -a /etc/hosts
 
 Al ingresar a la página web, tenemos lo siguiente:
 
-<img src="/images/Pasted image 20261017195716.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1885" height="641" decoding="async" src="/images/Pasted image 20261017195716.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Existe un endpoint llamado `downloads` que permite descargar un archivo `.apk`; procedemos a descargarlo para analizarlo.
 
-<img src="/images/Pasted image 20261017195912.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="326" height="278" loading="lazy" decoding="async" src="/images/Pasted image 20261017195912.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Al ejecutar `file`, obtenemos lo siguiente:
 
@@ -112,7 +112,7 @@ Al revisar el archivo `filter` y filtrarlo con `grep` por `instant.htb`, encontr
 
 que corresponde al endpoint `http://mywalletv1.instant.htb/api/v1/view/profile`.
 
-<img src="/images/Pasted image 20261017202227.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1902" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20261017202227.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ampliando la búsqueda con `rg` para incluir también `instant.htb`:
 
@@ -144,27 +144,27 @@ cat /etc/hosts | tail -n 1
 
 El subdominio `swagger-ui.instant.htb` aloja la interfaz web de Swagger, que permite visualizar la documentación de la API y explorar sus endpoints disponibles.
 
-<img src="/images/Pasted image 20261017212256.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="1726" height="866" loading="lazy" decoding="async" src="/images/Pasted image 20261017212256.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 En `Authorize` podemos ingresar la cookie identificada en el código del APK.
 
-<img src="/images/Pasted image 20261017212335.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Enumeración HTTP" width="665" height="340" loading="lazy" decoding="async" src="/images/Pasted image 20261017212335.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Explotando LFI
 
 Encontramos un endpoint que permite leer `logs` del sistema, el cual solicita una ruta como parámetro:
 
-<img src="/images/Pasted image 20261017212512.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1449" height="570" loading="lazy" decoding="async" src="/images/Pasted image 20261017212512.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Al enviar como ruta `/../../../etc/passwd`, confirmamos que tenemos acceso de lectura.
 
-<img src="/images/Pasted image 20261017212622.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="960" height="805" loading="lazy" decoding="async" src="/images/Pasted image 20261017212622.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Identificamos la existencia del usuario `shirohige`, por lo que intentamos leer su `id_rsa` mediante la ruta `/../../../home/shirohige/.ssh/id_rsa`.
 
 Obtenemos el `id_rsa`, aunque con formato incorrecto debido a caracteres adicionales:
 
-<img src="/images/Pasted image 20261017212750.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Instant Machine: Explotando LFI" width="1252" height="665" loading="lazy" decoding="async" src="/images/Pasted image 20261017212750.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Acceso inicial
 

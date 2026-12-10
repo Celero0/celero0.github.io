@@ -1,0 +1,49 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $machines := where $posts "Params.kind" "machine" -}}
+{{- $challenges := where $posts "Params.kind" "challenge" -}}
+<section class="container home">
+  <header class="home-intro">
+    {{ with site.Params.avatarURL }}
+      <img class="home-avatar" src="{{ . | relURL }}" alt="Avatar de {{ site.Params.author }}" width="112" height="112">
+    {{ end }}
+    <div class="home-id">
+      <h1 class="home-name">{{ site.Params.author }}</h1>
+      <p class="home-role">{{ site.Params.info | safeHTML }}</p>
+      <div class="about home-social">{{ partialCached "home/social.html" . }}</div>
+    </div>
+  </header>
+
+  <section class="wall" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 id="wall-title">Máquinas comprometidas</h2>
+      <p class="wall-count">{{ len $machines }} máquinas y {{ len $challenges }} challenges de Hack The Box, de la más reciente a la más antigua.</p>
+    </div>
+
+    <ul class="diff-legend" aria-label="Dificultad">
+      {{ range slice "Very easy" "Easy" "Medium" "Hard" }}
+        {{ $n := len (where $posts "Params.difficulty" .) }}
+        {{ if $n }}<li><span class="swatch diff-{{ . | lower | urlize }}"></span>{{ . }} <span class="n">{{ $n }}</span></li>{{ end }}
+      {{ end }}
+    </ul>
+
+    <ol class="wall-grid">
+      {{ range $i, $p := $posts.ByDate.Reverse }}
+        {{ $d := $p.Params.difficulty | lower | urlize }}
+        <li style="--i: {{ $i }}">
+          <a class="target t-{{ $d }}" href="{{ $p.RelPermalink }}" title="{{ $p.Params.difficulty }}, {{ $p.Date | time.Format "Jan 2006" }}">
+            <span class="target-name">{{ partial "target/name.html" $p }}</span>
+            <span class="target-os">{{ $p.Params.os }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">Últimos writeups</h2>
+    <ul class="wu-list">
+      {{ range first 4 $posts.ByDate.Reverse }}{{ partial "target/row.html" . }}{{ end }}
+    </ul>
+    <p class="recent-more"><a href="{{ "posts/" | relURL }}">Ver los {{ len $posts }} writeups</a></p>
+  </section>
+</section>

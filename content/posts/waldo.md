@@ -2,18 +2,18 @@
 draft = false
 date = 2026-06-17T06:08:21Z
 title = "Waldo Machine - HackTheBox"
-description = "Waldo es una máquina Linux de dificultad media cuya explotación se basa en el abuso de vulnerabilidades de lectura arbitraria de archivos, movimiento lateral entre usuarios y el aprovechamiento indebido de Linux Capabilities para obtener privilegios elevados."
+kind = "machine"
+os = "Linux"
+difficulty = "Medium"
+description = "Writeup de Waldo (HTB, Medium): path traversal y LFI para conseguir acceso SSH, escape de una restricted bash y escalada abusando de Linux Capabilities."
 slug = ""
 authors = []
-tags = []
+tags = ["LFI", "LinuxCapabilities"]
 categories = []
 externalLink = ""
 series = []
 +++
 
--------------------------
-- Tags: #Machine #Linux #Medium  #LFI #LinuxCapabilities
-----------------
 
 # Introducción
 
@@ -35,7 +35,7 @@ nmap -p- --open -sS -vvv --min-rate 5000 -n -Pn 10.129.229.141 -oG allPorts
 
 Obteniendo los siguientes puertos abiertos:
 
-<img src="/images/Pasted image 20260616012228.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración Nmap" width="307" height="65" decoding="async" src="/images/Pasted image 20260616012228.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 A continuación, realizamos un escaneo de versiones y scripts sobre los puertos identificados:
 
@@ -43,21 +43,21 @@ A continuación, realizamos un escaneo de versiones y scripts sobre los puertos 
 nmap -p22,80 -sCV 10.129.229.141 -oN portServices
 ```
 
-<img src="/images/Pasted image 20260616012307.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración Nmap" width="556" height="279" loading="lazy" decoding="async" src="/images/Pasted image 20260616012307.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Enumeración HTTP
 
 Comenzamos la enumeración del servicio web. Al acceder a la aplicación observamos la siguiente página:
 
-<img src="/images/Pasted image 20260616012328.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="1686" height="720" loading="lazy" decoding="async" src="/images/Pasted image 20260616012328.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Vemos que tenemos el apartado `List Manager`, donde podemos crear o eliminar listas. Además, si entramos a cada lista, podemos agregar, renombrar o eliminar las sublistas.
 
-<img src="/images/Pasted image 20260616012454.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="793" height="454" loading="lazy" decoding="async" src="/images/Pasted image 20260616012454.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Al interceptar las peticiones web con `Burp Suite`, vemos que el mapeado del sitio es el siguiente:
 
-<img src="/images/Pasted image 20260616012547.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Enumeración HTTP" width="530" height="485" loading="lazy" decoding="async" src="/images/Pasted image 20260616012547.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Encontramos dos `endpoints` interesantes: `dirRead.php` y `fileRead.php`.
 
@@ -65,7 +65,7 @@ Encontramos dos `endpoints` interesantes: `dirRead.php` y `fileRead.php`.
 
 Si analizamos la petición hacia `dirRead.php`, observamos lo siguiente:
 
-<img src="/images/Pasted image 20260616012725.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="940" height="298" loading="lazy" decoding="async" src="/images/Pasted image 20260616012725.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Vemos una solicitud `POST` con el siguiente valor:
 
@@ -77,25 +77,25 @@ Esta nos muestra una serie de listas, además de `.` y `..`, como si internament
 
 Por lo tanto, podemos intentar realizar un `Path Traversal` utilizando `../`, pero observamos que no funciona.
 
-<img src="/images/Pasted image 20260616013004.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="985" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013004.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por ello, probamos utilizando `....//`, intentando `bypassear` alguna restricción, y comprobamos que logramos explotar el `Path Traversal`.
 
-<img src="/images/Pasted image 20260616013051.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="963" height="428" loading="lazy" decoding="async" src="/images/Pasted image 20260616013051.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Con esta técnica podemos identificar la existencia del directorio `/home/nobody`, el cual contiene el directorio `.ssh`, encargado de almacenar las llaves de `SSH`.
 
-<img src="/images/Pasted image 20260616013229.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="967" height="314" loading="lazy" decoding="async" src="/images/Pasted image 20260616013229.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Dentro del directorio `/home/nobody/.ssh/` se encuentra un archivo llamado `.monitor`.
 
-<img src="/images/Pasted image 20260616013317.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando Path Traversal" width="974" height="307" loading="lazy" decoding="async" src="/images/Pasted image 20260616013317.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Explotando LFI
 
 Si analizamos ahora el `endpoint` llamado `fileRead.php`, observamos una petición similar a la anterior; sin embargo, esta devuelve el contenido de un archivo, como si estuviese ejecutando un comando similar a `cat`.
 
-<img src="/images/Pasted image 20260616013421.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="1235" height="240" loading="lazy" decoding="async" src="/images/Pasted image 20260616013421.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por lo tanto, de forma análoga a la explotación del `Path Traversal`, intentaremos realizar un `Local File Inclusion` sobre el archivo encontrado anteriormente mediante el siguiente payload:
 
@@ -105,11 +105,11 @@ file=./.list/....//....//....//....//home//nobody//.ssh//.monitor
 
 Obteniendo una clave `RSA`, cuyo formato no está sanitizado, debido a que presenta secuencias `\n` y otros caracteres adicionales.
 
-<img src="/images/Pasted image 20260616013615.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="1219" height="495" loading="lazy" decoding="async" src="/images/Pasted image 20260616013615.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por lo tanto, la guardamos y eliminamos los saltos de línea, quedando como se muestra a continuación:
 
-<img src="/images/Pasted image 20260616013728.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="533" height="476" loading="lazy" decoding="async" src="/images/Pasted image 20260616013728.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Como el usuario propietario del `id_rsa` era `nobody`, intentaremos autenticarnos mediante `SSH` utilizando la clave obtenida con el siguiente comando:
 
@@ -119,7 +119,7 @@ ssh nobody@10.129.229.141 -i id_rsa
 
 Logrando acceder exitosamente y encontrando la flag `user.txt`.
 
-<img src="/images/Pasted image 20260616013929.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Explotando LFI" width="623" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20260616013929.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Movimiento lateral
 
@@ -149,7 +149,7 @@ netstat -an
 
 Encontrando los puertos activos en la máquina víctima. Entre ellos, destaca el puerto 8888.
 
-<img src="/images/Pasted image 20260616014657.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="678" height="235" loading="lazy" decoding="async" src="/images/Pasted image 20260616014657.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Como posible servicio ejecutándose en dicho puerto, y considerando que mantiene una conexión establecida con nuestra IP, podemos inferir que podría tratarse de `SSH`. Por ello, revisamos los archivos de configuración de este servicio:
 
@@ -159,7 +159,7 @@ cat /etc/ssh/sshd_config
 
 Confirmando que `SSH` está corriendo sobre el puerto 8888.
 
-<img src="/images/Pasted image 20260616015237.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="594" height="288" loading="lazy" decoding="async" src="/images/Pasted image 20260616015237.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Sin embargo, durante el escaneo inicial observamos que el puerto 22 también ejecuta `SSH` y se encuentra accesible. Por ello, podemos intentar conectarnos utilizando el `id_rsa` denominado `.monitor`:
 
@@ -169,7 +169,7 @@ ssh monitor@localhost -i /home/nobody/.ssh/.monitor -p 22
 
 Comprobando que obtenemos acceso, aunque restringidos a una `rbash` (`restricted bash`).
 
-<img src="/images/Pasted image 20260617014204 1.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Movimiento lateral" width="580" height="737" loading="lazy" decoding="async" src="/images/Pasted image 20260617014204 1.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Escalada de privilegios
 
@@ -181,7 +181,7 @@ ssh monitor@localhost -i /home/nobody/.ssh/.monitor -p 22 bash
 
 De esta forma obtenemos acceso a una consola interactiva sin restricciones.
 
-<img src="/images/Pasted image 20260617014318.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="528" height="98" loading="lazy" decoding="async" src="/images/Pasted image 20260617014318.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si intentamos buscar `capabilities` utilizando el comando `getcap`, aparecerá un error. Esto ocurre debido a que el `PATH` es nuevamente muy limitado, por lo que volveremos a ampliarlo:
 
@@ -197,7 +197,7 @@ getcap -r / 2>/dev/null
 
 Encontrando la `capability` `cap_dac_read_search+ei`.
 
-<img src="/images/Pasted image 20260617014710.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="552" height="82" loading="lazy" decoding="async" src="/images/Pasted image 20260617014710.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Esta `capability` permite leer archivos aunque el usuario no posea permisos de lectura sobre ellos. Dado que el binario `tac` posee este privilegio, y considerando que funciona de manera similar a `cat`, aunque invirtiendo el orden de las líneas, podemos utilizarlo para leer archivos sensibles del sistema.
 
@@ -209,7 +209,7 @@ tac /root/root.txt
 
 Y obtenemos la flag.
 
-<img src="/images/Pasted image 20260617015033.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="353" height="69" loading="lazy" decoding="async" src="/images/Pasted image 20260617015033.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 De forma similar, también podemos leer el `id_rsa` de `root` o el archivo `/etc/shadow`:
 
@@ -217,7 +217,7 @@ De forma similar, también podemos leer el `id_rsa` de `root` o el archivo `/etc
 tac /root/.ssh/id_rsa -s ,
 ```
 
-<img src="/images/Pasted image 20260617015437.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="595" height="533" loading="lazy" decoding="async" src="/images/Pasted image 20260617015437.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 El problema radica en que no existen permisos para iniciar sesión como `root` mediante `SSH`. Si revisamos la configuración:
 
@@ -231,7 +231,7 @@ Observamos que la directiva `PermitRootLogin` está deshabilitada:
 PermitRootLogin no
 ```
 
-<img src="/images/Pasted image 20260617015611.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Waldo Machine: Escalada de privilegios" width="612" height="117" loading="lazy" decoding="async" src="/images/Pasted image 20260617015611.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Conclusión
 

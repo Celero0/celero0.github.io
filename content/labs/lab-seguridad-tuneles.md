@@ -31,7 +31,7 @@ Este laboratorio une dos sedes a través de una **VPN site-to-site IPSec** y las
 
 # Topología
 
-<img src="/images/Pasted image 20250621202451.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Implementación de Seguridad sobre Túneles: Topología" width="1009" height="949" decoding="async" src="/images/Pasted image 20250621202451.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 - **R1 (AS 100)**: router central. Conecta con R2 (`192.168.12.0/24`), R3 (`192.168.13.0/24`) y el ISP (`209.50.0.0/30`). Es el servidor DHCP.
 - **R2**: router de la sede A. Loopback `2.2.2.2/32`; conecta con R1 y con SWA por un troncal.

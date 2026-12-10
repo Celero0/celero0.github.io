@@ -2,18 +2,18 @@
 draft = false
 date = 2026-02-14T16:44:24Z
 title = "Permx Machine - HackTheBox"
-description = "Esta es una máquina de nivel Easy de la plataforma HackTheBox"
+kind = "machine"
+os = "Linux"
+difficulty = "Easy"
+description = "Writeup de PermX (HTB, Easy): fuzzing de subdominios, RCE en Chamilo con CVE-2023-4220, reutilización de la contraseña de la base de datos y escalada abusando de un script de ACLs ejecutable con sudo."
 slug = ""
 authors = []
-tags = []
+tags = ["CVE-2023-4220"]
 categories = []
 externalLink = ""
 series = []
 +++
 
--------------------------
-- Tags: #Machine #Linux #Easy #CVE-2023-4220
-----------------
 
 # Introducción
 
@@ -36,17 +36,17 @@ nmap -p22,80 -sCV 10.129.8.242 -oN portServices
 
 Encontrando que el servicio HTTP nos muestra el dominio de la página web
 
-<img src="/images/Pasted image 20260203175029.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración Nmap" width="671" height="163" decoding="async" src="/images/Pasted image 20260203175029.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto, lo agregaremos a nuestro `/etc/hosts`
 
-<img src="/images/Pasted image 20260203175113.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración Nmap" width="350" height="63" loading="lazy" decoding="async" src="/images/Pasted image 20260203175113.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Enumeración puerto 80
 
 Revisando la página web, no encontramos nada interesante
 
-<img src="/images/Pasted image 20260203175200.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración puerto 80" width="1636" height="839" loading="lazy" decoding="async" src="/images/Pasted image 20260203175200.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto realizaremos un fuzzing de subdominios, de la siguiente forma
 
@@ -58,23 +58,23 @@ Encontrando dos subdominios: `www`, `lms`.
 
 Por tanto los agregaremos a nuestro `/etc/hosts`
 
-<img src="/images/Pasted image 20260203175443.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración puerto 80" width="439" height="73" loading="lazy" decoding="async" src="/images/Pasted image 20260203175443.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si vemos el subdominio `www`, vemos que nos lleva a la misma página web anterior, si vamos al subdominio `lms`, encontramos una página de login
 
-<img src="/images/Pasted image 20260203175535.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración puerto 80" width="872" height="485" loading="lazy" decoding="async" src="/images/Pasted image 20260203175535.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 La página de login es de `Chamilo`, utilizamos `whatweb`, para ver las tecnologías de este nuevo subdominio
 
 Encontrando aparentemente, que la versión de `Chamilo` es la `1`
 
-<img src="/images/Pasted image 20260203175705.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Enumeración puerto 80" width="570" height="79" loading="lazy" decoding="async" src="/images/Pasted image 20260203175705.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Explotando Chamilo 1 CVE-2023-4220
 
 Realizando una pequeña búsqueda de `Chamilo 1 vuln`, nos encontramos las siguientes vulnerabilidades
 
-<img src="/images/Pasted image 20260203175817.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Explotando Chamilo 1 CVE-2023-4220" width="694" height="434" loading="lazy" decoding="async" src="/images/Pasted image 20260203175817.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 --------------------------------------------------------------
 
@@ -96,11 +96,11 @@ Content-Type: multipart/form-data;boundary=---------------------------1234567890
 
 La petición queda como se muestra a continuación
 
-<img src="/images/Pasted image 20260212184506.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Explotando Chamilo 1 CVE-2023-4220" width="576" height="306" loading="lazy" decoding="async" src="/images/Pasted image 20260212184506.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si vamos a `/main/inc/lib/javascript/bigupload/files/rce.php?cmd=id` podemos ejecutar comandos mediante la webshell
 
-<img src="/images/Pasted image 20260212184559.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Explotando Chamilo 1 CVE-2023-4220" width="994" height="124" loading="lazy" decoding="async" src="/images/Pasted image 20260212184559.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Consiguiendo shell
 
@@ -118,7 +118,7 @@ y la pasamos a `URL-encoded`, quedando de la siguiente manera
 
 Lo enviamos y obtenemos la shell
 
-<img src="/images/Pasted image 20260212184833.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Consiguiendo shell" width="638" height="148" loading="lazy" decoding="async" src="/images/Pasted image 20260212184833.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Movimiento lateral
 
@@ -130,19 +130,19 @@ grep -r -i "db_password" 2>/dev/null
 
 Encontramos que el archivo `/app/config/configuration.php` muestra una contraseña
 
-<img src="/images/Pasted image 20260212191924.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Movimiento lateral" width="851" height="108" loading="lazy" decoding="async" src="/images/Pasted image 20260212191924.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto lo vemos a más detalle y encontramos las credenciales de la base de datos `chamilo:03F6lY3uXAP2bkW8`
 
-<img src="/images/Pasted image 20260212192043.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Movimiento lateral" width="628" height="103" loading="lazy" decoding="async" src="/images/Pasted image 20260212192043.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora listamos los usuarios existentes en la máquina víctima, encontrando que existen `mtz` y `root`
 
-<img src="/images/Pasted image 20260212192134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Movimiento lateral" width="325" height="70" loading="lazy" decoding="async" src="/images/Pasted image 20260212192134.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto probamos si se realiza reutilización de contraseñas en alguno de los usuarios, y vemos que el usuario `mtz`, utiliza la misma contraseña que la de la base de datos
 
-<img src="/images/Pasted image 20260212192229.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Movimiento lateral" width="373" height="95" loading="lazy" decoding="async" src="/images/Pasted image 20260212192229.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por consecuencia, nos conectaremos por `SSH`, para tener una consola más estable
 
@@ -151,13 +151,13 @@ ssh mtz@permx.htb
 ```
 
 
-<img src="/images/Pasted image 20260212192319.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Movimiento lateral" width="517" height="192" loading="lazy" decoding="async" src="/images/Pasted image 20260212192319.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Escalada de privilegios
 
 Si vemos qué comando podemos utilizar con `sudo`, vemos que tenemos permiso para ejecutar el script `/opt/acl.sh`, sin la necesidad de proporcionar contraseña.
 
-<img src="/images/Pasted image 20260212192416.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Escalada de privilegios" width="1027" height="124" loading="lazy" decoding="async" src="/images/Pasted image 20260212192416.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Analizando el script, es el siguiente
 
@@ -208,16 +208,16 @@ sudo /opt/acl.sh mtz rwx /home/mtz/passwd
 
 Ahora editamos el `/etc/passwd`, quitando la `x` que está justo después de `root`
 
-<img src="/images/Pasted image 20260212201213.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Abusando script mal implementado" width="260" height="38" loading="lazy" decoding="async" src="/images/Pasted image 20260212201213.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Quedando así como se muestra a continuación
 
-<img src="/images/Pasted image 20260212201246.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Abusando script mal implementado" width="259" height="52" loading="lazy" decoding="async" src="/images/Pasted image 20260212201246.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 y ahora podemos migrar al usuario `root`, sin proporcionar contraseña
 
-<img src="/images/Pasted image 20260212201311.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Abusando script mal implementado" width="315" height="71" loading="lazy" decoding="async" src="/images/Pasted image 20260212201311.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 con ello tenemos acceso a la cuenta de privilegios máximos del sistema, por tanto podemos leer las flags, y terminar la máquina.
 
-<img src="/images/Pasted image 20260212201354.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Permx Machine: Abusando script mal implementado" width="358" height="96" loading="lazy" decoding="async" src="/images/Pasted image 20260212201354.png" style="width:100%; height:auto; display:block; margin:auto;">

@@ -62,149 +62,206 @@ body.colorscheme-dark .content .post .post-meta .tags .tag {
 }
 
 // ============================================================
-//  Tarjetas de certificación (antes estaban inline en about.md)
+//  ABOUT y PROYECTOS (los estilos usan los tokens definidos más abajo)
 // ============================================================
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+
+// Texto alineado a la izquierda en todo el sitio (el theme justifica).
+.content p,
+.content article p {
+  text-align: left;
+  hyphens: manual;
 }
 
-.cert-card {
-  background-color: $alt-bg-color;
-  border: 1px solid $darker-alt-bg-color;
-  border-radius: 10px;
-  padding: 25px 15px;
+.page .about-lead {
+  max-width: 60rem;
+  font-size: 2.3rem;
+  line-height: 1.45;
+  color: var(--ink-strong);
+  margin-bottom: 2.4rem;
+}
+
+.page > article > div > p,
+.page p {
+  max-width: 68rem;
+}
+
+.now {
   display: flex;
-  flex-direction: column;
+  gap: 1.6rem;
+  align-items: baseline;
+  max-width: 68rem;
+  margin: 3.2rem 0 5.6rem;
+  padding: 1.6rem 2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  border-radius: 0 0.6rem 0.6rem 0;
+
+  p { margin: 0; }
+}
+
+.now-label {
+  font-family: "Martian Mono", monospace;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cert-group {
+  margin-top: 2.8rem;
+
+  h3 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin: 0 0 1.2rem;
+  }
+}
+
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+  gap: 0 3.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.cert {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 1.6rem;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
+  margin: 0;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
 
-  &:hover {
-    transform: translateY(-5px);
-    border-color: $link-color;
-    box-shadow: 0 10px 30px rgba(109, 40, 217, 0.12);
-  }
-
-  img {
-    max-height: 90px;
-    width: auto;
-    margin-bottom: 15px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  img.white-circle {
-    background-color: #ffffff;
-    border-radius: 50%;
-    padding: 8px;
-    aspect-ratio: 1 / 1;
+  img, .cert-slot {
+    grid-row: 1 / 3;
+    width: 5.6rem;
+    height: 5.6rem;
     object-fit: contain;
+  }
+
+  img.cert-round {
+    background: #fff;
+    border-radius: 50%;
+    padding: 0.4rem;
+  }
+}
+
+.cert-name {
+  align-self: end;
+  font-family: "Martian Mono", monospace;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.cert-detail {
+  align-self: start;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.cert-pending {
+  .cert-slot {
+    border: 2px dashed var(--accent);
+    border-radius: 50%;
     box-sizing: border-box;
   }
-
-  p {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: $fg-color;
-    line-height: 1.4;
-  }
+  .cert-name { color: var(--accent); }
 }
 
-body.colorscheme-dark .cert-card {
-  background-color: $alt-bg-color-dark;
-  border-color: $lighter-alt-bg-color-dark;
-
-  &:hover {
-    border-color: $link-color-dark;
-    box-shadow: 0 10px 30px rgba(183, 148, 246, 0.12);
-  }
-
-  p {
-    color: $fg-color-dark;
-  }
+// ---------- Proyectos ----------
+.list ul.project-list {
+  margin: 3.2rem 0 0;
+  border-top: 1px solid var(--line);
 }
 
-// ============================================================
-//  Tarjetas de proyectos
-// ============================================================
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  margin-top: 24px;
-}
-
-.project-card {
+.list ul.project-list li.project {
   display: block;
-  background-color: $alt-bg-color;
-  border: 1px solid $darker-alt-bg-color;
-  border-radius: 10px;
-  padding: 24px;
-  text-decoration: none;
-  color: $fg-color;
-  transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
+  margin: 0;
+  padding: 2.8rem 0;
+  border-bottom: 1px solid var(--line);
 
-  &:hover,
-  &:focus {
-    transform: translateY(-5px);
-    border-color: $link-color;
-    box-shadow: 0 10px 30px rgba(109, 40, 217, 0.12);
-    text-decoration: none;
-    color: $fg-color;
-  }
+  p { margin: 0.8rem 0 0; max-width: 68rem; font-size: 1.7rem; }
+}
 
-  .project-icon {
-    font-size: 1.8rem;
-    color: $link-color;
-    margin-bottom: 12px;
-  }
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
 
-  h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.9rem;
-    color: $alt-fg-color;
-  }
-
-  p {
+  h2 {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 1.5;
-    color: $fg-color;
-    opacity: 0.85;
-    text-align: left;
+    font-size: 2.2rem;
+    font-weight: 600;
+    a { color: var(--ink-strong); }
+    a:hover, a:focus-visible { color: var(--accent); }
   }
 }
 
-body.colorscheme-dark .project-card {
-  background-color: $alt-bg-color-dark;
-  border-color: $lighter-alt-bg-color-dark;
-  color: $fg-color-dark;
+.status {
+  font-family: "Martian Mono", monospace;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.45rem 0.8rem 0.4rem;
+  border-radius: 0.4rem;
+  white-space: nowrap;
+}
 
-  &:hover,
-  &:focus {
-    border-color: $link-color-dark;
-    box-shadow: 0 10px 30px rgba(183, 148, 246, 0.12);
-    color: $fg-color-dark;
+.status-live { color: var(--accent); border: 1px solid currentColor; }
+.status-wip  { color: var(--ink-soft); border: 1px dashed currentColor; }
+
+.list ul.project-list li.project p.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+
+  span {
+    font-size: 1.3rem;
+    padding: 0.1rem 0.8rem;
+    border-radius: 0.4rem;
+    background: var(--panel);
+    color: var(--ink-soft);
+  }
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  font-family: "Martian Mono", monospace;
+  font-size: 1.4rem;
+}
+
+.elsewhere {
+  margin-top: 5.6rem;
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
   }
 
-  .project-icon {
-    color: $link-color-dark;
-  }
+  ul { margin: 1.2rem 0 0; }
 
-  h3 {
-    color: $alt-fg-color-dark;
-  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.2rem;
+    margin: 0 0 1rem;
+    font-size: 1.7rem;
 
-  p {
-    color: $fg-color-dark;
+    a { font-family: "Martian Mono", monospace; font-size: 1.5rem; }
+    span { color: var(--ink-soft); font-size: 1.6rem; }
   }
 }
 
@@ -217,4 +274,754 @@ body.colorscheme-dark .project-card {
   height: 2em;
   vertical-align: -0.1875em;
   fill: currentColor;
+}
+
+// ============================================================
+//  REDISEÑO 2026 — tipografía, tokens de dificultad, home,
+//  lista de writeups, ficha del post y bloques de código.
+// ============================================================
+
+// ---------- Fuentes locales ----------
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/site/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/site/atkinson-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/site/martian-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+$display: "Martian Mono", $code-font-family;
+
+// ---------- Tokens (claro por defecto, oscuro abajo) ----------
+@mixin tokens-light {
+  --d-very-easy: #175a7e;
+  --d-easy: #1c663f;
+  --d-medium: #7a4f08;
+  --d-hard: #a12a37;
+  --ink: #{$fg-color};
+  --ink-strong: #{$alt-fg-color};
+  --ink-soft: #5e5470;
+  --line: #{$darker-alt-bg-color};
+  --panel: #{$alt-bg-color};
+  --accent: #{$link-color};
+  --tile-off: #c6bbd6;
+}
+@mixin tokens-dark {
+  --d-very-easy: #7cc4e8;
+  --d-easy: #7fd1a0;
+  --d-medium: #e9b65f;
+  --d-hard: #f2848f;
+  --ink: #{$fg-color-dark};
+  --ink-strong: #{$alt-fg-color-dark};
+  --ink-soft: #9d91b0;
+  --line: #{$lighter-alt-bg-color-dark};
+  --panel: #{$alt-bg-color-dark};
+  --accent: #{$link-color-dark};
+  --tile-off: #3a3049;
+}
+
+body { @include tokens-light; }
+body.colorscheme-dark { @include tokens-dark; }
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto { @include tokens-dark; }
+}
+
+.diff-very-easy { --d: var(--d-very-easy); }
+.diff-easy      { --d: var(--d-easy); }
+.diff-medium    { --d: var(--d-medium); }
+.diff-hard      { --d: var(--d-hard); }
+
+// ---------- Tipografía general ----------
+body {
+  font-size: 1.8rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4,
+.navigation .navigation-title {
+  font-family: $display;
+  letter-spacing: -0.01em;
+}
+
+.navigation .navigation-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.navigation .navigation-list .navigation-item a {
+  font-family: $display;
+  font-size: 1.4rem;
+}
+
+// Pastilla de dificultad (lista, home y ficha)
+.diff {
+  display: inline-block;
+  font-family: $display;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.45rem 0.8rem 0.4rem;
+  border-radius: 0.4rem;
+  color: var(--d);
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+// Foco visible en todo lo interactivo que añadimos
+.target:focus-visible,
+.wu-link:focus-visible,
+.filters button:focus-visible,
+.code-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+// ============================================================
+//  HOME
+// ============================================================
+.home {
+  max-width: 100rem;
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+
+.home-intro {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 6rem;
+}
+
+.home-avatar {
+  width: 11.2rem;
+  height: 11.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--line);
+}
+
+.home-name {
+  margin: 0;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink-strong);
+}
+
+.home-role {
+  margin: 1.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.7rem;
+  line-height: 1.55;
+}
+
+// El theme centra .about ul; aquí lo alineamos con el texto.
+.home-social {
+  text-align: left;
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+    display: flex;
+    gap: 1.4rem;
+    li { margin: 0; list-style: none; }
+    a { color: var(--ink-soft); }
+    a:hover, a:focus-visible { color: var(--accent); }
+  }
+}
+
+.home h2 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+  color: var(--ink-strong);
+}
+
+.wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+}
+
+.wall-count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.6rem;
+}
+
+.diff-legend {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.2rem;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+
+  li { display: flex; align-items: center; gap: 0.8rem; margin: 0; }
+  .swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 2px;
+    background: var(--d);
+  }
+  .n { font-family: $display; font-size: 1.3rem; color: var(--ink); }
+}
+
+// La pared: un tablero continuo dividido en celdas (1px de "ranura").
+.wall-grid {
+  list-style: none;
+  padding: 1px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  overflow: hidden;
+
+  li {
+    margin: 0;
+    display: flex;
+    box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line);
+  }
+}
+
+.target {
+  --d: var(--tile-off);
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.3rem 1.4rem 1.2rem 1.8rem;
+  background: var(--panel);
+  color: var(--ink-strong);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  // Barra de dificultad a la izquierda
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--d);
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+    background: color-mix(in srgb, var(--panel) 82%, var(--d));
+  }
+
+  &.t-very-easy { --d: var(--d-very-easy); }
+  &.t-easy      { --d: var(--d-easy); }
+  &.t-medium    { --d: var(--d-medium); }
+  &.t-hard      { --d: var(--d-hard); }
+}
+
+.wall-grid .target .target-name {
+  color: var(--ink-strong);
+}
+
+.target-name {
+  font-family: $display;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.target-os {
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+}
+
+// Única animación del sitio: las máquinas se "encienden" en orden
+// cronológico, como hosts respondiendo a un escaneo.
+@media (prefers-reduced-motion: no-preference) {
+  .wall-grid .target {
+    animation: host-up 0.5s ease-out both;
+    animation-delay: calc(var(--i, 0) * 40ms + 150ms);
+  }
+}
+
+@keyframes host-up {
+  from {
+    opacity: 0.35;
+    --d: var(--tile-off);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.recent {
+  margin-top: 6rem;
+}
+
+.recent-more {
+  margin-top: 1.6rem;
+  font-family: $display;
+  font-size: 1.4rem;
+}
+
+// ============================================================
+//  LISTAS (writeups, labs, home)
+// ============================================================
+.wu-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.list ul.wu-list li.wu,
+.wu-list .wu {
+  display: block;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list ul.wu-list li.wu[hidden],
+.wu-list .wu[hidden] { display: none; }
+
+.wu-link {
+  display: block;
+  padding: 1.8rem 0.4rem;
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+    .wu-name { color: var(--accent); }
+  }
+}
+
+.wu-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+
+.wu-name {
+  font-family: $display;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+  transition: color 0.15s ease;
+}
+
+.wu-os {
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.wu-date {
+  margin-left: auto;
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.wu-desc {
+  display: block;
+  margin-top: 0.6rem;
+  max-width: 68rem;
+  font-size: 1.6rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.wu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+
+  span {
+    font-size: 1.3rem;
+    padding: 0.1rem 0.8rem;
+    border-radius: 0.4rem;
+    background: var(--panel);
+    color: var(--ink-soft);
+  }
+}
+
+// ---------- Filtros ----------
+.filters {
+  margin: 2.4rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &[hidden] { display: none; }
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.filter-label {
+  min-width: 9rem;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.filters button {
+  font: inherit;
+  font-size: 1.4rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover { border-color: var(--accent); }
+
+  &[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: $bg-color-dark;
+  }
+}
+
+.filter-status {
+  margin: 0.4rem 0 0;
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.filter-empty {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+}
+
+// ============================================================
+//  POST: ficha del objetivo + lectura
+// ============================================================
+.target-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 3.2rem;
+  margin: 2rem 0 1.2rem;
+  padding: 1.4rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+
+  div { display: flex; flex-direction: column; gap: 0.3rem; }
+  dt { font-size: 1.3rem; color: var(--ink-soft); font-weight: 400; }
+  dd { margin: 0; font-family: $display; font-size: 1.5rem; font-weight: 600; color: var(--ink-strong); }
+}
+
+.post .post-title .title {
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+// Ancho de lectura cómodo; el código puede usar todo el ancho.
+.post .post-content {
+  > p, > ul, > ol, > blockquote, > h1, > h2, > h3, > h4 {
+    max-width: 68rem;
+  }
+  p { text-align: left; }
+  h1 { font-size: 2.6rem; margin-top: 4.8rem; }
+  h2 { font-size: 2.1rem; margin-top: 3.6rem; }
+  h3 { font-size: 1.8rem; }
+}
+
+// Código en línea
+.post-content :not(pre) > code {
+  font-size: 0.82em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+  background: var(--panel);
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+// ---------- Bloques de código ----------
+.highlight pre {
+  font-size: 1.4rem;
+  line-height: 1.7;
+}
+
+// .highlight .code-bar para ganarle a la regla del theme ".highlight div"
+.highlight .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2rem 0 0;
+  padding: 0.6rem 0.8rem 0.6rem 1.4rem;
+  background: #0d1117; // mismo fondo que el estilo github-dark
+  border-radius: 1rem 1rem 0 0;
+  border-bottom: 1px solid #262c36;
+}
+
+.code-bar + pre,
+.code-bar + div > pre,
+.code-bar + div {
+  margin-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+.code-lang {
+  font-family: $display;
+  font-size: 1.2rem;
+  color: #8b949e;
+}
+
+.code-copy {
+  font-family: $display;
+  font-size: 1.2rem;
+  padding: 0.3rem 1rem;
+  border-radius: 0.4rem;
+  border: 1px solid #30363d;
+  background: transparent;
+  color: #c9d1d9;
+  cursor: pointer;
+
+  &:hover { border-color: #b794f6; color: #fff; }
+  &.is-done { border-color: #7fd1a0; color: #7fd1a0; }
+}
+
+// ============================================================
+//  Móvil
+// ============================================================
+@media (max-width: 600px) {
+  .home { padding-top: 2rem; }
+  .home-intro { flex-direction: column; align-items: flex-start; gap: 2rem; margin-bottom: 4.4rem; }
+  .home-avatar { width: 8rem; height: 8rem; }
+  .wall-grid { grid-template-columns: repeat(2, 1fr); }
+  .wu-date { margin-left: 0; width: 100%; }
+  .filter-label { width: 100%; }
+}
+
+// ---------- Accesibilidad: salto al contenido ----------
+.skip-link {
+  position: absolute;
+  left: 1.6rem;
+  top: -10rem;
+  z-index: 200;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: $bg-color-dark;
+  font-family: "Martian Mono", monospace;
+  font-size: 1.4rem;
+
+  &:focus {
+    top: 1.2rem;
+    color: $bg-color-dark;
+    text-decoration: none;
+  }
+}
+
+#contenido:focus { outline: none; }
+
+.colorscheme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+// ============================================================
+//  SEGUNDA PASADA: capturas, índice, anterior/siguiente,
+//  cabecera del post, menú activo y botón de tema en la barra.
+// ============================================================
+
+// ---------- Capturas: tamaño real, sin estirar ----------
+// !important: los .md traen style="width:100%" inline.
+.post-content img {
+  width: auto !important;
+  max-width: 100%;
+  height: auto !important;
+  margin: 2.4rem auto !important;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+// ---------- Cabecera del post ----------
+.post .post-meta .date {
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+
+  i { color: var(--ink-soft); }
+}
+
+.post-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0 0 1rem;
+
+  li { margin: 0; }
+
+  a {
+    display: inline-block;
+    font-size: 1.3rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 0.4rem;
+    background: var(--panel);
+    color: var(--ink-soft);
+
+    &:hover, &:focus-visible {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+}
+
+// ---------- Índice desplegable ----------
+.toc {
+  max-width: 68rem;
+  margin: 0 0 3.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+
+  summary {
+    cursor: pointer;
+    padding: 1.2rem 1.6rem;
+    font-family: "Martian Mono", monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink-strong);
+
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  }
+
+  &[open] summary { border-bottom: 1px solid var(--line); }
+
+  nav { padding: 0.8rem 1.6rem 1.2rem; }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul ul { padding-left: 1.8rem; }
+
+  li { margin: 0.4rem 0; font-size: 1.5rem; line-height: 1.45; }
+
+  a { color: var(--ink); }
+  a:hover, a:focus-visible { color: var(--accent); }
+}
+
+// ---------- Anterior / siguiente ----------
+.prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin: 6rem 0 2rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.prevnext-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 1.6rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+
+  &.next {
+    grid-column: 2;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  &:hover, &:focus-visible {
+    text-decoration: none;
+    border-color: var(--accent);
+    .prevnext-name { color: var(--accent); }
+  }
+
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+.prevnext-label {
+  width: 100%;
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+}
+
+.prevnext-name {
+  font-family: "Martian Mono", monospace;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+  transition: color 0.15s ease;
+}
+
+// ---------- Menú: sección activa ----------
+.navigation .navigation-list .navigation-item a.is-active {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.6rem;
+}
+
+// ---------- Botón de tema dentro de la barra ----------
+.navigation #dark-mode-toggle.nav-toggle {
+  position: static;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  vertical-align: middle;
+
+  &:hover { color: var(--accent); }
+}
+
+@media (max-width: 600px) {
+  .prevnext { grid-template-columns: 1fr; }
+  .prevnext-link.next { grid-column: 1; }
+}
+
+@media only screen and (max-width: 768px) {
+  .navigation .navigation-list .nav-toggle-item {
+    padding-bottom: 1.6rem;
+  }
 }

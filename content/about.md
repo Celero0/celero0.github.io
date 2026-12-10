@@ -3,39 +3,61 @@ date = '2025-11-15T01:50:17Z'
 draft = false
 title = 'Sobre mí'
 +++
-Soy estudiante de último año de **Ingeniería en Conectividad y Redes**, certificado en **eJPT (eLearnSecurity Junior Penetration Tester)**, **Cisco CCST Cybersecurity**, **Cisco Ethical Hacker**, **AWS Cloud Foundations** y **Google IT Automation with Python**. Apasionado por la **ciberseguridad**, las **redes** y la **programación**, con especial interés en **pentesting** y **ethical hacking**, y actualmente preparándome para la **CWES (Certified Web Exploitation Specialist)** de **Hack The Box**, enfocada en explotación web y bug bounty.
+<p class="about-lead">Soy Ingeniero en Conectividad y Redes, con foco en pentesting y ethical hacking.</p>
 
-En este blog comparto [writeups](/posts/) de máquinas HackTheBox, [laboratorios de redes](/labs/) (routing, switching y WAN) y experiencias relacionadas con el **hacking ético**, con el objetivo de documentar mi progreso y aportar a la comunidad.
+Me apasionan la **ciberseguridad**, las **redes** y la **programación**.
 
-<br>
+En este blog comparto [writeups](/posts/) de máquinas de Hack The Box, [laboratorios de redes](/labs/) (routing, switching y WAN) y experiencias relacionadas con el hacking ético, para documentar mi progreso y aportar a la comunidad.
+
+<div class="now">
+  <span class="now-label">Ahora</span>
+  <p>Preparando la <strong>CWES</strong> (Certified Web Exploitation Specialist) de Hack The Box, enfocada en explotación web y bug bounty.</p>
+</div>
 
 ## Certificaciones
 
-<div class="cert-grid">
-  
-  <div class="cert-card">
-    <img src="/images/ejpt.svg" alt="eJPT Certification">
-    <p>eLearnSecurity Junior Penetration Tester<br>(eJPT)</p>
-  </div>
+<div class="cert-groups">
 
-  <div class="cert-card">
-    <img src="/images/cisco-ccst.png" alt="Cisco CCST Cybersecurity" class="white-circle">
-    <p>Cisco CCST Cybersecurity</p>
-  </div>
+  <section class="cert-group">
+    <h3>Seguridad ofensiva</h3>
+    <ul class="cert-list">
+      <li class="cert">
+        <img src="/images/ejpt.svg" alt="" width="56" height="56">
+        <span class="cert-name">eJPT</span>
+        <span class="cert-detail">eLearnSecurity Junior Penetration Tester</span>
+      </li>
+      <li class="cert">
+        <img src="/images/certs/cisco-ethical.png" alt="" width="56" height="56">
+        <span class="cert-name">Ethical Hacker</span>
+        <span class="cert-detail">Cisco Networking Academy</span>
+      </li>
+      <li class="cert">
+        <img src="/images/certs/cisco-ccst.png" alt="" width="56" height="56" class="cert-round">
+        <span class="cert-name">CCST Cybersecurity</span>
+        <span class="cert-detail">Cisco Certified Support Technician</span>
+      </li>
+      <li class="cert cert-pending">
+        <span class="cert-slot" aria-hidden="true"></span>
+        <span class="cert-name">CWES</span>
+        <span class="cert-detail">Hack The Box, en preparación</span>
+      </li>
+    </ul>
+  </section>
 
-  <div class="cert-card">
-    <img src="/images/cisco-ethical.png" alt="Cisco Ethical Hacker">
-    <p>Cisco Networking Academy<br>Ethical Hacker</p>
-  </div>
-
-  <div class="cert-card">
-    <img src="/images/aws-cloud.png" alt="AWS Academy Cloud Foundations">
-    <p>AWS Academy<br>Cloud Foundations</p>
-  </div>
-
-  <div class="cert-card">
-    <img src="/images/google-it-automation.png" alt="Google IT Automation with Python">
-    <p>Google<br>IT Automation with Python</p>
-  </div>
+  <section class="cert-group">
+    <h3>Cloud y automatización</h3>
+    <ul class="cert-list">
+      <li class="cert">
+        <img src="/images/certs/aws-cloud.png" alt="" width="56" height="56">
+        <span class="cert-name">Cloud Foundations</span>
+        <span class="cert-detail">AWS Academy</span>
+      </li>
+      <li class="cert">
+        <img src="/images/certs/google-it-automation.png" alt="" width="56" height="56">
+        <span class="cert-name">IT Automation with Python</span>
+        <span class="cert-detail">Google</span>
+      </li>
+    </ul>
+  </section>
 
 </div>

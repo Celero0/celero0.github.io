@@ -1,40 +1,37 @@
 ---
 title: "Proyectos"
-description: "Herramientas y laboratorios de ciberseguridad ofensiva y redes."
+description: "Herramientas de ciberseguridad ofensiva y redes que desarrollo."
 ---
 
-Aquí reúno las **herramientas** que desarrollo y los **proyectos** en los que estoy trabajando. Para los laboratorios de redes, revisa la sección [Labs](/labs/); para las máquinas resueltas, [Writeups](/posts/).
+Aquí reúno las herramientas que desarrollo y los proyectos en los que estoy trabajando. Los laboratorios de redes están en [Labs](/labs/) y las máquinas resueltas en [Writeups](/posts/).
 
-<div class="project-grid">
+<ul class="project-list">
 
-  <a class="project-card" href="https://github.com/Celero0/fiberhome-mundo-admin-recovery" target="_blank" rel="noopener noreferrer">
-    <div class="project-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
-    <h3>FiberHome Admin Recovery</h3>
+  <li class="project">
+    <div class="project-head">
+      <h2><a href="https://github.com/Celero0/fiberhome-mundo-admin-recovery" target="_blank" rel="noopener noreferrer">FiberHome Admin Recovery</a></h2>
+      <span class="status status-live">Publicado</span>
+    </div>
     <p>Recupera la contraseña de administrador de las ONT GPON FiberHome aprovisionadas por Mundo Pacífico (Chile).</p>
-  </a>
+    <p class="project-meta"><span>Redes</span><span>GPON</span><span>Hardware de ISP</span></p>
+    <a class="project-link" href="https://github.com/Celero0/fiberhome-mundo-admin-recovery" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver el código en GitHub</a>
+  </li>
 
-  <div class="project-card">
-    <div class="project-icon"><i class="fa-solid fa-flag" aria-hidden="true"></i></div>
-    <h3>CTFd Lab</h3>
-    <p>Proyecto de CTF de práctica: despliegue local de CTFd para montar y resolver retos propios. <em>Próximamente.</em></p>
-  </div>
+  <li class="project">
+    <div class="project-head">
+      <h2>CTFd Lab</h2>
+      <span class="status status-wip">En desarrollo</span>
+    </div>
+    <p>CTF de práctica: despliegue local de CTFd para montar y resolver retos propios.</p>
+    <p class="project-meta"><span>CTF</span></p>
+  </li>
 
-  <a class="project-card" href="https://github.com/Celero0/" target="_blank" rel="noopener noreferrer">
-    <div class="project-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div>
-    <h3>Repositorios</h3>
-    <p>Scripts, notas y herramientas de pentesting que publico en mi GitHub.</p>
-  </a>
+</ul>
 
-  <a class="project-card" href="https://app.hackthebox.com/public/users/2051078/" target="_blank" rel="noopener noreferrer">
-    <div class="project-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
-    <h3>Hack The Box</h3>
-    <p>Máquinas y challenges resueltos, con su writeup paso a paso.</p>
-  </a>
-
-  <a class="project-card" href="/posts/">
-    <div class="project-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
-    <h3>Writeups</h3>
-    <p>Resolución de máquinas Windows y Linux, Active Directory y retos web.</p>
-  </a>
-
+<div class="elsewhere">
+  <h2>En otros sitios</h2>
+  <ul>
+    <li><a href="https://github.com/Celero0/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a> <span>scripts, notas y herramientas de pentesting</span></li>
+    <li><a href="https://app.hackthebox.com/public/users/2051078/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cube" aria-hidden="true"></i> Hack The Box</a> <span>perfil público con máquinas y challenges</span></li>
+  </ul>
 </div>

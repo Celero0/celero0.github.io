@@ -1,0 +1,15 @@
+{{- $name := partial "target/name.html" . -}}
+{{- $diff := .Params.difficulty | default "" -}}
+{{- $d := $diff | lower | urlize -}}
+<li class="wu" data-os="{{ .Params.os | lower }}" data-diff="{{ $d }}">
+  <a class="wu-link" href="{{ .RelPermalink }}">
+    <span class="wu-head">
+      <span class="wu-name">{{ $name }}</span>
+      {{ with $diff }}<span class="diff diff-{{ $d }}">{{ . }}</span>{{ end }}
+      {{ with .Params.os }}<span class="wu-os">{{ . }}{{ if eq $.Params.kind "challenge" }} challenge{{ end }}</span>{{ end }}
+      <time class="wu-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+    </span>
+    {{ with .Description }}<span class="wu-desc">{{ . }}</span>{{ end }}
+    {{ with .Params.tags }}<span class="wu-tags">{{ range first 5 . }}<span>{{ . }}</span>{{ end }}</span>{{ end }}
+  </a>
+</li>

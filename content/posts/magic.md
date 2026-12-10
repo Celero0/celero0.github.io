@@ -2,18 +2,18 @@
 draft = false
 date = 2026-01-31T01:35:22Z
 title = "Magic Machine - HackTheBox"
-description = "Esta es una máquina de nivel medio de la plataforma HackThebox, en la cual se tocan varias vulnerabilidades, como SQLi, file upload y PathHijacking"
+kind = "machine"
+os = "Linux"
+difficulty = "Medium"
+description = "Writeup de Magic (HTB, Medium): SQL injection para extraer credenciales, subida de una webshell evadiendo el filtro de imágenes y escalada con path hijacking."
 slug = ""
 authors = []
-tags = []
+tags = ["SQLI", "Fileupload", "PathHijacking"]
 categories = []
 externalLink = ""
 series = []
 +++
 
--------------------------
-- Tags: #Machine #Linux #Medium #SQLI #Fileupload #PathHijacking
-----------------
 # Introducción
 
 Esta es una máquina Linux que aloja un servidor web con una aplicación que permite subir imágenes una vez autenticado. Debido a que no contamos con credenciales válidas, se busca una vía de acceso alternativa, logrando un bypass del login mediante una vulnerabilidad de inyección SQL (SQLi).
@@ -33,25 +33,25 @@ Realizamos un escaneo de los puertos, encontrando como resultado el puerto `80` 
 nmap -p- --open -sS -vvv --min-rate 5000 -n -Pn 10.10.11.233 -oG allPorts
 ```
 
-<img src="/images/Pasted image 20260129185051.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Enumeración Nmap" width="589" height="174" decoding="async" src="/images/Pasted image 20260129185051.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 En cuenta a las versiones de estos servicios, tenemos las siguiente
 
-<img src="/images/Pasted image 20260129185134.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Enumeración Nmap" width="666" height="173" loading="lazy" decoding="async" src="/images/Pasted image 20260129185134.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Enumeración HTTP
 
 La página web es súper simple, tiene un apartado principal, y uno de `login`
 
-<img src="/images/Pasted image 20260129235839.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Enumeración HTTP" width="1901" height="882" loading="lazy" decoding="async" src="/images/Pasted image 20260129235839.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si vamos a `/login`, vemos que necesitamos proporcionar un usuario y contraseña
 
-<img src="/images/Pasted image 20260129235927.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Enumeración HTTP" width="475" height="211" loading="lazy" decoding="async" src="/images/Pasted image 20260129235927.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Si utilizamos un usuario cualquiera `test:test`, vemos el siguiente mensaje
 
-<img src="/images/Pasted image 20260129235950.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Enumeración HTTP" width="533" height="283" loading="lazy" decoding="async" src="/images/Pasted image 20260129235950.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora si mandamos `test':test`, el primer parámetro con una comilla `'`, vemos que deja de aparecer el mensaje de error, por tanto parece ser vulnerable a SQLi
 
@@ -65,7 +65,7 @@ username=test&password=test' or '1'='1'--+-
 
 Enviándolo, vemos que nos redirige hacia `upload.php`
 
-<img src="/images/Pasted image 20260130001155.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando SQLi" width="1082" height="345" loading="lazy" decoding="async" src="/images/Pasted image 20260130001155.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto la web es vulnerable a SQLi, probaremos con una igualdad errónea, para ver si nos muestra un mensaje diferente
 
@@ -79,7 +79,7 @@ y vemos que aparece nuevamente el error de `Javascript`
 <script>alert('Wrong Username or Password')</script>
 ```
 
-<img src="/images/Pasted image 20260130001457.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando SQLi" width="996" height="114" loading="lazy" decoding="async" src="/images/Pasted image 20260130001457.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto tenemos una vía para enumerar la base de datos
 
@@ -255,15 +255,15 @@ Utilizando el script obtenemos las siguientes credenciales: `admin:Th3s3usW4sK1n
 
 Utilizando las credenciales obtenidas, nos podemos loguear en la página de `login`
 
-<img src="/images/Pasted image 20260130005105.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="394" height="204" loading="lazy" decoding="async" src="/images/Pasted image 20260130005105.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 y nos redirige hacia `upload.php`, donde podemos subir imágenes
 
-<img src="/images/Pasted image 20260130005319.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="849" height="663" loading="lazy" decoding="async" src="/images/Pasted image 20260130005319.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Probando con una imagen cualquier `.jpeg`, vemos que dice que se ha subido exitosamente, pero no sabemos a qué directorio se sube
 
-<img src="/images/Pasted image 20260130005608.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1157" height="663" loading="lazy" decoding="async" src="/images/Pasted image 20260130005608.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto vamos a realizar un fuzzeo, para encontrar el directorio que alberga las imágenes que subimos, para ello usaremos `FUFF`, de la siguiente manera 
 
@@ -273,7 +273,7 @@ ffuf -u http://10.129.7.48/images/FUZZ -w /usr/share/seclists/Discovery/Web-Cont
 
 y encontramos dos directorios `images`, y `assets`
 
-<img src="/images/Pasted image 20260130005708.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="801" height="89" loading="lazy" decoding="async" src="/images/Pasted image 20260130005708.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora si realizamos otro fuzzeo en el directorio `/images`, de la siguiente forma
 
@@ -283,27 +283,27 @@ ffuf -u http://10.129.7.48/images/FUZZ -w /usr/share/seclists/Discovery/Web-Cont
 
 Encontramos el directorio `uploads`
 
-<img src="/images/Pasted image 20260130005929.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="809" height="72" loading="lazy" decoding="async" src="/images/Pasted image 20260130005929.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora si vamos al directorio `/images/uploads/image.jpeg`, que es el foto que subimos previamente, encontramos que ahí se encuentra
 
-<img src="/images/Pasted image 20260130010125.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1067" height="780" loading="lazy" decoding="async" src="/images/Pasted image 20260130010125.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto sabemos el directorio que alberga los archivos que estamos subiendo.
 
 Ahora si intentamos subir un archivo vacío, nos aparece el siguiente mensaje de error
 
-<img src="/images/Pasted image 20260130010220.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="563" height="346" loading="lazy" decoding="async" src="/images/Pasted image 20260130010220.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto interceptaremos la petición con `burpsuite`, para ver cómo se tramita.
 
 Vemos que si la mandamos sin más, se sube correctamente
 
-<img src="/images/Pasted image 20260130010330.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="921" height="449" loading="lazy" decoding="async" src="/images/Pasted image 20260130010330.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Pero si cambiamos el `filename`, a otro que no sea `JPG`, `JPEG` o `PNG`, da un mensaje de error.
 
-<img src="/images/Pasted image 20260130010429.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1065" height="167" loading="lazy" decoding="async" src="/images/Pasted image 20260130010429.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Probaremos usar doble extensión, e insertaremos código `PHP` al final del todo, para verificar si se interpreta.
 
@@ -317,15 +317,15 @@ y en `filename`, pondremos `test.php.jpg`
 
 de la siguiente forma
 
-<img src="/images/Pasted image 20260130010728.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="615" height="162" loading="lazy" decoding="async" src="/images/Pasted image 20260130010728.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 y el código al final del todo
 
-<img src="/images/Pasted image 20260130010741.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="598" height="131" loading="lazy" decoding="async" src="/images/Pasted image 20260130010741.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 y ahora vamos hacia `/images/uploads/test.php.jpg` y vemos que el código `PHP` fue interpretado, por tanto tenemos ejecución de código
 
-<img src="/images/Pasted image 20260130010820.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1899" height="593" loading="lazy" decoding="async" src="/images/Pasted image 20260130010820.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora podemos subir un archivo malicioso, que nos envíe una consola interactiva hacia un puerto en el que estaremos en escucha con `nc`
 
@@ -337,11 +337,11 @@ y ejecutaremos el código de `Pentestmonkey` https://raw.githubusercontent.com/p
 
 Subimos el archivo `shell.php.jgp`, y ahora lo ejecutamos
 
-<img src="/images/Pasted image 20260130011120.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1896" height="596" loading="lazy" decoding="async" src="/images/Pasted image 20260130011120.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 y conseguimos la consola interactiva en nuestro terminal
 
-<img src="/images/Pasted image 20260130011149.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando File Upload" width="1026" height="239" loading="lazy" decoding="async" src="/images/Pasted image 20260130011149.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 # Movimiento lateral
 
@@ -349,17 +349,17 @@ Si nos vamos al directorio `/home`, encontramos que existe el usuario `theseus`.
 
 Además si vemos el `/etc/passwd`, y buscamos por los usuarios que usen `bash`, vemos que aparece solamente `root` y `theseus`
 
-<img src="/images/Pasted image 20260130011332.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Movimiento lateral" width="499" height="83" loading="lazy" decoding="async" src="/images/Pasted image 20260130011332.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Como obtuvimos la contraseña de `admin`, en el dumpeo de la base de datos, probaremos si es que se reutiliza la contraseña, probamos con `theseus:Th3s3usW4sK1ng`
 
 Y vemos que migramos de usuario exitosamente
 
-<img src="/images/Pasted image 20260130011511.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Movimiento lateral" width="612" height="187" loading="lazy" decoding="async" src="/images/Pasted image 20260130011511.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Ahora con el nuevo usuario podemos leer la `user.txt`
 
-<img src="/images/Pasted image 20260130011556.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Movimiento lateral" width="469" height="174" loading="lazy" decoding="async" src="/images/Pasted image 20260130011556.png" style="width:100%; height:auto; display:block; margin:auto;">
 # Escalando privilegios
 
 Para escalar privilegios buscamos por archivos con permisos SUID
@@ -370,11 +370,11 @@ find / -perm -4000 2>/dev/null
 
 y encontramos el binario `sysinfo`, que no es usual
 
-<img src="/images/Pasted image 20260130011831.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Escalando privilegios" width="512" height="69" loading="lazy" decoding="async" src="/images/Pasted image 20260130011831.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Al correrlo nos muestra mucho output, pero no da opción a nada
 
-<img src="/images/Pasted image 20260130011926.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Escalando privilegios" width="693" height="685" loading="lazy" decoding="async" src="/images/Pasted image 20260130011926.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 
 Le hacemos un `strings`, para ver los caracteres legibles, en búsqueda de comprender mejor el binario
@@ -387,7 +387,7 @@ strings /bin/sysinfo
 
 y encontramos las siguientes líneas interesantes
 
-<img src="/images/Pasted image 20260130012043.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando PathHijacking" width="513" height="510" loading="lazy" decoding="async" src="/images/Pasted image 20260130012043.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Vemos que utiliza `lshw`, `fdisk` y `cat`, sin proporcionar la ruta absoluta, por tanto es vulnerable a #PathHijacking 
 
@@ -403,7 +403,7 @@ y posteriormente agregaremos el contenido para cambiar `/bin/bash` a suid
 echo "chmod u+s /bin/bash" >> /tmp/lshw
 ```
 
-<img src="/images/Pasted image 20260130012615.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando PathHijacking" width="576" height="192" loading="lazy" decoding="async" src="/images/Pasted image 20260130012615.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Le damos permisos de ejecución para todos los usuarios
 
@@ -421,7 +421,7 @@ Ahora volvemos a correr el binario `/bin/sysinfo`
 
 y si vemos si ha cambiado `/bin/bash`, tenemos que ahora es `SUID`
 
-<img src="/images/Pasted image 20260130013110.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando PathHijacking" width="717" height="359" loading="lazy" decoding="async" src="/images/Pasted image 20260130013110.png" style="width:100%; height:auto; display:block; margin:auto;">
 
 Por tanto ahora podemos hacer el siguiente comando para tener privilegios de `root`
 
@@ -431,5 +431,5 @@ bash -p
 
 y tenemos privilegios máximos en el sistema, permitiéndonos poder leer la `root.txt` y comprometer totalmente la máquina víctima.
 
-<img src="/images/Pasted image 20260130013215.png" style="width:100%; height:auto; display:block; margin:auto;">
+<img alt="Captura de Magic Machine: Explotando PathHijacking" width="749" height="177" loading="lazy" decoding="async" src="/images/Pasted image 20260130013215.png" style="width:100%; height:auto; display:block; margin:auto;">
 

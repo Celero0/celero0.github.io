@@ -1,0 +1,40 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  {{- $pages := .Pages.ByDate.Reverse -}}
+  <section class="container list writeups">
+    <header>
+      <h1 class="title">
+        <a class="title-link" href="{{ .Permalink | safeURL }}">{{ .Title }}</a>
+      </h1>
+    </header>
+    {{ .Content }}
+
+    {{ if eq .Kind "section" }}
+    <div class="filters" hidden>
+      <div class="filter-group" role="group" aria-label="Filtrar por sistema">
+        <span class="filter-label">Sistema</span>
+        <button type="button" data-filter="os" data-value="" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="os" data-value="linux" aria-pressed="false">Linux</button>
+        <button type="button" data-filter="os" data-value="windows" aria-pressed="false">Windows</button>
+        <button type="button" data-filter="os" data-value="web" aria-pressed="false">Web</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filtrar por dificultad">
+        <span class="filter-label">Dificultad</span>
+        <button type="button" data-filter="diff" data-value="" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="diff" data-value="very-easy" aria-pressed="false">Very easy</button>
+        <button type="button" data-filter="diff" data-value="easy" aria-pressed="false">Easy</button>
+        <button type="button" data-filter="diff" data-value="medium" aria-pressed="false">Medium</button>
+        <button type="button" data-filter="diff" data-value="hard" aria-pressed="false">Hard</button>
+      </div>
+      <p class="filter-status" aria-live="polite">{{ len $pages }} writeups</p>
+    </div>
+    {{ end }}
+
+    <ul class="wu-list">
+      {{ range $pages }}{{ partial "target/row.html" . }}{{ end }}
+    </ul>
+    <p class="filter-empty" hidden>Ningún writeup coincide con esos filtros. Prueba con otra dificultad.</p>
+  </section>
+{{ end }}

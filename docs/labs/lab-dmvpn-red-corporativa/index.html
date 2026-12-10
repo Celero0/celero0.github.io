@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,40 +190,177 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-multilink-ppp">1. Multilink PPP</a></li>
-        <li><a href="#2-creación-de-servidor-dhcp">2. Creación de servidor DHCP</a></li>
-        <li><a href="#3-configuración-de-eigrp">3. Configuración de EIGRP</a></li>
-        <li><a href="#4-configuración-ip-helper">4. Configuración IP-HELPER</a></li>
-        <li><a href="#5-configuración-de-enlaces-acceso-y-seguridad">5. Configuración de enlaces Acceso y seguridad</a></li>
-        <li><a href="#6-creación-de-enlaces-troncales">6. Creación de enlaces Troncales</a></li>
-        <li><a href="#7-configuración-etherchannel">7. Configuración etherchannel</a></li>
-        <li><a href="#8-configuración-router-on-stick">8. Configuración Router On Stick</a></li>
-        <li><a href="#9-creación-de-servidor-dhcp">9. Creación de servidor DHCP</a></li>
-        <li><a href="#10-configuración-de-eigrp">10. Configuración de EIGRP</a></li>
-        <li><a href="#11-configurar-de-loopback">11. Configurar de loopback</a></li>
-        <li><a href="#12-configuración-ospf">12. Configuración OSPF</a></li>
-        <li><a href="#13-configurar-mpls-de-forma-automática">13. Configurar MPLS de forma automática</a></li>
-        <li><a href="#14-configuración-mpls-capa-2">14. Configuración MPLS capa 2</a></li>
-        <li><a href="#15-direccionamiento-de-los-ce-del-pseudowire">15. Direccionamiento de los CE del pseudowire</a></li>
-        <li><a href="#16-configuración-de-rutas-estaticas">16. Configuración de rutas estaticas</a></li>
-        <li><a href="#17-creación-de-tunel-mgre">17. Creación de tunel mGRE</a></li>
-        <li><a href="#18-implementar-protocolo-nhrp">18. Implementar protocolo NHRP</a></li>
-        <li><a href="#19-configuración-de-hub-en-nhrp">19. Configuración de HUB en NHRP</a></li>
-        <li><a href="#20-configuración-de-spoke-en-nhrp">20. Configuración de SPOKE en NHRP</a></li>
-        <li><a href="#21-configuración-eigrp-en-tunel">21. Configuración EIGRP en Tunel</a></li>
-        <li><a href="#22-sumarización-eigrp-tunnel">22. Sumarización EIGRP tunnel</a></li>
-        <li><a href="#23-configuración-ipsec">23. Configuración IPSEC</a></li>
-        <li><a href="#24-creación-de-llave-eigrp">24. Creación de llave EIGRP</a></li>
-        <li><a href="#25-integrar-llave-autenticación-eigrp">25. Integrar LLAVE autenticación EIGRP</a></li>
+        <li><a href="#1-multilink-ppp">1. Multilink PPP</a>
+          <ul>
+            <li><a href="#ce1">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-creación-de-servidor-dhcp">2. Creación de servidor DHCP</a>
+          <ul>
+            <li><a href="#ce1-1">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-eigrp">3. Configuración de EIGRP</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#ce1-2">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-ip-helper">4. Configuración IP-HELPER</a>
+          <ul>
+            <li><a href="#r1-1">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-de-enlaces-acceso-y-seguridad">5. Configuración de enlaces Acceso y seguridad</a>
+          <ul>
+            <li><a href="#swb">SWB</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-creación-de-enlaces-troncales">6. Creación de enlaces Troncales</a>
+          <ul>
+            <li><a href="#swb-1">SWB</a></li>
+            <li><a href="#swa">SWA</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-configuración-etherchannel">7. Configuración etherchannel</a>
+          <ul>
+            <li><a href="#swb-2">SWB</a></li>
+            <li><a href="#swa-1">SWA</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-configuración-router-on-stick">8. Configuración Router On Stick</a>
+          <ul>
+            <li><a href="#ce2">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-creación-de-servidor-dhcp">9. Creación de servidor DHCP</a>
+          <ul>
+            <li><a href="#ce2-1">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-configuración-de-eigrp">10. Configuración de EIGRP</a>
+          <ul>
+            <li><a href="#ce2-2">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configurar-de-loopback">11. Configurar de loopback</a>
+          <ul>
+            <li><a href="#pe1">PE1</a></li>
+            <li><a href="#p2">P2</a></li>
+            <li><a href="#pe2">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-ospf">12. Configuración OSPF</a>
+          <ul>
+            <li><a href="#pe1-1">PE1</a></li>
+            <li><a href="#p2-1">P2</a></li>
+            <li><a href="#pe2-1">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-configurar-mpls-de-forma-automática">13. Configurar MPLS de forma automática</a>
+          <ul>
+            <li><a href="#pe1-2">PE1</a></li>
+            <li><a href="#p2-2">P2</a></li>
+            <li><a href="#pe2-2">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-configuración-mpls-capa-2">14. Configuración MPLS capa 2</a>
+          <ul>
+            <li><a href="#pe1-3">PE1</a></li>
+            <li><a href="#pe2-3">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-direccionamiento-de-los-ce-del-pseudowire">15. Direccionamiento de los CE del pseudowire</a>
+          <ul>
+            <li><a href="#ce1-3">CE1</a></li>
+            <li><a href="#ce2-3">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-configuración-de-rutas-estaticas">16. Configuración de rutas estaticas</a>
+          <ul>
+            <li><a href="#ce2-4">CE2</a></li>
+            <li><a href="#r2">R2</a></li>
+            <li><a href="#r3">R3</a></li>
+            <li><a href="#isp">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-creación-de-tunel-mgre">17. Creación de tunel mGRE</a>
+          <ul>
+            <li><a href="#ce2-5">CE2</a></li>
+            <li><a href="#r2-1">R2</a></li>
+            <li><a href="#r3-1">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-implementar-protocolo-nhrp">18. Implementar protocolo NHRP</a>
+          <ul>
+            <li><a href="#ce2-6">CE2</a></li>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r3-2">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-configuración-de-hub-en-nhrp">19. Configuración de HUB en NHRP</a>
+          <ul>
+            <li><a href="#ce2-7">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#20-configuración-de-spoke-en-nhrp">20. Configuración de SPOKE en NHRP</a>
+          <ul>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r3-3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#21-configuración-eigrp-en-tunel">21. Configuración EIGRP en Tunel</a>
+          <ul>
+            <li><a href="#ce2-8">CE2</a></li>
+            <li><a href="#r2-4">R2</a></li>
+            <li><a href="#r3-4">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#22-sumarización-eigrp-tunnel">22. Sumarización EIGRP tunnel</a>
+          <ul>
+            <li><a href="#ce2-9">CE2</a></li>
+            <li><a href="#r2-5">R2</a></li>
+            <li><a href="#r3-5">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#23-configuración-ipsec">23. Configuración IPSEC</a>
+          <ul>
+            <li><a href="#ce2-10">CE2</a></li>
+            <li><a href="#r2-6">R2</a></li>
+            <li><a href="#r3-6">R3</a></li>
+            <li><a href="#ce2-11">CE2</a></li>
+            <li><a href="#r2-7">R2</a></li>
+            <li><a href="#r3-7">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#24-creación-de-llave-eigrp">24. Creación de llave EIGRP</a>
+          <ul>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#ce1-4">CE1</a></li>
+            <li><a href="#ce2-12">CE2</a></li>
+            <li><a href="#r2-8">R2</a></li>
+            <li><a href="#r3-8">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#25-integrar-llave-autenticación-eigrp">25. Integrar LLAVE autenticación EIGRP</a>
+          <ul>
+            <li><a href="#r1-3">R1</a></li>
+            <li><a href="#ce1-5">CE1</a></li>
+            <li><a href="#ce2-13">CE2</a></li>
+            <li><a href="#r2-9">R2</a></li>
+            <li><a href="#r3-9">R3</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#verificación">Verificación</a>
@@ -1475,6 +1613,191 @@ ex
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-multilink-ppp">1. Multilink PPP</a>
+          <ul>
+            <li><a href="#ce1">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-creación-de-servidor-dhcp">2. Creación de servidor DHCP</a>
+          <ul>
+            <li><a href="#ce1-1">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-eigrp">3. Configuración de EIGRP</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#ce1-2">CE1</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-ip-helper">4. Configuración IP-HELPER</a>
+          <ul>
+            <li><a href="#r1-1">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-de-enlaces-acceso-y-seguridad">5. Configuración de enlaces Acceso y seguridad</a>
+          <ul>
+            <li><a href="#swb">SWB</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-creación-de-enlaces-troncales">6. Creación de enlaces Troncales</a>
+          <ul>
+            <li><a href="#swb-1">SWB</a></li>
+            <li><a href="#swa">SWA</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-configuración-etherchannel">7. Configuración etherchannel</a>
+          <ul>
+            <li><a href="#swb-2">SWB</a></li>
+            <li><a href="#swa-1">SWA</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-configuración-router-on-stick">8. Configuración Router On Stick</a>
+          <ul>
+            <li><a href="#ce2">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-creación-de-servidor-dhcp">9. Creación de servidor DHCP</a>
+          <ul>
+            <li><a href="#ce2-1">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-configuración-de-eigrp">10. Configuración de EIGRP</a>
+          <ul>
+            <li><a href="#ce2-2">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configurar-de-loopback">11. Configurar de loopback</a>
+          <ul>
+            <li><a href="#pe1">PE1</a></li>
+            <li><a href="#p2">P2</a></li>
+            <li><a href="#pe2">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-ospf">12. Configuración OSPF</a>
+          <ul>
+            <li><a href="#pe1-1">PE1</a></li>
+            <li><a href="#p2-1">P2</a></li>
+            <li><a href="#pe2-1">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-configurar-mpls-de-forma-automática">13. Configurar MPLS de forma automática</a>
+          <ul>
+            <li><a href="#pe1-2">PE1</a></li>
+            <li><a href="#p2-2">P2</a></li>
+            <li><a href="#pe2-2">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-configuración-mpls-capa-2">14. Configuración MPLS capa 2</a>
+          <ul>
+            <li><a href="#pe1-3">PE1</a></li>
+            <li><a href="#pe2-3">PE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-direccionamiento-de-los-ce-del-pseudowire">15. Direccionamiento de los CE del pseudowire</a>
+          <ul>
+            <li><a href="#ce1-3">CE1</a></li>
+            <li><a href="#ce2-3">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-configuración-de-rutas-estaticas">16. Configuración de rutas estaticas</a>
+          <ul>
+            <li><a href="#ce2-4">CE2</a></li>
+            <li><a href="#r2">R2</a></li>
+            <li><a href="#r3">R3</a></li>
+            <li><a href="#isp">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-creación-de-tunel-mgre">17. Creación de tunel mGRE</a>
+          <ul>
+            <li><a href="#ce2-5">CE2</a></li>
+            <li><a href="#r2-1">R2</a></li>
+            <li><a href="#r3-1">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-implementar-protocolo-nhrp">18. Implementar protocolo NHRP</a>
+          <ul>
+            <li><a href="#ce2-6">CE2</a></li>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r3-2">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-configuración-de-hub-en-nhrp">19. Configuración de HUB en NHRP</a>
+          <ul>
+            <li><a href="#ce2-7">CE2</a></li>
+          </ul>
+        </li>
+        <li><a href="#20-configuración-de-spoke-en-nhrp">20. Configuración de SPOKE en NHRP</a>
+          <ul>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r3-3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#21-configuración-eigrp-en-tunel">21. Configuración EIGRP en Tunel</a>
+          <ul>
+            <li><a href="#ce2-8">CE2</a></li>
+            <li><a href="#r2-4">R2</a></li>
+            <li><a href="#r3-4">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#22-sumarización-eigrp-tunnel">22. Sumarización EIGRP tunnel</a>
+          <ul>
+            <li><a href="#ce2-9">CE2</a></li>
+            <li><a href="#r2-5">R2</a></li>
+            <li><a href="#r3-5">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#23-configuración-ipsec">23. Configuración IPSEC</a>
+          <ul>
+            <li><a href="#ce2-10">CE2</a></li>
+            <li><a href="#r2-6">R2</a></li>
+            <li><a href="#r3-6">R3</a></li>
+            <li><a href="#ce2-11">CE2</a></li>
+            <li><a href="#r2-7">R2</a></li>
+            <li><a href="#r3-7">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#24-creación-de-llave-eigrp">24. Creación de llave EIGRP</a>
+          <ul>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#ce1-4">CE1</a></li>
+            <li><a href="#ce2-12">CE2</a></li>
+            <li><a href="#r2-8">R2</a></li>
+            <li><a href="#r3-8">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#25-integrar-llave-autenticación-eigrp">25. Integrar LLAVE autenticación EIGRP</a>
+          <ul>
+            <li><a href="#r1-3">R1</a></li>
+            <li><a href="#ce1-5">CE1</a></li>
+            <li><a href="#ce2-13">CE2</a></li>
+            <li><a href="#r2-9">R2</a></li>
+            <li><a href="#r3-9">R3</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#acceso-y-circuito-mpls">Acceso y circuito MPLS</a></li>
+        <li><a href="#underlay-y-overlay">Underlay y overlay</a></li>
+        <li><a href="#ipsec-y-autenticación">IPSec y autenticación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -1513,7 +1836,7 @@ ex
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

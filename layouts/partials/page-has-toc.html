@@ -1,0 +1,2 @@
+{{- /* true si la página tiene suficientes secciones para mostrar índice. */ -}}
+{{- return (ge (len (findRE `<h[12][ >]` .Content)) 5) -}}

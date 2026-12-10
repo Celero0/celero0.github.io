@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,9 +190,10 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
@@ -205,28 +207,159 @@
     </li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a></li>
-        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a></li>
-        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a></li>
-        <li><a href="#4-configuración-de-etherchannel">4. Configuración de etherchannel</a></li>
-        <li><a href="#5-configuración-mstp">5. Configuración MSTP</a></li>
-        <li><a href="#6-configuración-stp-root-device">6. Configuración STP Root Device</a></li>
-        <li><a href="#7-configuración-router-on-stick">7. Configuración Router On Stick</a></li>
-        <li><a href="#8-configuración-hsrp">8. Configuración HSRP</a></li>
-        <li><a href="#9-configurar-sla-para-respaldo-hsrp">9. Configurar SLA para respaldo HSRP</a></li>
-        <li><a href="#10-configuración-eigrp">10. Configuración EIGRP</a></li>
-        <li><a href="#11-configuración-ospf">11. Configuración OSPF</a></li>
-        <li><a href="#12-configuración-bgp">12. Configuración BGP</a></li>
-        <li><a href="#13-sumarización-de-redes-en-ipv4-e-ipv6-eigrp">13. Sumarización de redes en ipv4 e ipv6 EIGRP</a></li>
-        <li><a href="#14-redistribución-route-map-ospf-eigrp-ipv4">14. Redistribución Route-Map OSPF-EIGRP IPV4</a></li>
-        <li><a href="#15-redistribución-route-map-ospf-bgp-ipv4">15. Redistribución Route-Map OSPF-BGP IPV4</a></li>
-        <li><a href="#16-configuración-vpn">16. Configuración VPN</a></li>
-        <li><a href="#17-dhcp-y-relay">17. DHCP y relay</a></li>
-        <li><a href="#18-dhcp-snooping-y-recuperación-de-puertos">18. DHCP Snooping y recuperación de puertos</a></li>
-        <li><a href="#19-aislamiento-de-equipos">19. Aislamiento de equipos</a></li>
-        <li><a href="#20-resúmenes-y-redistribución-ipv6">20. Resúmenes y redistribución IPv6</a></li>
-        <li><a href="#21-preferencia-de-proveedor-y-política-no-transit">21. Preferencia de proveedor y política no-transit</a></li>
-        <li><a href="#22-redes-protegidas-de-la-vpn">22. Redes protegidas de la VPN</a></li>
+        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a>
+          <ul>
+            <li><a href="#als1">ALS1</a></li>
+            <li><a href="#als2">ALS2</a></li>
+            <li><a href="#dls1">DLS1</a></li>
+            <li><a href="#dls2">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a>
+          <ul>
+            <li><a href="#als1-1">ALS1</a></li>
+            <li><a href="#als2-1">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a>
+          <ul>
+            <li><a href="#als1-2">ALS1</a></li>
+            <li><a href="#als2-2">ALS2</a></li>
+            <li><a href="#dls1-1">DLS1</a></li>
+            <li><a href="#dls2-1">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-de-etherchannel">4. Configuración de etherchannel</a>
+          <ul>
+            <li><a href="#dls1-2">DLS1</a></li>
+            <li><a href="#dls2-2">DLS2</a></li>
+            <li><a href="#als1-3">ALS1</a></li>
+            <li><a href="#als2-3">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-mstp">5. Configuración MSTP</a>
+          <ul>
+            <li><a href="#als1-4">ALS1</a></li>
+            <li><a href="#als2-4">ALS2</a></li>
+            <li><a href="#dls1-3">DLS1</a></li>
+            <li><a href="#dls2-3">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-configuración-stp-root-device">6. Configuración STP Root Device</a>
+          <ul>
+            <li><a href="#dls1-4">DLS1</a></li>
+            <li><a href="#dls2-4">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-configuración-router-on-stick">7. Configuración Router On Stick</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#r2">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-configuración-hsrp">8. Configuración HSRP</a>
+          <ul>
+            <li><a href="#r1-1">R1</a></li>
+            <li><a href="#r2-1">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-configurar-sla-para-respaldo-hsrp">9. Configurar SLA para respaldo HSRP</a>
+          <ul>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#r1-3">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-configuración-eigrp">10. Configuración EIGRP</a>
+          <ul>
+            <li><a href="#r1-4">R1</a></li>
+            <li><a href="#r2-4">R2</a></li>
+            <li><a href="#r3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configuración-ospf">11. Configuración OSPF</a>
+          <ul>
+            <li><a href="#r3-1">R3</a></li>
+            <li><a href="#r4">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-bgp">12. Configuración BGP</a>
+          <ul>
+            <li><a href="#r4-1">R4</a></li>
+            <li><a href="#isp-1">ISP-1</a></li>
+            <li><a href="#isp-2">ISP-2</a></li>
+            <li><a href="#br">BR</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-sumarización-de-redes-en-ipv4-e-ipv6-eigrp">13. Sumarización de redes en ipv4 e ipv6 EIGRP</a>
+          <ul>
+            <li><a href="#r1-5">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-redistribución-route-map-ospf-eigrp-ipv4">14. Redistribución Route-Map OSPF-EIGRP IPV4</a>
+          <ul>
+            <li></li>
+            <li><a href="#r3-2">R3</a></li>
+            <li><a href="#r3-3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-redistribución-route-map-ospf-bgp-ipv4">15. Redistribución Route-Map OSPF-BGP IPV4</a>
+          <ul>
+            <li></li>
+            <li><a href="#r4-2">R4</a></li>
+            <li><a href="#r4-3">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-configuración-vpn">16. Configuración VPN</a>
+          <ul>
+            <li></li>
+            <li><a href="#r1-6">R1</a></li>
+            <li><a href="#r2-5">R2</a></li>
+            <li><a href="#r1-7">R1</a></li>
+            <li><a href="#r2-6">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-dhcp-y-relay">17. DHCP y relay</a>
+          <ul>
+            <li><a href="#r3-4">R3</a></li>
+            <li><a href="#r1-8">R1</a></li>
+            <li><a href="#r2-7">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-dhcp-snooping-y-recuperación-de-puertos">18. DHCP Snooping y recuperación de puertos</a>
+          <ul>
+            <li><a href="#todos-los-switches">Todos los switches</a></li>
+            <li><a href="#als1-y-als2">ALS1 y ALS2</a></li>
+            <li><a href="#dls1-y-dls2">DLS1 y DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-aislamiento-de-equipos">19. Aislamiento de equipos</a>
+          <ul>
+            <li><a href="#als1--vlan-10-y-20">ALS1 — VLAN 10 y 20</a></li>
+            <li><a href="#als2--vlan-30-y-40">ALS2 — VLAN 30 y 40</a></li>
+          </ul>
+        </li>
+        <li><a href="#20-resúmenes-y-redistribución-ipv6">20. Resúmenes y redistribución IPv6</a>
+          <ul>
+            <li><a href="#r2-8">R2</a></li>
+            <li><a href="#r3-5">R3</a></li>
+            <li><a href="#r4-4">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#21-preferencia-de-proveedor-y-política-no-transit">21. Preferencia de proveedor y política no-transit</a>
+          <ul>
+            <li><a href="#r4-5">R4</a></li>
+            <li><a href="#br-1">BR</a></li>
+            <li><a href="#isp-1--med-ipv6">ISP-1 — MED IPv6</a></li>
+          </ul>
+        </li>
+        <li><a href="#22-redes-protegidas-de-la-vpn">22. Redes protegidas de la VPN</a>
+          <ul>
+            <li><a href="#r1-9">R1</a></li>
+            <li><a href="#r2-9">R2</a></li>
+          </ul>
+        </li>
         <li><a href="#23-vacl-en-distribución">23. VACL en distribución</a></li>
         <li><a href="#24-puertos-sin-uso">24. Puertos sin uso</a></li>
       </ul>
@@ -1978,6 +2111,193 @@
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a>
+      <ul>
+        <li><a href="#a-configuración-de-switching-básico">A. Configuración de Switching Básico</a></li>
+        <li><a href="#b-configuración-de-switching-intermedio">B. Configuración de Switching Intermedio</a></li>
+        <li><a href="#c-configuración-de-alta-disponibilidad">C. Configuración de Alta Disponibilidad</a></li>
+        <li><a href="#d-configuración-de-enrutamiento">D. Configuración de Enrutamiento</a></li>
+      </ul>
+    </li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-creación-de-vlans">1. Creación de VLANs</a>
+          <ul>
+            <li><a href="#als1">ALS1</a></li>
+            <li><a href="#als2">ALS2</a></li>
+            <li><a href="#dls1">DLS1</a></li>
+            <li><a href="#dls2">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-configuración-enlaces-de-acceso">2. Configuración enlaces de acceso</a>
+          <ul>
+            <li><a href="#als1-1">ALS1</a></li>
+            <li><a href="#als2-1">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-enlaces-troncales">3. Configuración de enlaces troncales</a>
+          <ul>
+            <li><a href="#als1-2">ALS1</a></li>
+            <li><a href="#als2-2">ALS2</a></li>
+            <li><a href="#dls1-1">DLS1</a></li>
+            <li><a href="#dls2-1">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-de-etherchannel">4. Configuración de etherchannel</a>
+          <ul>
+            <li><a href="#dls1-2">DLS1</a></li>
+            <li><a href="#dls2-2">DLS2</a></li>
+            <li><a href="#als1-3">ALS1</a></li>
+            <li><a href="#als2-3">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-mstp">5. Configuración MSTP</a>
+          <ul>
+            <li><a href="#als1-4">ALS1</a></li>
+            <li><a href="#als2-4">ALS2</a></li>
+            <li><a href="#dls1-3">DLS1</a></li>
+            <li><a href="#dls2-3">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-configuración-stp-root-device">6. Configuración STP Root Device</a>
+          <ul>
+            <li><a href="#dls1-4">DLS1</a></li>
+            <li><a href="#dls2-4">DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-configuración-router-on-stick">7. Configuración Router On Stick</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#r2">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-configuración-hsrp">8. Configuración HSRP</a>
+          <ul>
+            <li><a href="#r1-1">R1</a></li>
+            <li><a href="#r2-1">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-configurar-sla-para-respaldo-hsrp">9. Configurar SLA para respaldo HSRP</a>
+          <ul>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#r1-3">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-configuración-eigrp">10. Configuración EIGRP</a>
+          <ul>
+            <li><a href="#r1-4">R1</a></li>
+            <li><a href="#r2-4">R2</a></li>
+            <li><a href="#r3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configuración-ospf">11. Configuración OSPF</a>
+          <ul>
+            <li><a href="#r3-1">R3</a></li>
+            <li><a href="#r4">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-bgp">12. Configuración BGP</a>
+          <ul>
+            <li><a href="#r4-1">R4</a></li>
+            <li><a href="#isp-1">ISP-1</a></li>
+            <li><a href="#isp-2">ISP-2</a></li>
+            <li><a href="#br">BR</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-sumarización-de-redes-en-ipv4-e-ipv6-eigrp">13. Sumarización de redes en ipv4 e ipv6 EIGRP</a>
+          <ul>
+            <li><a href="#r1-5">R1</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-redistribución-route-map-ospf-eigrp-ipv4">14. Redistribución Route-Map OSPF-EIGRP IPV4</a>
+          <ul>
+            <li></li>
+            <li><a href="#r3-2">R3</a></li>
+            <li><a href="#r3-3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-redistribución-route-map-ospf-bgp-ipv4">15. Redistribución Route-Map OSPF-BGP IPV4</a>
+          <ul>
+            <li></li>
+            <li><a href="#r4-2">R4</a></li>
+            <li><a href="#r4-3">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-configuración-vpn">16. Configuración VPN</a>
+          <ul>
+            <li></li>
+            <li><a href="#r1-6">R1</a></li>
+            <li><a href="#r2-5">R2</a></li>
+            <li><a href="#r1-7">R1</a></li>
+            <li><a href="#r2-6">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-dhcp-y-relay">17. DHCP y relay</a>
+          <ul>
+            <li><a href="#r3-4">R3</a></li>
+            <li><a href="#r1-8">R1</a></li>
+            <li><a href="#r2-7">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-dhcp-snooping-y-recuperación-de-puertos">18. DHCP Snooping y recuperación de puertos</a>
+          <ul>
+            <li><a href="#todos-los-switches">Todos los switches</a></li>
+            <li><a href="#als1-y-als2">ALS1 y ALS2</a></li>
+            <li><a href="#dls1-y-dls2">DLS1 y DLS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-aislamiento-de-equipos">19. Aislamiento de equipos</a>
+          <ul>
+            <li><a href="#als1--vlan-10-y-20">ALS1 — VLAN 10 y 20</a></li>
+            <li><a href="#als2--vlan-30-y-40">ALS2 — VLAN 30 y 40</a></li>
+          </ul>
+        </li>
+        <li><a href="#20-resúmenes-y-redistribución-ipv6">20. Resúmenes y redistribución IPv6</a>
+          <ul>
+            <li><a href="#r2-8">R2</a></li>
+            <li><a href="#r3-5">R3</a></li>
+            <li><a href="#r4-4">R4</a></li>
+          </ul>
+        </li>
+        <li><a href="#21-preferencia-de-proveedor-y-política-no-transit">21. Preferencia de proveedor y política no-transit</a>
+          <ul>
+            <li><a href="#r4-5">R4</a></li>
+            <li><a href="#br-1">BR</a></li>
+            <li><a href="#isp-1--med-ipv6">ISP-1 — MED IPv6</a></li>
+          </ul>
+        </li>
+        <li><a href="#22-redes-protegidas-de-la-vpn">22. Redes protegidas de la VPN</a>
+          <ul>
+            <li><a href="#r1-9">R1</a></li>
+            <li><a href="#r2-9">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#23-vacl-en-distribución">23. VACL en distribución</a></li>
+        <li><a href="#24-puertos-sin-uso">24. Puertos sin uso</a></li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#campus-y-seguridad">Campus y seguridad</a></li>
+        <li><a href="#gateways-y-failover">Gateways y failover</a></li>
+        <li><a href="#dhcp-y-routing">DHCP y routing</a></li>
+        <li><a href="#vpn">VPN</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -2016,7 +2336,7 @@
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

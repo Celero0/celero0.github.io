@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,26 +190,88 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
     <li><a href="#requerimientos">Requerimientos</a></li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-interfaces-y-direccionamiento">1. Interfaces y direccionamiento</a></li>
-        <li><a href="#2-eigrp-named-en-la-sede-principal">2. EIGRP named en la sede principal</a></li>
-        <li><a href="#3-ibgp-en-el-as-100">3. iBGP en el AS 100</a></li>
-        <li><a href="#4-ruta-por-defecto-en-el-borde">4. Ruta por defecto en el borde</a></li>
-        <li><a href="#5-ospf-en-la-sede-remota">5. OSPF en la sede remota</a></li>
-        <li><a href="#6-bgp-en-la-sede-remota">6. BGP en la sede remota</a></li>
-        <li><a href="#7-resúmenes-de-eigrp">7. Resúmenes de EIGRP</a></li>
-        <li><a href="#8-área-ospf-totalmente-stub">8. Área OSPF totalmente stub</a></li>
-        <li><a href="#9-anuncio-de-loopbacks-y-next-hop-bgp">9. Anuncio de loopbacks y next-hop BGP</a></li>
-        <li><a href="#10-ocultar-la-loopback-66-fuera-del-área">10. Ocultar la loopback 66 fuera del área</a></li>
-        <li><a href="#11-exportación-del-igp-mediante-route-maps">11. Exportación del IGP mediante route-maps</a></li>
+        <li><a href="#1-interfaces-y-direccionamiento">1. Interfaces y direccionamiento</a>
+          <ul>
+            <li><a href="#interfaz-apagada">Interfaz apagada</a></li>
+            <li><a href="#interfaz-mal-notificada">Interfaz mal notificada</a></li>
+            <li><a href="#r5-interfaz-mal">R5 interfaz mal</a></li>
+            <li><a href="#r6-interfaz-mal">R6 interfaz mal</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-eigrp-named-en-la-sede-principal">2. EIGRP named en la sede principal</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#r1-1">R1</a></li>
+            <li><a href="#r3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-ibgp-en-el-as-100">3. iBGP en el AS 100</a>
+          <ul>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#r3-1">R3</a></li>
+            <li><a href="#router-isp">Router ISP</a></li>
+            <li><a href="#isp">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-ruta-por-defecto-en-el-borde">4. Ruta por defecto en el borde</a>
+          <ul>
+            <li><a href="#r2">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-ospf-en-la-sede-remota">5. OSPF en la sede remota</a>
+          <ul>
+            <li><a href="#r5">R5</a></li>
+            <li><a href="#r6">R6</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-bgp-en-la-sede-remota">6. BGP en la sede remota</a>
+          <ul>
+            <li><a href="#r4">R4</a></li>
+            <li><a href="#r5-1">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-resúmenes-de-eigrp">7. Resúmenes de EIGRP</a>
+          <ul>
+            <li><a href="#r2-1">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-área-ospf-totalmente-stub">8. Área OSPF totalmente stub</a>
+          <ul>
+            <li><a href="#r5-2">R5</a></li>
+            <li><a href="#r6-1">R6</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-anuncio-de-loopbacks-y-next-hop-bgp">9. Anuncio de loopbacks y next-hop BGP</a>
+          <ul>
+            <li><a href="#r1-3">R1</a></li>
+            <li><a href="#r3-2">R3</a></li>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r4-1">R4</a></li>
+            <li><a href="#r6-2">R6</a></li>
+            <li><a href="#r5-3">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-ocultar-la-loopback-66-fuera-del-área">10. Ocultar la loopback 66 fuera del área</a>
+          <ul>
+            <li><a href="#r5-4">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-exportación-del-igp-mediante-route-maps">11. Exportación del IGP mediante route-maps</a>
+          <ul>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r4-2">R4</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#verificación">Verificación</a>
@@ -866,6 +929,101 @@ ex
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-interfaces-y-direccionamiento">1. Interfaces y direccionamiento</a>
+          <ul>
+            <li><a href="#interfaz-apagada">Interfaz apagada</a></li>
+            <li><a href="#interfaz-mal-notificada">Interfaz mal notificada</a></li>
+            <li><a href="#r5-interfaz-mal">R5 interfaz mal</a></li>
+            <li><a href="#r6-interfaz-mal">R6 interfaz mal</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-eigrp-named-en-la-sede-principal">2. EIGRP named en la sede principal</a>
+          <ul>
+            <li><a href="#r1">R1</a></li>
+            <li><a href="#r1-1">R1</a></li>
+            <li><a href="#r3">R3</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-ibgp-en-el-as-100">3. iBGP en el AS 100</a>
+          <ul>
+            <li><a href="#r1-2">R1</a></li>
+            <li><a href="#r3-1">R3</a></li>
+            <li><a href="#router-isp">Router ISP</a></li>
+            <li><a href="#isp">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-ruta-por-defecto-en-el-borde">4. Ruta por defecto en el borde</a>
+          <ul>
+            <li><a href="#r2">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-ospf-en-la-sede-remota">5. OSPF en la sede remota</a>
+          <ul>
+            <li><a href="#r5">R5</a></li>
+            <li><a href="#r6">R6</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-bgp-en-la-sede-remota">6. BGP en la sede remota</a>
+          <ul>
+            <li><a href="#r4">R4</a></li>
+            <li><a href="#r5-1">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-resúmenes-de-eigrp">7. Resúmenes de EIGRP</a>
+          <ul>
+            <li><a href="#r2-1">R2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-área-ospf-totalmente-stub">8. Área OSPF totalmente stub</a>
+          <ul>
+            <li><a href="#r5-2">R5</a></li>
+            <li><a href="#r6-1">R6</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-anuncio-de-loopbacks-y-next-hop-bgp">9. Anuncio de loopbacks y next-hop BGP</a>
+          <ul>
+            <li><a href="#r1-3">R1</a></li>
+            <li><a href="#r3-2">R3</a></li>
+            <li><a href="#r2-2">R2</a></li>
+            <li><a href="#r4-1">R4</a></li>
+            <li><a href="#r6-2">R6</a></li>
+            <li><a href="#r5-3">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-ocultar-la-loopback-66-fuera-del-área">10. Ocultar la loopback 66 fuera del área</a>
+          <ul>
+            <li><a href="#r5-4">R5</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-exportación-del-igp-mediante-route-maps">11. Exportación del IGP mediante route-maps</a>
+          <ul>
+            <li><a href="#r2-3">R2</a></li>
+            <li><a href="#r4-2">R4</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#interfaces-y-planos-de-control">Interfaces y planos de control</a></li>
+        <li><a href="#objetivos-de-los-tickets">Objetivos de los tickets</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -904,7 +1062,7 @@ ex
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

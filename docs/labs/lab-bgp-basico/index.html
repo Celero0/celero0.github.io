@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,9 +190,10 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
@@ -209,7 +211,12 @@
         <li><a href="#9-ibgp-as-65100-sucursal-b">9. iBGP AS 65100 (Sucursal B)</a></li>
         <li><a href="#10-ebgp-con-el-isp">10. eBGP con el ISP</a></li>
         <li><a href="#11-next-hop-self">11. next-hop-self</a></li>
-        <li><a href="#12-redistribución-bgp--eigrp-con-route-map">12. Redistribución BGP ↔ EIGRP con route-map</a></li>
+        <li><a href="#12-redistribución-bgp--eigrp-con-route-map">12. Redistribución BGP ↔ EIGRP con route-map</a>
+          <ul>
+            <li><a href="#sucursal-b-r5">Sucursal B (R5)</a></li>
+            <li><a href="#sucursal-a-r2">Sucursal A (R2)</a></li>
+          </ul>
+        </li>
         <li><a href="#verificación">Verificación</a></li>
       </ul>
     </li>
@@ -740,6 +747,41 @@
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-direccionamiento-base">1. Direccionamiento base</a></li>
+        <li><a href="#2-eigrp-as-10-sucursal-a">2. EIGRP AS 10 (Sucursal A)</a></li>
+        <li><a href="#3-ruta-por-defecto-y-redistribución-estática-sucursal-a">3. Ruta por defecto y redistribución estática (Sucursal A)</a></li>
+        <li><a href="#4-eigrp-as-20-sucursal-b">4. EIGRP AS 20 (Sucursal B)</a></li>
+        <li><a href="#5-ruta-por-defecto-y-redistribución-estática-sucursal-b">5. Ruta por defecto y redistribución estática (Sucursal B)</a></li>
+        <li><a href="#6-dhcp-de-los-enlaces-al-isp">6. DHCP de los enlaces al ISP</a></li>
+        <li><a href="#7-filtrado-con-prefix-list">7. Filtrado con prefix-list</a></li>
+        <li><a href="#8-ibgp-as-65000-sucursal-a">8. iBGP AS 65000 (Sucursal A)</a></li>
+        <li><a href="#9-ibgp-as-65100-sucursal-b">9. iBGP AS 65100 (Sucursal B)</a></li>
+        <li><a href="#10-ebgp-con-el-isp">10. eBGP con el ISP</a></li>
+        <li><a href="#11-next-hop-self">11. next-hop-self</a></li>
+        <li><a href="#12-redistribución-bgp--eigrp-con-route-map">12. Redistribución BGP ↔ EIGRP con route-map</a>
+          <ul>
+            <li><a href="#sucursal-b-r5">Sucursal B (R5)</a></li>
+            <li><a href="#sucursal-a-r2">Sucursal A (R2)</a></li>
+          </ul>
+        </li>
+        <li><a href="#verificación">Verificación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -778,7 +820,7 @@
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

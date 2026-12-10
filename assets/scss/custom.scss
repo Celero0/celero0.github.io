@@ -1025,3 +1025,100 @@ h1, h2, h3, h4,
     padding-bottom: 1.6rem;
   }
 }
+
+// ============================================================
+//  ÍNDICE LATERAL (estilo Outline de Obsidian)
+//  Escritorio ≥ 1200 px: columna derecha fija. Debajo: desplegable.
+//  El resaltado (.is-active) lo pone assets/js/site.js al hacer scroll.
+// ============================================================
+
+// Títulos: dejar aire al saltar desde el índice
+.post-content :is(h1, h2, h3) { scroll-margin-top: 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.toc-side { display: none; }
+
+.toc-side-title {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+  font-family: "Martian Mono", monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+// Lista con una línea vertical a la izquierda; el ítem activo la
+// "ilumina" con un borde de 2 px en el color de acento.
+// Selectores con .post-layout / .post-content para ganarle a la regla de
+// enlaces del theme (body.colorscheme-dark a).
+.post-layout .toc-side,
+.post-content .toc-inline {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li { margin: 0; }
+
+  // La sangría va en el texto, no en la lista: así la marca del ítem
+  // activo siempre queda sobre la línea vertical, como en Obsidian.
+  ul ul a { padding-left: 2.6rem; }
+  ul ul ul a { padding-left: 3.8rem; }
+
+  a {
+    display: block;
+    padding: 0.35rem 0 0.35rem 1.4rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover { color: var(--ink-strong); text-decoration: none; }
+
+    &.is-active {
+      color: var(--ink-strong);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+  }
+}
+
+.toc-inline nav,
+.toc-side nav {
+  border-left: 1px solid var(--line);
+}
+
+.toc-inline nav { margin: 0.8rem 1.6rem 1.2rem; padding: 0; }
+
+@media (min-width: 1200px) {
+  .container.post.has-toc { max-width: 120rem; }
+
+  .has-toc .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 5rem;
+  }
+
+  .has-toc .toc-inline { display: none; }
+
+  .has-toc .toc-side {
+    display: block;
+    position: sticky;
+    top: 2.4rem;
+    align-self: start;
+    // El título del post ocupa el inicio de la primera columna:
+    // el índice arranca a la altura del contenido.
+    margin-top: 12rem;
+    max-height: calc(100vh - 4.8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}

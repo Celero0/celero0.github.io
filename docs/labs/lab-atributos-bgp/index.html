@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,9 +190,10 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
@@ -200,10 +202,20 @@
       <ul>
         <li><a href="#1-ospf-en-la-sucursal-a">1. OSPF en la Sucursal A</a></li>
         <li><a href="#2-ospf-en-la-sucursal-b">2. OSPF en la Sucursal B</a></li>
-        <li><a href="#3-filtrado-de-loopbacks-con-prefix-list">3. Filtrado de loopbacks con prefix-list</a></li>
+        <li><a href="#3-filtrado-de-loopbacks-con-prefix-list">3. Filtrado de loopbacks con prefix-list</a>
+          <ul>
+            <li><a href="#r2-no-debe-ver-la-loopback-de-r3">R2 no debe ver la loopback de R3</a></li>
+            <li><a href="#r7-no-debe-ver-la-loopback-de-r8">R7 no debe ver la loopback de R8</a></li>
+          </ul>
+        </li>
         <li><a href="#4-rutas-por-defecto-y-redistribución-en-ospf">4. Rutas por defecto y redistribución en OSPF</a></li>
         <li><a href="#5-dhcp-de-los-enlaces-a-los-isp">5. DHCP de los enlaces a los ISP</a></li>
-        <li><a href="#6-ibgp-en-malla-completa">6. iBGP en malla completa</a></li>
+        <li><a href="#6-ibgp-en-malla-completa">6. iBGP en malla completa</a>
+          <ul>
+            <li><a href="#sucursal-a-as-65001">Sucursal A (AS 65001)</a></li>
+            <li><a href="#sucursal-b-as-65002">Sucursal B (AS 65002)</a></li>
+          </ul>
+        </li>
         <li><a href="#7-ebgp-con-los-isp">7. eBGP con los ISP</a></li>
         <li><a href="#8-next-hop-self">8. next-hop-self</a></li>
         <li><a href="#9-as-path-prepend-preferir-isp-a">9. AS-path prepend: preferir ISP-A</a></li>
@@ -841,6 +853,47 @@
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a></li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-ospf-en-la-sucursal-a">1. OSPF en la Sucursal A</a></li>
+        <li><a href="#2-ospf-en-la-sucursal-b">2. OSPF en la Sucursal B</a></li>
+        <li><a href="#3-filtrado-de-loopbacks-con-prefix-list">3. Filtrado de loopbacks con prefix-list</a>
+          <ul>
+            <li><a href="#r2-no-debe-ver-la-loopback-de-r3">R2 no debe ver la loopback de R3</a></li>
+            <li><a href="#r7-no-debe-ver-la-loopback-de-r8">R7 no debe ver la loopback de R8</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-rutas-por-defecto-y-redistribución-en-ospf">4. Rutas por defecto y redistribución en OSPF</a></li>
+        <li><a href="#5-dhcp-de-los-enlaces-a-los-isp">5. DHCP de los enlaces a los ISP</a></li>
+        <li><a href="#6-ibgp-en-malla-completa">6. iBGP en malla completa</a>
+          <ul>
+            <li><a href="#sucursal-a-as-65001">Sucursal A (AS 65001)</a></li>
+            <li><a href="#sucursal-b-as-65002">Sucursal B (AS 65002)</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-ebgp-con-los-isp">7. eBGP con los ISP</a></li>
+        <li><a href="#8-next-hop-self">8. next-hop-self</a></li>
+        <li><a href="#9-as-path-prepend-preferir-isp-a">9. AS-path prepend: preferir ISP-A</a></li>
+        <li><a href="#10-atributo-med-métrica-50">10. Atributo MED (métrica 50)</a></li>
+        <li><a href="#11-summarización-con-aggregate-address">11. Summarización con aggregate-address</a></li>
+        <li><a href="#12-redistribución-ospf--bgp">12. Redistribución OSPF → BGP</a></li>
+        <li><a href="#13-redistribución-bgp--ospf">13. Redistribución BGP → OSPF</a></li>
+        <li><a href="#verificación">Verificación</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -879,7 +932,7 @@
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

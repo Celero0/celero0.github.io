@@ -65,7 +65,7 @@
   
   
     
-    <link rel="stylesheet" href="/scss/custom.min.6c79b8e83d0b32cfb99cd7355c7f57a078b32621731fb08668537c483ba24252.css" integrity="sha256-bHm46D0LMs&#43;5nNc1XH9XoHizJiFzH7CGaFN8SDuiQlI=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="/scss/custom.min.8faf1e247a5f0e279672e13ab0ec057e2477b6882394d2996f858d4129abbd69.css" integrity="sha256-j68eJHpfDieWcuE6sOwFfiR3togjlNKZb4WNQSmrvWk=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -158,7 +158,8 @@
 
     <div class="content">
       
-  <section class="container post">
+  <section class="container post has-toc">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -189,38 +190,139 @@
 
       <div class="post-content">
         
-        <details class="toc">
+        
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    <nav id="TableOfContents">
+    <nav >
   <ul>
     <li><a href="#introducción">Introducción</a></li>
     <li><a href="#topología">Topología</a></li>
     <li><a href="#requerimientos">Requerimientos</a>
       <ul>
-        <li></li>
+        <li>
+          <ul>
+            <li><a href="#a-configuración-de-switching-básico">A. Configuración de Switching Básico:</a></li>
+            <li><a href="#b-configuración-de-switching-intermedio">B. Configuración de Switching Intermedio:</a></li>
+            <li><a href="#c-configuración-de-enrutamiento">C. Configuración de Enrutamiento:</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#desarrollo">Desarrollo</a>
       <ul>
-        <li><a href="#1-configuración-de-vlans">1. Configuración de VLANs</a></li>
-        <li><a href="#2-configuración-etherchannel">2. Configuración etherchannel</a></li>
-        <li><a href="#3-configuración-de-troncales">3. Configuración de troncales</a></li>
-        <li><a href="#4-configuración-de-enlace-acceso-y-seguridad">4. Configuración de enlace acceso y seguridad</a></li>
-        <li><a href="#5-configuración-rpvst-y-temporizadores">5. Configuración RPVST+ y temporizadores</a></li>
-        <li><a href="#6-configuración-root-stp">6. Configuración Root STP</a></li>
-        <li><a href="#7-filtrado-de-dhcp-en-switch">7. Filtrado de dhcp en Switch</a></li>
-        <li><a href="#8-realizar-ruteo-con-switch-capa-3">8. Realizar Ruteo con Switch Capa 3</a></li>
-        <li><a href="#9-configuración-ip-layer-3">9. Configuración IP layer 3</a></li>
-        <li><a href="#10-direccionamiento-de-ra-y-rb">10. Direccionamiento de RA y RB</a></li>
-        <li><a href="#11-configuración-dhcp">11. Configuración DHCP</a></li>
-        <li><a href="#12-configuración-ospf-y-svi">12. Configuración OSPF y SVI</a></li>
-        <li><a href="#13-ip-helper-en-layer-3">13. IP HELPER EN LAYER 3</a></li>
-        <li><a href="#14-configuración-eigrp">14. Configuración EIGRP</a></li>
-        <li><a href="#15-mp-bgp-dual-stack">15. MP-BGP dual-stack</a></li>
-        <li><a href="#16-routemap-med">16. Routemap MED</a></li>
-        <li><a href="#17-dhcp-snooping-en-el-switch-multilayer">17. DHCP Snooping en el switch multilayer</a></li>
-        <li><a href="#18-redistribución-ospf-y-eigrp">18. Redistribución OSPF y EIGRP</a></li>
-        <li><a href="#19-redistribución-igp-y-bgp">19. Redistribución IGP y BGP</a></li>
+        <li><a href="#1-configuración-de-vlans">1. Configuración de VLANs</a>
+          <ul>
+            <li><a href="#als2">ALS2</a></li>
+            <li><a href="#mls">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-configuración-etherchannel">2. Configuración etherchannel</a>
+          <ul>
+            <li><a href="#als1">ALS1</a></li>
+            <li><a href="#als2-1">ALS2</a></li>
+            <li><a href="#mls-1">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-troncales">3. Configuración de troncales</a>
+          <ul>
+            <li><a href="#als1-1">ALS1</a></li>
+            <li><a href="#als2-2">ALS2</a></li>
+            <li><a href="#mls-2">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-de-enlace-acceso-y-seguridad">4. Configuración de enlace acceso y seguridad</a>
+          <ul>
+            <li><a href="#als1-2">ALS1</a></li>
+            <li><a href="#als2-3">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-rpvst-y-temporizadores">5. Configuración RPVST+ y temporizadores</a>
+          <ul>
+            <li><a href="#als1-3">ALS1</a></li>
+            <li><a href="#als2-4">ALS2</a></li>
+            <li><a href="#mls-3">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-configuración-root-stp">6. Configuración Root STP</a>
+          <ul>
+            <li><a href="#als1-4">ALS1</a></li>
+            <li><a href="#als2-5">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-filtrado-de-dhcp-en-switch">7. Filtrado de dhcp en Switch</a>
+          <ul>
+            <li><a href="#als1-5">ALS1</a></li>
+            <li><a href="#als2-6">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-realizar-ruteo-con-switch-capa-3">8. Realizar Ruteo con Switch Capa 3</a>
+          <ul>
+            <li><a href="#mls-4">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-configuración-ip-layer-3">9. Configuración IP layer 3</a>
+          <ul>
+            <li><a href="#mls-5">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-direccionamiento-de-ra-y-rb">10. Direccionamiento de RA y RB</a>
+          <ul>
+            <li><a href="#ra">RA</a></li>
+            <li><a href="#rb">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configuración-dhcp">11. Configuración DHCP</a>
+          <ul>
+            <li><a href="#ra-1">RA</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-ospf-y-svi">12. Configuración OSPF y SVI</a>
+          <ul>
+            <li><a href="#mls-6">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-ip-helper-en-layer-3">13. IP HELPER EN LAYER 3</a>
+          <ul>
+            <li><a href="#mls-7">MLS</a></li>
+            <li><a href="#ra-2">RA</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-configuración-eigrp">14. Configuración EIGRP</a>
+          <ul>
+            <li><a href="#ra-3">RA</a></li>
+            <li><a href="#rb-1">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-mp-bgp-dual-stack">15. MP-BGP dual-stack</a>
+          <ul>
+            <li><a href="#br">BR</a></li>
+            <li><a href="#isp">ISP</a></li>
+            <li><a href="#rb-2">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-routemap-med">16. Routemap MED</a>
+          <ul>
+            <li><a href="#br-1">BR</a></li>
+            <li><a href="#isp-1">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-dhcp-snooping-en-el-switch-multilayer">17. DHCP Snooping en el switch multilayer</a>
+          <ul>
+            <li><a href="#mls-8">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-redistribución-ospf-y-eigrp">18. Redistribución OSPF y EIGRP</a>
+          <ul>
+            <li><a href="#ra--ipv4">RA — IPv4</a></li>
+            <li><a href="#ra--ipv6">RA — IPv6</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-redistribución-igp-y-bgp">19. Redistribución IGP y BGP</a>
+          <ul>
+            <li><a href="#rb-3">RB</a></li>
+            <li><a href="#isp-2">ISP</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#verificación">Verificación</a>
@@ -1248,6 +1350,153 @@ ex
   </nav>
       </footer>
     </article>
+    
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    <nav >
+  <ul>
+    <li><a href="#introducción">Introducción</a></li>
+    <li><a href="#topología">Topología</a></li>
+    <li><a href="#requerimientos">Requerimientos</a>
+      <ul>
+        <li>
+          <ul>
+            <li><a href="#a-configuración-de-switching-básico">A. Configuración de Switching Básico:</a></li>
+            <li><a href="#b-configuración-de-switching-intermedio">B. Configuración de Switching Intermedio:</a></li>
+            <li><a href="#c-configuración-de-enrutamiento">C. Configuración de Enrutamiento:</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#desarrollo">Desarrollo</a>
+      <ul>
+        <li><a href="#1-configuración-de-vlans">1. Configuración de VLANs</a>
+          <ul>
+            <li><a href="#als2">ALS2</a></li>
+            <li><a href="#mls">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#2-configuración-etherchannel">2. Configuración etherchannel</a>
+          <ul>
+            <li><a href="#als1">ALS1</a></li>
+            <li><a href="#als2-1">ALS2</a></li>
+            <li><a href="#mls-1">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configuración-de-troncales">3. Configuración de troncales</a>
+          <ul>
+            <li><a href="#als1-1">ALS1</a></li>
+            <li><a href="#als2-2">ALS2</a></li>
+            <li><a href="#mls-2">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-configuración-de-enlace-acceso-y-seguridad">4. Configuración de enlace acceso y seguridad</a>
+          <ul>
+            <li><a href="#als1-2">ALS1</a></li>
+            <li><a href="#als2-3">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#5-configuración-rpvst-y-temporizadores">5. Configuración RPVST+ y temporizadores</a>
+          <ul>
+            <li><a href="#als1-3">ALS1</a></li>
+            <li><a href="#als2-4">ALS2</a></li>
+            <li><a href="#mls-3">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#6-configuración-root-stp">6. Configuración Root STP</a>
+          <ul>
+            <li><a href="#als1-4">ALS1</a></li>
+            <li><a href="#als2-5">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#7-filtrado-de-dhcp-en-switch">7. Filtrado de dhcp en Switch</a>
+          <ul>
+            <li><a href="#als1-5">ALS1</a></li>
+            <li><a href="#als2-6">ALS2</a></li>
+          </ul>
+        </li>
+        <li><a href="#8-realizar-ruteo-con-switch-capa-3">8. Realizar Ruteo con Switch Capa 3</a>
+          <ul>
+            <li><a href="#mls-4">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#9-configuración-ip-layer-3">9. Configuración IP layer 3</a>
+          <ul>
+            <li><a href="#mls-5">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#10-direccionamiento-de-ra-y-rb">10. Direccionamiento de RA y RB</a>
+          <ul>
+            <li><a href="#ra">RA</a></li>
+            <li><a href="#rb">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#11-configuración-dhcp">11. Configuración DHCP</a>
+          <ul>
+            <li><a href="#ra-1">RA</a></li>
+          </ul>
+        </li>
+        <li><a href="#12-configuración-ospf-y-svi">12. Configuración OSPF y SVI</a>
+          <ul>
+            <li><a href="#mls-6">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#13-ip-helper-en-layer-3">13. IP HELPER EN LAYER 3</a>
+          <ul>
+            <li><a href="#mls-7">MLS</a></li>
+            <li><a href="#ra-2">RA</a></li>
+          </ul>
+        </li>
+        <li><a href="#14-configuración-eigrp">14. Configuración EIGRP</a>
+          <ul>
+            <li><a href="#ra-3">RA</a></li>
+            <li><a href="#rb-1">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#15-mp-bgp-dual-stack">15. MP-BGP dual-stack</a>
+          <ul>
+            <li><a href="#br">BR</a></li>
+            <li><a href="#isp">ISP</a></li>
+            <li><a href="#rb-2">RB</a></li>
+          </ul>
+        </li>
+        <li><a href="#16-routemap-med">16. Routemap MED</a>
+          <ul>
+            <li><a href="#br-1">BR</a></li>
+            <li><a href="#isp-1">ISP</a></li>
+          </ul>
+        </li>
+        <li><a href="#17-dhcp-snooping-en-el-switch-multilayer">17. DHCP Snooping en el switch multilayer</a>
+          <ul>
+            <li><a href="#mls-8">MLS</a></li>
+          </ul>
+        </li>
+        <li><a href="#18-redistribución-ospf-y-eigrp">18. Redistribución OSPF y EIGRP</a>
+          <ul>
+            <li><a href="#ra--ipv4">RA — IPv4</a></li>
+            <li><a href="#ra--ipv6">RA — IPv6</a></li>
+          </ul>
+        </li>
+        <li><a href="#19-redistribución-igp-y-bgp">19. Redistribución IGP y BGP</a>
+          <ul>
+            <li><a href="#rb-3">RB</a></li>
+            <li><a href="#isp-2">ISP</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#verificación">Verificación</a>
+      <ul>
+        <li><a href="#switching-y-dhcp">Switching y DHCP</a></li>
+        <li><a href="#vecindades-y-redistribución">Vecindades y redistribución</a></li>
+        <li><a href="#bgp-y-conectividad">BGP y conectividad</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusión">Conclusión</a></li>
+  </ul>
+</nav>
+  </aside>
+   </div>
 
     
   </section>
@@ -1286,7 +1535,7 @@ ex
   
   
   
-  <script src="/js/site.min.1cadb6b73ea2f690d4493d986e0cbdbd72f539549f182437dd312b4566794a33.js" integrity="sha256-HK22tz6i9pDUST2Ybgy9vXL1OVSfGCQ33TErRWZ5SjM="></script>
+  <script src="/js/site.min.4a5972af674fffe01d78ff3f6e7c316e21f05f930e5ce976b71685fb2c238df3.js" integrity="sha256-Sllyr2dP/&#43;AdeP8/bnwxbiHwX5MOXOl2txaF&#43;ywjjfM="></script>
   
   
 

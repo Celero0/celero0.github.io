@@ -1,12 +1,24 @@
-{{- /* Índice desplegable (si hay ≥ 5 secciones) o enlaces anterior/siguiente.
-       Uso: partial "page-nav.html" (dict "page" . "part" "toc"|"prevnext" "label" "Writeup") */ -}}
+{{- /* Índice de secciones (si hay ≥ 5) o enlaces anterior/siguiente.
+       Uso: partial "page-nav.html" (dict "page" . "part" "toc"|"toc-side"|"prevnext" "label" "Writeup")
+       - toc:      desplegable al inicio del contenido (móvil y pantallas angostas).
+       - toc-side: columna lateral fija (escritorio ≥ 1200 px).
+       Los dos se generan del mismo .TableOfContents; se quita su id para no duplicarlo.
+       El resaltado de la sección actual está en assets/js/site.js. */ -}}
 {{- $p := .page -}}
-{{- if eq .part "toc" -}}
-  {{- if ge (len (findRE `<h[12][ >]` $p.Content)) 5 -}}
-  <details class="toc">
+{{- if in (slice "toc" "toc-side") .part -}}
+  {{- if partial "page-has-toc.html" $p -}}
+    {{- $toc := replace $p.TableOfContents `id="TableOfContents"` "" | safeHTML -}}
+    {{- if eq .part "toc" }}
+  <details class="toc toc-inline">
     <summary>Contenido</summary>
-    {{ $p.TableOfContents }}
+    {{ $toc }}
   </details>
+    {{- else }}
+  <aside class="toc-side" aria-label="Contenido de la página">
+    <p class="toc-side-title">Contenido</p>
+    {{ $toc }}
+  </aside>
+    {{- end -}}
   {{- end -}}
 {{- else -}}
   {{- /* Orden cronológico explícito: "anterior" = más antiguo, "siguiente" = más reciente. */ -}}

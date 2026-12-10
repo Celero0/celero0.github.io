@@ -2,7 +2,9 @@
   {{ .Title }} · {{ .Site.Title }}
 {{ end }}
 {{ define "content" }}
-  <section class="container post">
+  {{- $hasToc := partial "page-has-toc.html" . }}
+  <section class="container post{{ if $hasToc }} has-toc{{ end }}">
+   <div class="post-layout">
     <article>
       <header>
         <div class="post-title">
@@ -64,6 +66,8 @@
         {{ partial "posts/cusdis.html" . }}
       </footer>
     </article>
+    {{ partial "page-nav.html" (dict "page" . "part" "toc-side") }}
+   </div>
 
     {{ partial "posts/math.html" . }}
   </section>

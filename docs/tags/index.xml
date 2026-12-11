@@ -10,9 +10,44 @@
 		
 		
 		
-			<lastBuildDate>Fri, 30 Oct 2026 04:43:33 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 11 Dec 2026 02:45:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://celero0.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>CommandInjection</title>
+				<link>https://celero0.github.io/tags/commandinjection/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/commandinjection/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>DNS</title>
+				<link>https://celero0.github.io/tags/dns/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/dns/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Laravel</title>
+				<link>https://celero0.github.io/tags/laravel/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/laravel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PHP</title>
+				<link>https://celero0.github.io/tags/php/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/php/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SQLI</title>
+				<link>https://celero0.github.io/tags/sqli/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/tags/sqli/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>DirtyPipe</title>
 				<link>https://celero0.github.io/tags/dirtypipe/</link>
@@ -21,31 +56,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Laravel</title>
-				<link>https://celero0.github.io/tags/laravel/</link>
-				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
-				<guid>https://celero0.github.io/tags/laravel/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>PHP</title>
-				<link>https://celero0.github.io/tags/php/</link>
-				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
-				<guid>https://celero0.github.io/tags/php/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>RateLimitBypass</title>
 				<link>https://celero0.github.io/tags/ratelimitbypass/</link>
 				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
 				<guid>https://celero0.github.io/tags/ratelimitbypass/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>SQLi</title>
-				<link>https://celero0.github.io/tags/sqli/</link>
-				<pubDate>Fri, 30 Oct 2026 04:43:33 +0000</pubDate>
-				<guid>https://celero0.github.io/tags/sqli/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -144,13 +158,6 @@
 				<link>https://celero0.github.io/tags/rlogin/</link>
 				<pubDate>Sat, 16 May 2026 07:56:08 +0000</pubDate>
 				<guid>https://celero0.github.io/tags/rlogin/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>CommandInjection</title>
-				<link>https://celero0.github.io/tags/commandinjection/</link>
-				<pubDate>Thu, 02 Apr 2026 18:08:15 +0000</pubDate>
-				<guid>https://celero0.github.io/tags/commandinjection/</guid>
 				<description></description>
 			</item>
 			<item>

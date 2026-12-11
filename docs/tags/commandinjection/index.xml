@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 02 Apr 2026 18:08:15 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 11 Dec 2026 02:45:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://celero0.github.io/tags/commandinjection/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Cronos Machine - HackTheBox</title>
+				<link>https://celero0.github.io/posts/cronos/</link>
+				<pubDate>Fri, 11 Dec 2026 02:45:00 +0000</pubDate>
+				<guid>https://celero0.github.io/posts/cronos/</guid>
+				<description>&lt;h1 id=&#34;introducción&#34;&gt;&#xA;  Introducción&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introducci%c3%b3n&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;Cronos&lt;/strong&gt; es una máquina Linux de HackTheBox de dificultad &lt;strong&gt;Medium&lt;/strong&gt;. El punto de entrada parte de un servicio &lt;code&gt;DNS&lt;/code&gt; expuesto, que mediante una resolución inversa permite descubrir el dominio &lt;code&gt;cronos.htb&lt;/code&gt; y, a partir de él, enumerar mediante fuzzing los subdominios &lt;code&gt;admin&lt;/code&gt; y &lt;code&gt;www&lt;/code&gt;. El subdominio &lt;code&gt;admin.cronos.htb&lt;/code&gt; aloja un panel de login vulnerable a inyección SQL (&lt;code&gt;SQLi&lt;/code&gt;), lo que permite saltarse la autenticación. Ya dentro, una herramienta web (&lt;em&gt;Net Tool v0.1&lt;/em&gt;) que ejecuta &lt;code&gt;traceroute&lt;/code&gt; resulta vulnerable a &lt;strong&gt;Command Injection&lt;/strong&gt;, con la que se obtiene una reverse shell como &lt;code&gt;www-data&lt;/code&gt;. Para la escalada de privilegios se identifica, mediante &lt;code&gt;pspy&lt;/code&gt;, una tarea &lt;code&gt;cron&lt;/code&gt; que ejecuta el &lt;code&gt;artisan&lt;/code&gt; de Laravel (&lt;code&gt;/var/www/laravel/artisan&lt;/code&gt;) como &lt;code&gt;root&lt;/code&gt;; dado que ese archivo es propiedad de &lt;code&gt;www-data&lt;/code&gt;, se modifica para asignar el bit &lt;code&gt;SUID&lt;/code&gt; a &lt;code&gt;/bin/bash&lt;/code&gt; y así obtener una shell con privilegios de &lt;code&gt;root&lt;/code&gt;.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>TimeKorp Web Challenge - HackTheBox</title>
 				<link>https://celero0.github.io/posts/timekorp/</link>

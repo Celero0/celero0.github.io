@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>XXE on Celero0</title>
+		<link>https://celero0.github.io/tags/xxe/</link>
+		<description>Recent content in XXE on Celero0</description>
+		<generator>Hugo</generator>
+		<language>es</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 13 Dec 2026 01:30:54 +0000</lastBuildDate>
+		
+			<atom:link href="https://celero0.github.io/tags/xxe/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>BountyHunter Machine - HackTheBox</title>
+				<link>https://celero0.github.io/posts/bountyhunter/</link>
+				<pubDate>Sun, 13 Dec 2026 01:30:54 +0000</pubDate>
+				<guid>https://celero0.github.io/posts/bountyhunter/</guid>
+				<description>&lt;h1 id=&#34;introducción&#34;&gt;&#xA;  Introducción&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introducci%c3%b3n&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Bounty Hunter es una máquina Linux de HackTheBox de dificultad fácil. El acceso inicial se logra a través de un formulario web que procesa datos en formato XML, lo que permite explotar una vulnerabilidad de XML External Entity (XXE) para leer archivos arbitrarios del sistema, incluyendo credenciales de la base de datos reutilizadas por un usuario local. La escalada de privilegios se consigue abusando de un script de Python ejecutable con &lt;code&gt;sudo&lt;/code&gt;, que valida tickets en formato Markdown usando &lt;code&gt;eval()&lt;/code&gt; sin sanitizar su entrada, lo que permite ejecutar código arbitrario como &lt;code&gt;root&lt;/code&gt;.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

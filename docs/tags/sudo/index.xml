@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Sudo on Celero0</title>
+		<link>https://celero0.github.io/tags/sudo/</link>
+		<description>Recent content in Sudo on Celero0</description>
+		<generator>Hugo</generator>
+		<language>es</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 20 Dec 2026 15:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://celero0.github.io/tags/sudo/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Forge Machine - HackTheBox</title>
+				<link>https://celero0.github.io/posts/forge/</link>
+				<pubDate>Sun, 20 Dec 2026 15:00:00 +0000</pubDate>
+				<guid>https://celero0.github.io/posts/forge/</guid>
+				<description>&lt;h1 id=&#34;introducción&#34;&gt;&#xA;  Introducción&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introducci%c3%b3n&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Forge es una máquina Linux de dificultad media cuyo punto de entrada es una funcionalidad de subida remota de imágenes vulnerable a SSRF. El filtro de dominios (&lt;code&gt;blacklist&lt;/code&gt;) puede evadirse alternando mayúsculas y minúsculas, lo que permite alcanzar un panel de administración interno restringido a &lt;code&gt;localhost&lt;/code&gt;. Desde ese panel se filtran credenciales de un servicio FTP interno que, combinadas con el soporte no documentado de ese mismo protocolo en el endpoint de subida, permiten leer archivos arbitrarios del sistema —incluida la clave SSH privada de un usuario— y obtener así acceso inicial. La escalada de privilegios se logra abusando de un script ejecutable con &lt;code&gt;sudo&lt;/code&gt; que, ante una excepción no controlada, abre el depurador interactivo &lt;code&gt;pdb&lt;/code&gt;, desde el cual se obtiene una shell como &lt;code&gt;root&lt;/code&gt;.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

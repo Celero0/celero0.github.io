@@ -50,22 +50,64 @@
     <loc>https://celero0.github.io/labs/lab-troubleshooting-routing/</loc>
     <lastmod>2026-12-02T12:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://celero0.github.io/posts/bountyhunter/</loc>
-    <lastmod>2026-12-13T01:30:54+00:00</lastmod>
-  </url><url>
     <loc>https://celero0.github.io/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/cve-2021-27928/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/series/hackthebox-writeups/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ipmi/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/mariadb/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/passwordreuse/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/rce/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/series/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/posts/shibboleth/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/posts/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/zabbix/</loc>
+    <lastmod>2026-12-26T20:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/posts/forge/</loc>
+    <lastmod>2026-12-20T15:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ftp/</loc>
+    <lastmod>2026-12-20T15:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/pdb/</loc>
+    <lastmod>2026-12-20T15:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/ssrf/</loc>
+    <lastmod>2026-12-20T15:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/tags/sudo/</loc>
+    <lastmod>2026-12-20T15:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://celero0.github.io/posts/bountyhunter/</loc>
     <lastmod>2026-12-13T01:30:54+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/tags/php/</loc>
     <lastmod>2026-12-13T01:30:54+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/tags/suid/</loc>
-    <lastmod>2026-12-13T01:30:54+00:00</lastmod>
-  </url><url>
-    <loc>https://celero0.github.io/tags/</loc>
-    <lastmod>2026-12-13T01:30:54+00:00</lastmod>
-  </url><url>
-    <loc>https://celero0.github.io/posts/</loc>
     <lastmod>2026-12-13T01:30:54+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/tags/xxe/</loc>
@@ -95,13 +137,7 @@
     <loc>https://celero0.github.io/tags/dirtypipe/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
-    <loc>https://celero0.github.io/series/hackthebox-writeups/</loc>
-    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
-  </url><url>
     <loc>https://celero0.github.io/tags/ratelimitbypass/</loc>
-    <lastmod>2026-10-30T04:43:33+00:00</lastmod>
-  </url><url>
-    <loc>https://celero0.github.io/series/</loc>
     <lastmod>2026-10-30T04:43:33+00:00</lastmod>
   </url><url>
     <loc>https://celero0.github.io/tags/typejuggling/</loc>

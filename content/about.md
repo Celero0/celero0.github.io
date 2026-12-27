@@ -45,6 +45,17 @@ En este blog comparto [writeups](/posts/) de máquinas de Hack The Box, [laborat
   </section>
 
   <section class="cert-group">
+    <h3>Gobernanza y SGSI</h3>
+    <ul class="cert-list">
+      <li class="cert">
+        <img src="/images/certs/certiprof-iso27001ia.png" alt="" width="56" height="56">
+        <span class="cert-name">ISO/IEC 27001:2022 Internal Auditor</span>
+        <span class="cert-detail">Certiprof · I27001IA</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cert-group">
     <h3>Cloud y automatización</h3>
     <ul class="cert-list">
       <li class="cert">
